@@ -20,10 +20,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    sourceSets["main"].python.srcDir("../../src")   // the unchanged upstream brain (src/freefall)
 }
 
 chaquopy {
+    sourceSets {
+        getByName("main") { srcDir("../../src") }   // the unchanged upstream brain (src/freefall)
+    }
     defaultConfig {
         version = "3.12"
         pip {
