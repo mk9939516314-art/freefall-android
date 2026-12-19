@@ -37,7 +37,6 @@ chaquopy {
             install("httpcore")
             install("idna")
             install("typing-extensions")
-            install("msgpack")
             install("Pillow")
         }
     }
