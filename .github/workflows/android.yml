@@ -4,6 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   core-tests:
     runs-on: ubuntu-latest
@@ -15,7 +18,12 @@ jobs:
         with: { gradle-version: 8.10.2 }
       - name: Kotlin core tests
         working-directory: android
-        run: gradle :core:test --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle :core:test --no-daemon --stacktrace --console=plain 2>&1 | tee ../core-tests.log
+      - name: Publish log
+        if: always()
+        run: .github/scripts/publish-log.sh core-tests.log
 
   build-apk:
     runs-on: ubuntu-latest
@@ -24,13 +32,18 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }   # Chaquopy build-time Python
+        with: { python-version: "3.12" }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.10.2 }
       - name: Assemble debug APK
         working-directory: android
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle :app:assembleDebug --no-daemon --stacktrace --console=plain 2>&1 | tee ../build-apk.log
       - uses: actions/upload-artifact@v4
         with:
           name: freefall-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+      - name: Publish log
+        if: always()
+        run: .github/scripts/publish-log.sh build-apk.log
