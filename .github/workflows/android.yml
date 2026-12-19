@@ -23,6 +23,7 @@ jobs:
           gradle :core:test --no-daemon --stacktrace --console=plain 2>&1 | tee ../core-tests.log
       - name: Publish log
         if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: .github/scripts/publish-log.sh core-tests.log
 
   build-apk:
@@ -46,4 +47,5 @@ jobs:
           path: android/app/build/outputs/apk/debug/*.apk
       - name: Publish log
         if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: .github/scripts/publish-log.sh build-apk.log

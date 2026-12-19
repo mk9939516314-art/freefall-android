@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Commits a CI log (last 600 lines + error lines) to the ci-logs branch so it can be read through the contents API.
 set -u
+# Fallback: errors as annotations (readable through the check-runs API even if the push below fails).
+msg="$(grep -nE "FAILED|error:|e: |What went wrong|Could not|Exception|rror" "$1" | head -12 | cut -c1-300 | sed ':a;N;$!ba;s/\n/%0A/g')"
+echo "::error title=ci-log::${msg}"
 f="$1"; name="$(basename "$f" .log)"
 tmp="$(mktemp -d)"
 {
