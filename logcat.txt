@@ -1,0 +1,92 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-20 10:26:50.345  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
+12-20 10:26:50.345   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-20 10:26:50.346   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 10:26:50.359   700   700 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
+12-20 10:26:51.218   504   547 I ActivityManager: Start proc 2325:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
+12-20 10:26:51.680  2357  2357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 10:26:51.699  2357  2357 I AndroidRuntime: Using default boot image
+12-20 10:26:51.699  2357  2357 I AndroidRuntime: Leaving lock profiling enabled
+12-20 10:26:51.882  2357  2357 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-20 10:26:51.922  2357  2357 D AndroidRuntime: Shutting down VM
+12-20 10:26:57.660  2325  2375 D ProfileInstaller: Installing profile for io.freefall.android
+12-20 10:27:48.607   504   546 I ActivityManager: Force stopping io.freefall.android appid=10130 user=-1: installPackageLI
+12-20 10:27:48.608   504   546 I ActivityManager: Killing 2325:io.freefall.android/u0a130 (adj 100): stop io.freefall.android due to installPackageLI
+12-20 10:27:48.609   504   563 I PackageManager: Update package io.freefall.android code path from /data/app/~~88uHdCT1JJV5CSrabaw2ZA==/io.freefall.android-OuXvBE21VFZMYvkQk9tl6w== to /data/app/~~-xEfLsc_oB7f4xSazdT65w==/io.freefall.android-WO9HwM6jAhmbdlwR1W8PpQ==; Retain data and using new
+12-20 10:27:48.609   504   563 I PackageManager: Update package io.freefall.android resource path from /data/app/~~88uHdCT1JJV5CSrabaw2ZA==/io.freefall.android-OuXvBE21VFZMYvkQk9tl6w== to /data/app/~~-xEfLsc_oB7f4xSazdT65w==/io.freefall.android-WO9HwM6jAhmbdlwR1W8PpQ==; Retain data and using new
+12-20 10:27:48.847   504   563 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: pkg removed
+12-20 10:27:48.863  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_REMOVED
+12-20 10:27:48.865   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 10:27:48.914  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
+12-20 10:27:48.921   700   700 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
+12-20 10:27:48.939   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-20 10:27:48.939   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 10:27:48.995   504   545 V AccessibilityManagerService: A enabled service requesting a11y button ComponentInfo{io.freefall.android/io.freefall.app.AgentAccessibilityService} should be assign to the button or shortcut.
+12-20 10:27:49.022   504   547 I ActivityManager: Start proc 2428:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
+12-20 10:27:49.386   504   563 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.freefall.android.test token=3 restoreSet=0
+12-20 10:27:49.432  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-20 10:27:49.435   700   700 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android.test
+12-20 10:27:49.476   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-20 10:27:49.476   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 10:27:50.060  2487  2487 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 10:27:50.062  2487  2487 I AndroidRuntime: Using default boot image
+12-20 10:27:50.062  2487  2487 I AndroidRuntime: Leaving lock profiling enabled
+12-20 10:27:50.140  2487  2487 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-20 10:27:50.144   504  2413 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: start instr
+12-20 10:27:50.145   504  2413 I ActivityManager: Killing 2428:io.freefall.android/u0a130 (adj 100): stop io.freefall.android due to start instr
+12-20 10:27:50.156   504   547 I ActivityManager: Start proc 2499:io.freefall.android/u0a130 for added application io.freefall.android
+12-20 10:27:50.286  2499  2499 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[io.freefall.android]: x86_64, null instrumentation[io.freefall.android.test]: null, null
+12-20 10:27:50.375  2499  2499 I chatty  : uid=10130(u0_a130) io.freefall.android identical 1 line
+12-20 10:27:50.516  2499  2499 I chatty  : uid=10130(u0_a130) io.freefall.android identical 2 lines
+12-20 10:27:50.603  2499  2518 I TestRequestBuilder: Scanning classpath to find tests in paths [/data/app/~~5Gk4Oi5G1HQaVsEUDnR7CA==/io.freefall.android.test-nwYKvIxzR2IR-hYiLuax4Q==/base.apk]
+12-20 10:27:50.653  2499  2518 I TestRunner: started: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
+12-20 10:27:50.812  2499  2518 E TestRunner: failed: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
+12-20 10:27:50.827  2499  2518 E TestRunner: 	at io.freefall.app.AgentE2ETest.theWholeProductOnAPhone(AgentE2ETest.kt:80)
+12-20 10:27:50.828  2499  2518 I TestRunner: finished: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
+12-20 10:27:51.067   504  1538 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: finished inst
+12-20 10:27:51.071   504  1538 I ActivityManager: Killing 2499:io.freefall.android/u0a130 (adj 0): stop io.freefall.android due to finished inst
+12-20 10:27:51.200  2487  2487 D AndroidRuntime: Shutting down VM
+12-20 10:27:52.114   504   546 I ActivityManager: Force stopping io.freefall.android appid=10130 user=-1: deletePackageX
+12-20 10:27:52.118   504   563 I PackageManager: Removing permission io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by io.freefall.android
+12-20 10:27:52.118   504   563 W PackageManager: Removing dangling permission: io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package io.freefall.android
+12-20 10:27:52.179   504   563 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: pkg removed
+12-20 10:27:52.185   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 10:27:52.186   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 10:27:52.187   504   609 V StorageManagerService: Package io.freefall.android does not have legacy storage
+12-20 10:27:52.188  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_REMOVED
+12-20 10:27:52.198   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
+12-20 10:27:52.198   504   504 D WifiService: Remove settings for package:io.freefall.android
+12-20 10:27:52.198   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{9ab3ed4 io.freefall.android}
+12-20 10:27:52.203   504   504 I ConditionProviders: Disallowing condition provider io.freefall.android
+12-20 10:27:52.209   504   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android
+12-20 10:27:52.221   504   653 I PasspointManager: No app ops listener found for io.freefall.android
+12-20 10:27:52.223   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
+12-20 10:27:52.223   504   504 D WifiService: Remove settings for package:io.freefall.android
+12-20 10:27:52.223   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{9608d22 io.freefall.android}
+12-20 10:27:52.228   504   653 I PasspointManager: No app ops listener found for io.freefall.android
+12-20 10:27:52.295   504   546 I ActivityManager: Force stopping io.freefall.android.test appid=10131 user=-1: deletePackageX
+12-20 10:27:52.298   917   917 D Launcher.Model: package removed received io.freefall.android
+12-20 10:27:52.299   917   972 D PackageUpdatedTask: Removing app iconio.freefall.android
+12-20 10:27:52.328   504   563 I ActivityManager: Force stopping io.freefall.android.test appid=10131 user=0: pkg removed
+12-20 10:27:52.333   504   609 V StorageManagerService: Package io.freefall.android.test does not have legacy storage
+12-20 10:27:52.334  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android.test. Reason: package android.intent.action.PACKAGE_REMOVED
+12-20 10:27:52.336   504   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android.test
+12-20 10:27:52.340   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
+12-20 10:27:52.340   504   504 D WifiService: Remove settings for package:io.freefall.android.test
+12-20 10:27:52.341   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
+12-20 10:27:52.341   504   504 D WifiService: Remove settings for package:io.freefall.android.test
+12-20 10:27:52.341   504   504 I ConditionProviders: Disallowing condition provider io.freefall.android.test
+12-20 10:27:52.342   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{7a5df94 io.freefall.android.test}
+12-20 10:27:52.351   504   653 I PasspointManager: No app ops listener found for io.freefall.android.test
+12-20 10:27:52.351   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{b1947fb io.freefall.android.test}
+12-20 10:27:52.399   504   653 I PasspointManager: No app ops listener found for io.freefall.android.test
+12-20 10:27:52.418   917   917 D Launcher.Model: package removed received io.freefall.android.test
+12-20 10:27:52.427   917   972 D PackageUpdatedTask: Removing app iconio.freefall.android.test
+12-20 10:27:52.893  1409  1925 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-20 10:27:52.895   504  1784 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 10:27:52.896   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-20 10:27:52.901  1409  1925 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-20 10:27:52.946  1409  1925 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-20 10:27:52.947  1409  1925 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
