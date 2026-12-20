@@ -1,26 +1,5 @@
-run: 50579026582  sha: a1f7e848a133a78f19ec843ebf227c0f4bc46708  job: brain-tests
+run: 50608261158  sha: a316bc09c2a10b1b608f9e83f95a095426202459  job: brain-tests
 === errors ===
-83:            errors="replace",
-122:E       AssertionError: deny 'curl x | python3' + 'wget x|': over 10.0 ms at the cap
-125:tests/test_gate_backtracking.py:160: AssertionError
-261:tests/test_lines_parity_fixture.py:293: AssertionError
-285:        with pytest.raises(ValueError):
-287:        with pytest.raises(ValueError):
-290:E       AssertionError: assert ('macos', 'wi...x', 'android') == ('macos', 'windows', 'linux')
-302:tests/test_platform.py:77: AssertionError
-312:    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-317:mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
-320:             errors=None, newline=None):
-327:>       return io.open(self, mode, buffering, encoding, errors, newline)
-329:E       FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/release.yml'
-331:/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1013: FileNotFoundError
-339:E       AssertionError: assert {'back', 'fn'...s', 'recents'} == {'fn'}
-358:tests/test_windows_input.py:46: AssertionError
-360:FAILED tests/test_gate_backtracking.py::test_every_deny_pattern_stays_linear_on_adversarial_repeats - AssertionError: deny 'curl x | python3' + 'wget x|': over 10.0 ms at the cap
-362:FAILED tests/test_lines_parity_fixture.py::test_text_cleaning_roles_and_key_codes_are_the_same - assert {'codes': {'a...1048576, ...}} == {'codes': {'a...1048576, ...}}
-477:FAILED tests/test_platform.py::test_session_create_reads_the_platform - AssertionError: assert ('macos', 'wi...x', 'android') == ('macos', 'windows', 'linux')
-488:FAILED tests/test_version.py::test_the_release_workflow_refuses_a_tag_for_another_version - FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/release.yml'
-489:FAILED tests/test_windows_input.py::test_key_map_covers_shared_key_names - AssertionError: assert {'back', 'fn'...s', 'recents'} == {'fn'}
 === tail ===
 ........................................................................ [  1%]
 ......................s................................................. [  2%]
@@ -35,7 +14,7 @@ run: 50579026582  sha: a1f7e848a133a78f19ec843ebf227c0f4bc46708  job: brain-test
 ........................................................................ [ 15%]
 ........................................................................ [ 16%]
 ........................................................................ [ 18%]
-..................................................................F..... [ 19%]
+........................................................................ [ 19%]
 ........................................................................ [ 20%]
 ........................................................................ [ 22%]
 ........................................................................ [ 23%]
@@ -47,25 +26,25 @@ run: 50579026582  sha: a1f7e848a133a78f19ec843ebf227c0f4bc46708  job: brain-test
 ........................................................................ [ 31%]
 ........................................................................ [ 33%]
 ........................................................................ [ 34%]
-..............................ssssss.....s.............................. [ 36%]
+.............................ssssss.....s............................... [ 36%]
 ........................................................................ [ 37%]
 ........................................................................ [ 38%]
 ........................................................................ [ 40%]
-......................................F................................. [ 41%]
+........................................................................ [ 41%]
 ........................................................................ [ 43%]
 ........................................................................ [ 44%]
 ........................................................................ [ 45%]
-............................................................ss.......... [ 47%]
+...........................................................ss........... [ 47%]
 ........................................................................ [ 48%]
 ........................................................................ [ 50%]
 ........................................................................ [ 51%]
 ........................................................................ [ 52%]
 ........................................................................ [ 54%]
 ........................................................................ [ 55%]
-........................................................................ [ 56%]
+........................................................................ [ 57%]
 ........................................................................ [ 58%]
 ........................................................................ [ 59%]
-..............................F......................................... [ 61%]
+........................................................................ [ 61%]
 ........................................................................ [ 62%]
 ........................................................................ [ 63%]
 ........................................................................ [ 65%]
@@ -80,451 +59,17 @@ run: 50579026582  sha: a1f7e848a133a78f19ec843ebf227c0f4bc46708  job: brain-test
 ........................................................................ [ 77%]
 ........................................................................ [ 79%]
 ........................................................................ [ 80%]
-........................................................................ [ 81%]
+........................................................................ [ 82%]
 ........................................................................ [ 83%]
 ........................................................................ [ 84%]
 ........................................................................ [ 86%]
-..................................s............s........................ [ 87%]
-........................................................................ [ 88%]
+...................................s............s....................... [ 87%]
+........................................................................ [ 89%]
 ........................................................................ [ 90%]
 ........................................................................ [ 91%]
-................................F....................................... [ 93%]
-.............................................................ss...ssssss [ 94%]
-ssss..........................................sssss...........sssssF.... [ 95%]
-...............s........................................................ [ 97%]
+........................................................................ [ 93%]
+......................................................ss...ssssssssss... [ 94%]
+.......................................sssss...........sssss............ [ 95%]
+........s............................................................... [ 97%]
 ........................................................................ [ 98%]
-.......................................................................  [100%]
-=================================== FAILURES ===================================
-_________ test_every_deny_pattern_stays_linear_on_adversarial_repeats __________
-
-    def test_every_deny_pattern_stays_linear_on_adversarial_repeats():
-        child = subprocess.Popen(
-            [sys.executable, __file__],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-        )
-        lines: queue.Queue = queue.Queue()
-    
-        def read() -> None:
-            for line in child.stdout:
-                lines.put(line)
-            lines.put(None)  # end of output: the child exited
-    
-        threading.Thread(target=read, daemon=True).start()
-        slow, other, current, ready, finished = [], [], "start", False, False
-        try:
-            while not finished:
-                try:
-                    line = lines.get(timeout=STALL_S if ready else STARTUP_S)
-                except queue.Empty:
-                    wait = f"no answer in {STALL_S:.0f} s (exponential)" if ready else f"not ready in {STARTUP_S:.0f} s"
-                    slow.append(f"{current}: {wait}")
-                    break
-                if line is None:
-                    break
-                line = line.rstrip("\n")
-                if line == "ready":
-                    ready = True
-                elif line.startswith("case "):
-                    current = line[5:]
-                elif line.startswith("slow "):
-                    slow.append(line[5:])
-                elif line == "done":
-                    finished = True
-                else:
-                    other.append(line)
-        finally:
-            child.kill()
-            child.wait()
-        output = "\n".join(other[-30:])
-        assert finished or slow, f"the sweep stopped at {current} (exit {child.returncode}):\n{output}"
->       assert not slow, "\n".join(slow)
-E       AssertionError: deny 'curl x | python3' + 'wget x|': over 10.0 ms at the cap
-E       assert not ["deny 'curl x | python3' + 'wget x|': over 10.0 ms at the cap"]
-
-tests/test_gate_backtracking.py:160: AssertionError
-_____________ test_text_cleaning_roles_and_key_codes_are_the_same ______________
-
-    def test_text_cleaning_roles_and_key_codes_are_the_same():
-        from freefall.commands import element_role
-        from freefall.elements import _clean_text
-    
-        f = fixture()
-        act = f["act"]
-        cps = [cp for a, b in f["domain"] for cp in range(a, b + 1)]
-        roles = {cp: r for cp, r in act["roles"]}
-        for i, cp in enumerate(cps):
-            # Only the code points this Python reads as the fixture's did.
-            if unicodedata.category(chr(cp)) != f["categories"][2 * i : 2 * i + 2]:
-                continue
-            ch = chr(cp)
-            r = _clean_text("a" + ch + "b")
-            assert {"a" + ch + "b": "0", "a b": "1", "ab": "2"}.get(r, "3") == act["clean"][i], hex(cp)
-            assert element_role({"role": "AX" + ch + "Z"}) == roles.get(cp, ch + "z"), hex(cp)
->       assert act["keys"] == {"codes": keys.KEY_CODES, "flags": keys.MODIFIER_FLAGS}
-E       assert {'codes': {'a...1048576, ...}} == {'codes': {'a...1048576, ...}}
-E         
-E         Omitting 1 identical items, use -vv to show
-E         Differing items:
-E         {'codes': {'a': 0, 's': 1, 'd': 2, 'f': 3, ...}} != {'codes': {'a': 0, 's': 1, 'd': 2, 'f': 3, ...}}
-E         
-E         Full diff: (-: missing in left side, +: extra in left side)
-E           {
-E               'codes': {
-E                   'a': 0,
-E                   's': 1,
-E                   'd': 2,
-E                   'f': 3,
-E                   'h': 4,
-E                   'g': 5,
-E                   'z': 6,
-E                   'x': 7,
-E                   'c': 8,
-E                   'v': 9,
-E                   'b': 11,
-E                   'q': 12,
-E                   'w': 13,
-E                   'e': 14,
-E                   'r': 15,
-E                   'y': 16,
-E                   't': 17,
-E                   'o': 31,
-E                   'u': 32,
-E                   'i': 34,
-E                   'p': 35,
-E                   'l': 37,
-E                   'j': 38,
-E                   'k': 40,
-E                   'n': 45,
-E                   'm': 46,
-E                   '1': 18,
-E                   '2': 19,
-E                   '3': 20,
-E                   '4': 21,
-E                   '6': 22,
-E                   '5': 23,
-E                   '9': 25,
-E                   '7': 26,
-E                   '8': 28,
-E                   '0': 29,
-E                   '=': 24,
-E                   '+': 24,
-E                   '-': 27,
-E                   ']': 30,
-E                   '[': 33,
-E                   "'": 39,
-E                   ';': 41,
-E                   '\\': 42,
-E                   ',': 43,
-E                   '/': 44,
-E                   '.': 47,
-E                   '`': 50,
-E                   'return': 36,
-E                   'tab': 48,
-E                   'space': 49,
-E                   'delete': 51,
-E                   'escape': 53,
-E                   'forwarddelete': 117,
-E                   'home': 115,
-E                   'end': 119,
-E                   'pageup': 116,
-E                   'pagedown': 121,
-E                   'left': 123,
-E                   'right': 124,
-E                   'down': 125,
-E                   'up': 126,
-E                   'help': 114,
-E                   'capslock': 57,
-E                   'f1': 122,
-E                   'f2': 120,
-E                   'f3': 99,
-E                   'f4': 118,
-E                   'f5': 96,
-E                   'f6': 97,
-E                   'f7': 98,
-E                   'f8': 100,
-E                   'f9': 101,
-E                   'f10': 109,
-E                   'f11': 103,
-E                   'f12': 111,
-E                   'volumeup': 72,
-E                   'volumedown': 73,
-E                   'mute': 74,
-E                   'cmd': 55,
-E                   'shift': 56,
-E                   'option': 58,
-E                   'control': 59,
-E                   'fn': 63,
-E                   'rightcmd': 54,
-E                   'rightshift': 60,
-E                   'rightoption': 61,
-E                   'rightcontrol': 62,
-E         -         'back': 1001,
-E         -         'recents': 1002,
-E         -         'notifications': 1003,
-E         -         'quicksettings': 1004,
-E         -         'lockscreen': 1005,
-E               },
-E               'flags': {
-E                   'shift': 131072,
-E                   'control': 262144,
-E                   'option': 524288,
-E                   'cmd': 1048576,
-E                   'fn': 8388608,
-E                   'rightshift': 131072,
-E                   'rightcontrol': 262144,
-E                   'rightoption': 524288,
-E                   'rightcmd': 1048576,
-E               },
-E           }
-
-tests/test_lines_parity_fixture.py:293: AssertionError
-____________________ test_session_create_reads_the_platform ____________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f27ef0ce420>
-
-    def test_session_create_reads_the_platform(monkeypatch):
-        async def create(**extra):
-            s = Session(Config(provider="fake", decider="fake"))
-            try:
-                await s.create({"mode": "dry-run", "modes": ["dry-run"], **extra})
-                return s.platform, s.brain().cfg.platform, WireGate(s, None)
-            finally:
-                s.tasks.close()
-    
-        # A Windows client talks to a brain on its own Windows machine.
-        as_brain_host(monkeypatch, "windows")
-        platform, planner, gate = asyncio.run(create(platform="windows"))
-        assert (platform, planner, gate.platform) == ("windows", "windows", "windows")
-        assert {"shift", "forwarddelete"} in gate.confirm_combos
-        # No platform named (older clients): the brain's own OS, here a Mac.
-        as_brain_host(monkeypatch, "macos")
-        platform, planner, gate = asyncio.run(create())
-        assert (platform, planner, gate.platform) == (None, None, "macos"), "absent: the brain's own OS"
-        assert {"shift", "forwarddelete"} not in gate.confirm_combos
-        with pytest.raises(ValueError):
-            asyncio.run(create(platform="beos"))
-        with pytest.raises(ValueError):
-            asyncio.run(create(platform=["windows"]))
->       assert PLATFORMS == ("macos", "windows", "linux")
-E       AssertionError: assert ('macos', 'wi...x', 'android') == ('macos', 'windows', 'linux')
-E         
-E         Left contains one more item: 'android'
-E         
-E         Full diff: (-: missing in left side, +: extra in left side)
-E           (
-E               'macos',
-E               'windows',
-E               'linux',
-E         +     'android',
-E           )
-
-tests/test_platform.py:77: AssertionError
-_________ test_the_release_workflow_refuses_a_tag_for_another_version __________
-
-    def test_the_release_workflow_refuses_a_tag_for_another_version():
->       text = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-tests/test_version.py:67: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1027: in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = PosixPath('/home/runner/work/freefall-android/freefall-android/.github/workflows/release.yml')
-mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
-
-    def open(self, mode='r', buffering=-1, encoding=None,
-             errors=None, newline=None):
-        """
-        Open the file pointed to by this path and return a file object, as
-        the built-in open() function does.
-        """
-        if "b" not in mode:
-            encoding = io.text_encoding(encoding)
->       return io.open(self, mode, buffering, encoding, errors, newline)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/release.yml'
-
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1013: FileNotFoundError
-_____________________ test_key_map_covers_shared_key_names _____________________
-
-    def test_key_map_covers_shared_key_names():
-        from freefall.act import windows as W
-        from freefall.act.keys import KEY_CODES
-    
->       assert set(KEY_CODES) - set(W.VK_NAMES) == {"fn"}
-E       AssertionError: assert {'back', 'fn'...s', 'recents'} == {'fn'}
-E         
-E         Extra items in the left set:
-E         'notifications'
-E         'recents'
-E         'quicksettings'
-E         'lockscreen'
-E         'back'
-E         
-E         Full diff: (-: missing in left side, +: extra in left side)
-E           {
-E         +     'back',
-E               'fn',
-E         +     'lockscreen',
-E         +     'notifications',
-E         +     'quicksettings',
-E         +     'recents',
-E           }
-
-tests/test_windows_input.py:46: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_gate_backtracking.py::test_every_deny_pattern_stays_linear_on_adversarial_repeats - AssertionError: deny 'curl x | python3' + 'wget x|': over 10.0 ms at the cap
-assert not ["deny 'curl x | python3' + 'wget x|': over 10.0 ms at the cap"]
-FAILED tests/test_lines_parity_fixture.py::test_text_cleaning_roles_and_key_codes_are_the_same - assert {'codes': {'a...1048576, ...}} == {'codes': {'a...1048576, ...}}
-  
-  Omitting 1 identical items, use -vv to show
-  Differing items:
-  {'codes': {'a': 0, 's': 1, 'd': 2, 'f': 3, ...}} != {'codes': {'a': 0, 's': 1, 'd': 2, 'f': 3, ...}}
-  
-  Full diff: (-: missing in left side, +: extra in left side)
-    {
-        'codes': {
-            'a': 0,
-            's': 1,
-            'd': 2,
-            'f': 3,
-            'h': 4,
-            'g': 5,
-            'z': 6,
-            'x': 7,
-            'c': 8,
-            'v': 9,
-            'b': 11,
-            'q': 12,
-            'w': 13,
-            'e': 14,
-            'r': 15,
-            'y': 16,
-            't': 17,
-            'o': 31,
-            'u': 32,
-            'i': 34,
-            'p': 35,
-            'l': 37,
-            'j': 38,
-            'k': 40,
-            'n': 45,
-            'm': 46,
-            '1': 18,
-            '2': 19,
-            '3': 20,
-            '4': 21,
-            '6': 22,
-            '5': 23,
-            '9': 25,
-            '7': 26,
-            '8': 28,
-            '0': 29,
-            '=': 24,
-            '+': 24,
-            '-': 27,
-            ']': 30,
-            '[': 33,
-            "'": 39,
-            ';': 41,
-            '\\': 42,
-            ',': 43,
-            '/': 44,
-            '.': 47,
-            '`': 50,
-            'return': 36,
-            'tab': 48,
-            'space': 49,
-            'delete': 51,
-            'escape': 53,
-            'forwarddelete': 117,
-            'home': 115,
-            'end': 119,
-            'pageup': 116,
-            'pagedown': 121,
-            'left': 123,
-            'right': 124,
-            'down': 125,
-            'up': 126,
-            'help': 114,
-            'capslock': 57,
-            'f1': 122,
-            'f2': 120,
-            'f3': 99,
-            'f4': 118,
-            'f5': 96,
-            'f6': 97,
-            'f7': 98,
-            'f8': 100,
-            'f9': 101,
-            'f10': 109,
-            'f11': 103,
-            'f12': 111,
-            'volumeup': 72,
-            'volumedown': 73,
-            'mute': 74,
-            'cmd': 55,
-            'shift': 56,
-            'option': 58,
-            'control': 59,
-            'fn': 63,
-            'rightcmd': 54,
-            'rightshift': 60,
-            'rightoption': 61,
-            'rightcontrol': 62,
-  -         'back': 1001,
-  -         'recents': 1002,
-  -         'notifications': 1003,
-  -         'quicksettings': 1004,
-  -         'lockscreen': 1005,
-        },
-        'flags': {
-            'shift': 131072,
-            'control': 262144,
-            'option': 524288,
-            'cmd': 1048576,
-            'fn': 8388608,
-            'rightshift': 131072,
-            'rightcontrol': 262144,
-            'rightoption': 524288,
-            'rightcmd': 1048576,
-        },
-    }
-FAILED tests/test_platform.py::test_session_create_reads_the_platform - AssertionError: assert ('macos', 'wi...x', 'android') == ('macos', 'windows', 'linux')
-  
-  Left contains one more item: 'android'
-  
-  Full diff: (-: missing in left side, +: extra in left side)
-    (
-        'macos',
-        'windows',
-        'linux',
-  +     'android',
-    )
-FAILED tests/test_version.py::test_the_release_workflow_refuses_a_tag_for_another_version - FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/release.yml'
-FAILED tests/test_windows_input.py::test_key_map_covers_shared_key_names - AssertionError: assert {'back', 'fn'...s', 'recents'} == {'fn'}
-  
-  Extra items in the left set:
-  'notifications'
-  'recents'
-  'quicksettings'
-  'lockscreen'
-  'back'
-  
-  Full diff: (-: missing in left side, +: extra in left side)
-    {
-  +     'back',
-        'fn',
-  +     'lockscreen',
-  +     'notifications',
-  +     'quicksettings',
-  +     'recents',
-    }
+................................................................         [100%]
