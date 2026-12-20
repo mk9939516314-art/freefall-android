@@ -30,6 +30,7 @@ object Overlay {
     private var dot: View? = null
     private var pill: LinearLayout? = null
     private var hideDot: Runnable? = null
+    private var sentinel: View? = null
 
     private fun dp(v: Int): Int = ((svc?.resources?.displayMetrics?.density ?: 3f) * v).toInt()
 
@@ -41,8 +42,8 @@ object Overlay {
     }
 
     fun detach() = main.post {
-        listOf(chip, dot, pill).forEach { v -> v?.let { try { wm?.removeView(it) } catch (_: Exception) {} } }
-        chip = null; dot = null; pill = null; svc = null; wm = null
+        listOf(chip, dot, pill, sentinel).forEach { v -> v?.let { try { wm?.removeView(it) } catch (_: Exception) {} } }
+        chip = null; dot = null; pill = null; sentinel = null; svc = null; wm = null
     }
 
     private fun params(flags: Int, gravity: Int, w: Int = WindowManager.LayoutParams.WRAP_CONTENT) =
@@ -65,8 +66,30 @@ object Overlay {
         val manager = wm ?: return
         if (!AgentState.running) {
             chip?.let { try { manager.removeView(it) } catch (_: Exception) {} }
-            chip = null; chipText = null
+            sentinel?.let { try { manager.removeView(it) } catch (_: Exception) {} }
+            chip = null; chipText = null; sentinel = null
             return
+        }
+        if (sentinel == null) {
+            // A 1 px window that is told about every touch outside it: the reliable way to notice the user's finger,
+            // since accessibility touch events only arrive for services that take over touch exploration.
+            val v = View(s)
+            v.setOnTouchListener { _, e ->
+                if (e.action == MotionEvent.ACTION_OUTSIDE && SystemClock.uptimeMillis() >= ((svc as? AgentAccessibilityService)?.ownTouchUntil ?: 0L)) {
+                    (svc as? AgentAccessibilityService)?.userEventListener?.invoke("touch")
+                }
+                false
+            }
+            sentinel = v
+            manager.addView(
+                v,
+                WindowManager.LayoutParams(
+                    1, 1, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
+                    PixelFormat.TRANSLUCENT,
+                ).apply { gravity = Gravity.TOP or Gravity.START },
+            )
         }
         if (chip == null) {
             val ctx = ContextThemeWrapper(s, android.R.style.Theme_DeviceDefault)

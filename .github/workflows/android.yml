@@ -74,6 +74,13 @@ jobs:
 
   emulator:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 30, target: default, name: emulator-api30 }
+          - { api: 33, target: google_apis, name: emulator-api33 }
+          - { api: 34, target: google_apis, name: emulator-api34 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -86,21 +93,23 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm | tee diag.txt; nproc | tee -a diag.txt; free -m | tee -a diag.txt
       - name: Instrumented end-to-end test on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
+          api-level: ${{ matrix.api }}
           arch: x86_64
-          target: google_apis
+          target: ${{ matrix.target }}
           profile: pixel_6
-          ram-size: 4096M
-          heap-size: 576M
-          disk-size: 8G
-          emulator-boot-timeout: 1500
+          emulator-boot-timeout: 900
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash .github/scripts/emulator-e2e.sh
       - name: Publish log
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-        run: .github/scripts/publish-log.sh emulator.log logcat.txt screen.png
+        run: |
+          cp diag.txt emulator.log.diag 2>/dev/null || true
+          [ -f emulator.log ] || cp diag.txt emulator.log
+          cp emulator.log "${{ matrix.name }}.log"
+          .github/scripts/publish-log.sh "${{ matrix.name }}.log" logcat.txt screen.png
