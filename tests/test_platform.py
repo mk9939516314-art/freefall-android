@@ -163,3 +163,21 @@ def test_android_system_keys_are_global_shortcuts_for_private_mode():
     from freefall.brain.loop import GLOBAL_COMBOS
 
     assert {"home"} in GLOBAL_COMBOS["android"] and {"recents"} in GLOBAL_COMBOS["android"]
+
+
+def test_android_sessions_may_send_element_tables_without_a_target_app():
+    import inspect
+
+    from freefall.server import session as sess
+
+    src = inspect.getsource(sess.Session._tables_ok)
+    assert "android" in src
+    s = sess.Session.__new__(sess.Session)
+    s.local, s.target_app, s.platform = False, None, "android"
+    assert s._tables_ok() is True
+    s.platform = "linux"
+    assert s._tables_ok() is False
+    s.target_app = "Notes"
+    assert s._tables_ok() is True
+    s.local = True
+    assert s._tables_ok() is False

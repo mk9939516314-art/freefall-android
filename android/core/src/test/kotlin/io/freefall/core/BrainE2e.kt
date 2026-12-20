@@ -54,6 +54,7 @@ object BrainE2e {
             check(c.results.any { it.observed?.get("planned").toString().contains("tap") }) { "the demo click was planned as a tap: ${c.results}" }
             check(c.said.any { it.contains("dry run") }) { "said ${c.said}" }
             check(f.input.posted.isEmpty()) { "dry-run posts nothing" }
+            check(c.log.none { it.contains("bad_event") }) { "the brain accepted every event we sent: ${c.log}" }
             t.close()
         }
     }
@@ -86,7 +87,7 @@ object BrainE2e {
             val c = Client(ClientConfig("freefall-test/0.1", platform = "android"), t, f.backends)
             c.start(5000)
             runDemo(c)
-            check(c.log.none { it.contains("invalid platform") }) { c.log.toString() }
+            check(c.log.none { it.contains("invalid platform") || it.contains("bad_event") }) { c.log.toString() }
             t.close()
         }
     }

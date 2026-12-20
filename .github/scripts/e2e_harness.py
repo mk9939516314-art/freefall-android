@@ -125,7 +125,7 @@ def main():
     # 1. Plan only: nothing is touched.
     start_agent("dry-run")
     write_script(type_it)
-    run_task("type hello")
+    run_task("put a friendly greeting in the message box")
     time.sleep(1)
     check("plan-only run finished", probe().get("status") == "Done", json.dumps(probe())[:500])
     check("plan-only posts nothing", box() == "", box())
@@ -134,7 +134,7 @@ def main():
     # 2. Act: a real tap focuses the field and the text lands in it.
     start_agent("drive")
     write_script(type_it)
-    run_task("type hello")
+    run_task("put a friendly greeting in the message box")
     p = wait("typed text", lambda p: p.get("box") == "hello from Freefall", timeout=15)
     check("a real tap + typing through accessibility filled the field", p.get("box") == "hello from Freefall", json.dumps(p)[:700])
     bc("clearbox")
