@@ -1,116 +1,28 @@
---------- beginning of main
---------- beginning of system
---------- beginning of kernel
-12-20 18:33:37.886  1452  1452 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 18:33:37.888   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-20 18:33:37.888   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 18:33:37.891   698   698 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
-12-20 18:33:38.170   506   546 I ActivityManager: Start proc 2306:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-20 18:33:38.719  2340  2340 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-20 18:33:38.750  2340  2340 I AndroidRuntime: Using default boot image
-12-20 18:33:38.750  2340  2340 I AndroidRuntime: Leaving lock profiling enabled
-12-20 18:33:38.847  2340  2340 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-20 18:33:38.908  2340  2340 D AndroidRuntime: Shutting down VM
-12-20 18:33:44.180  2306  2357 D ProfileInstaller: Installing profile for io.freefall.android
-12-20 18:34:00.962   506   545 I ActivityManager: Force stopping io.freefall.android appid=10130 user=-1: installPackageLI
-12-20 18:34:00.962   506   545 I ActivityManager: Killing 2306:io.freefall.android/u0a130 (adj 100): stop io.freefall.android due to installPackageLI
-12-20 18:34:00.962   506   564 I PackageManager: Update package io.freefall.android code path from /data/app/~~S4NJYs5bbw_pixw1Phi-jg==/io.freefall.android-kcL7eLYwrHyS2hqg36xcyQ== to /data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q==; Retain data and using new
-12-20 18:34:00.962   506   564 I PackageManager: Update package io.freefall.android resource path from /data/app/~~S4NJYs5bbw_pixw1Phi-jg==/io.freefall.android-kcL7eLYwrHyS2hqg36xcyQ== to /data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q==; Retain data and using new
-12-20 18:34:01.019   506   564 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: pkg removed
-12-20 18:34:01.032   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 18:34:01.059  1452  1452 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_REMOVED
-12-20 18:34:01.116   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-20 18:34:01.116   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 18:34:01.116  1452  1452 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 18:34:01.130   698   698 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
-12-20 18:34:01.194   506   544 V AccessibilityManagerService: A enabled service requesting a11y button ComponentInfo{io.freefall.android/io.freefall.app.AgentAccessibilityService} should be assign to the button or shortcut.
-12-20 18:34:01.194   506   546 I ActivityManager: Start proc 2413:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-20 18:34:01.423   506   564 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.freefall.android.test token=3 restoreSet=0
-12-20 18:34:01.486   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-20 18:34:01.486   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 18:34:01.487   698   698 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android.test
-12-20 18:34:01.490  1452  1452 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android.test. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 18:34:01.894  2472  2472 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-20 18:34:01.896  2472  2472 I AndroidRuntime: Using default boot image
-12-20 18:34:01.896  2472  2472 I AndroidRuntime: Leaving lock profiling enabled
-12-20 18:34:01.951  2472  2472 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-20 18:34:01.953   506   533 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: start instr
-12-20 18:34:01.953   506   533 I ActivityManager: Killing 2413:io.freefall.android/u0a130 (adj 100): stop io.freefall.android due to start instr
-12-20 18:34:01.965   506   546 I ActivityManager: Start proc 2484:io.freefall.android/u0a130 for added application io.freefall.android
-12-20 18:34:02.061  2484  2484 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[io.freefall.android]: x86_64, null instrumentation[io.freefall.android.test]: null, null
-12-20 18:34:02.068  2484  2484 I chatty  : uid=10130(u0_a130) io.freefall.android identical 1 line
-12-20 18:34:02.172  2484  2484 I chatty  : uid=10130(u0_a130) io.freefall.android identical 2 lines
-12-20 18:34:02.235  2484  2505 I TestRequestBuilder: Scanning classpath to find tests in paths [/data/app/~~CqQWR2giO8Fx9IcTqoVCtw==/io.freefall.android.test-HsIP5lhkma3l98ilNMzVlQ==/base.apk]
-12-20 18:34:02.272  2484  2505 I TestRunner: started: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
-12-20 18:34:07.704  2484  2530 D ProfileInstaller: Installing profile for io.freefall.android
-12-20 18:34:07.896   506  2531 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q==/base.apk pkg=io.freefall.android isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q==/oat classLoaderContext=PCL[]{}
-12-20 18:34:07.897   431   435 V installd: DexInv: --- BEGIN '/data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q==/base.apk' ---
-12-20 18:34:07.936  2532  2532 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-12-20 18:34:08.230   431   435 V installd: DexInv: --- END '/data/app/~~J_FQFkUQ3xgD9I6lf5tJag==/io.freefall.android-6UUU2FEjWXyHtgtuU50V3Q==/base.apk' (success) ---
-12-20 18:34:08.336   506  2531 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~CqQWR2giO8Fx9IcTqoVCtw==/io.freefall.android.test-HsIP5lhkma3l98ilNMzVlQ==/base.apk pkg=io.freefall.android.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~CqQWR2giO8Fx9IcTqoVCtw==/io.freefall.android.test-HsIP5lhkma3l98ilNMzVlQ==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}}
-12-20 18:34:08.336   431   435 V installd: DexInv: --- BEGIN '/data/app/~~CqQWR2giO8Fx9IcTqoVCtw==/io.freefall.android.test-HsIP5lhkma3l98ilNMzVlQ==/base.apk' ---
-12-20 18:34:08.343  2543  2543 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~CqQWR2giO8Fx9IcTqoVCtw==/io.freefall.android.test-HsIP5lhkma3l98ilNMzVlQ== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-12-20 18:34:08.400   431   435 V installd: DexInv: --- END '/data/app/~~CqQWR2giO8Fx9IcTqoVCtw==/io.freefall.android.test-HsIP5lhkma3l98ilNMzVlQ==/base.apk' (success) ---
-12-20 18:34:08.438   506  2531 I BackgroundDexOptService: Pinning optimized code {io.freefall.android, android, io.freefall.android.test}
-12-20 18:34:08.438   506  2531 D IorapForwardingService: onPackagesUpdated: io.freefall.android
-12-20 18:34:08.438   506  2531 D IorapForwardingService: onPackagesUpdated: io.freefall.android.test
-12-20 18:35:45.816  2484  2505 E TestRunner: failed: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
-12-20 18:35:45.817  2484  2505 E TestRunner: io.freefall.android/io.freefall.app.AgentAccessibilityService
-12-20 18:35:45.817  2484  2505 E TestRunner:      button:{io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-20 18:35:45.817  2484  2505 E TestRunner:      Enabled services:{{io.freefall.android/io.freefall.app.AgentAccessibilityService}}
-12-20 18:35:45.817  2484  2505 E TestRunner: 	at io.freefall.app.AgentE2ETest.ensureAccessibility(AgentE2ETest.kt:57)
-12-20 18:35:45.817  2484  2505 E TestRunner: 	at io.freefall.app.AgentE2ETest.theWholeProductOnAPhone(AgentE2ETest.kt:110)
-12-20 18:35:45.818  2484  2505 I TestRunner: finished: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
-12-20 18:35:45.826   506  1510 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: finished inst
-12-20 18:35:45.826   506  1510 I ActivityManager: Killing 2484:io.freefall.android/u0a130 (adj 0): stop io.freefall.android due to finished inst
-12-20 18:35:45.834  2472  2472 D AndroidRuntime: Shutting down VM
-12-20 18:35:46.467   506   545 I ActivityManager: Force stopping io.freefall.android appid=10130 user=-1: deletePackageX
-12-20 18:35:46.471   506   564 I PackageManager: Removing permission io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by io.freefall.android
-12-20 18:35:46.471   506   564 W PackageManager: Removing dangling permission: io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package io.freefall.android
-12-20 18:35:46.530   506   564 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: pkg removed
-12-20 18:35:46.533   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 18:35:46.533   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
-12-20 18:35:46.533   506   610 V StorageManagerService: Package io.freefall.android does not have legacy storage
-12-20 18:35:46.534  1452  1452 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_REMOVED
-12-20 18:35:46.538   506   506 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
-12-20 18:35:46.538   506   506 D WifiService: Remove settings for package:io.freefall.android
-12-20 18:35:46.539   506   506 I ConditionProviders: Disallowing condition provider io.freefall.android
-12-20 18:35:46.539   506   649 D WifiConfigManager: Remove all networks for app ApplicationInfo{bb00da0 io.freefall.android}
-12-20 18:35:46.544   955   955 D Launcher.Model: package removed received io.freefall.android
-12-20 18:35:46.544   955  1062 D PackageUpdatedTask: Removing app iconio.freefall.android
-12-20 18:35:46.549   506   649 I PasspointManager: No app ops listener found for io.freefall.android
-12-20 18:35:46.562   506   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android
-12-20 18:35:46.563   506   506 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
-12-20 18:35:46.563   506   506 D WifiService: Remove settings for package:io.freefall.android
-12-20 18:35:46.563   506   649 D WifiConfigManager: Remove all networks for app ApplicationInfo{fe257fc io.freefall.android}
-12-20 18:35:46.593   506   649 I PasspointManager: No app ops listener found for io.freefall.android
-12-20 18:35:46.681   506   545 I ActivityManager: Force stopping io.freefall.android.test appid=10131 user=-1: deletePackageX
-12-20 18:35:46.794  1452  1969 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 18:35:46.796  1452  1969 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 18:35:46.807   506   564 I ActivityManager: Force stopping io.freefall.android.test appid=10131 user=0: pkg removed
-12-20 18:35:46.809   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 18:35:46.809   506   545 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
-12-20 18:35:46.810  1452  1452 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android.test. Reason: package android.intent.action.PACKAGE_REMOVED
-12-20 18:35:46.811   506   610 V StorageManagerService: Package io.freefall.android.test does not have legacy storage
-12-20 18:35:46.816   506   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android.test
-12-20 18:35:46.817   955   955 D Launcher.Model: package removed received io.freefall.android.test
-12-20 18:35:46.818   955  1062 D PackageUpdatedTask: Removing app iconio.freefall.android.test
-12-20 18:35:46.818   506   506 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
-12-20 18:35:46.818   506   506 D WifiService: Remove settings for package:io.freefall.android.test
-12-20 18:35:46.819   506   649 D WifiConfigManager: Remove all networks for app ApplicationInfo{f8b3d6d io.freefall.android.test}
-12-20 18:35:46.819   506   506 I ConditionProviders: Disallowing condition provider io.freefall.android.test
-12-20 18:35:46.824   506   506 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
-12-20 18:35:46.824   506   506 D WifiService: Remove settings for package:io.freefall.android.test
-12-20 18:35:46.861   506   649 I PasspointManager: No app ops listener found for io.freefall.android.test
-12-20 18:35:46.861   506   649 D WifiConfigManager: Remove all networks for app ApplicationInfo{4c36720 io.freefall.android.test}
-12-20 18:35:46.928  1452  1969 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 18:35:46.929  1452  1969 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 18:35:46.932   506   649 I PasspointManager: No app ops listener found for io.freefall.android.test
-     attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=0}
-     shortcut key:{}
-     button:{io.freefall.android/io.freefall.app.AgentAccessibilityService}
+12-20 18:48:45.912   506   802 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-20 18:48:45.912  1481  1481 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
+12-20 18:48:45.917   506   549 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-20 18:48:45.917   704   704 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
+12-20 18:48:46.500   506   550 I ActivityManager: Start proc 2340:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
+12-20 18:48:48.081  2377  2377 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-20 18:48:48.083  2377  2377 I AndroidRuntime: Using default boot image
+12-20 18:48:48.083  2377  2377 I AndroidRuntime: Leaving lock profiling enabled
+12-20 18:48:48.197  2377  2377 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-20 18:48:48.208  2377  2377 D AndroidRuntime: Shutting down VM
+12-20 18:48:48.701   506   537 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.freefall.android/.MainActivity} from uid 2000
+12-20 18:48:52.457  2340  2398 D ProfileInstaller: Installing profile for io.freefall.android
+12-20 18:49:22.747   506  2540 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~9Sw7aaoun-6MWB5sdfK2lw==/io.freefall.android-A2q75JPDlCaUuSwatcQsFg==/base.apk pkg=io.freefall.android isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~9Sw7aaoun-6MWB5sdfK2lw==/io.freefall.android-A2q75JPDlCaUuSwatcQsFg==/oat classLoaderContext=PCL[]{}
+12-20 18:49:22.748   418   583 V installd: DexInv: --- BEGIN '/data/app/~~9Sw7aaoun-6MWB5sdfK2lw==/io.freefall.android-A2q75JPDlCaUuSwatcQsFg==/base.apk' ---
+12-20 18:49:22.804  2541  2541 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~9Sw7aaoun-6MWB5sdfK2lw==/io.freefall.android-A2q75JPDlCaUuSwatcQsFg== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-20 18:49:23.250   418   583 V installd: DexInv: --- END '/data/app/~~9Sw7aaoun-6MWB5sdfK2lw==/io.freefall.android-A2q75JPDlCaUuSwatcQsFg==/base.apk' (success) ---
+12-20 18:49:23.422   506  2540 I BackgroundDexOptService: Pinning optimized code {io.freefall.android, android}
+12-20 18:49:23.422   506  2540 D IorapForwardingService: onPackagesUpdated: io.freefall.android
+     button:{}
      button target:{null}
-     Bound services:{}
-     Enabled services:{}
+     Bound services:{Service[label=Freefall, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=50, requestA11yBtn=true]}
+     Enabled services:{{io.freefall.android/io.freefall.app.AgentAccessibilityService}}
      Binding services:{}
      Crashed services:{}]
+Display[0] : 
+Window[AccessibilityWindowInfo[title=Navigation bar, displayId=0, id=5, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,2274,1080,2400)), bounds=Rect(0, 2274 - 1080, 2400), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
+Window[AccessibilityWindowInfo[title=null, displayId=0, id=0, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,1080,63)), bounds=Rect(0, 0 - 1080, 63), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
+Window[AccessibilityWindowInfo[title=Quickstep, displayId=0, id=1, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]
