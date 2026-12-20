@@ -1,0 +1,8 @@
+run: 50612751372  sha: 3f3d316b8f2e8d37cf191a02998e85ee2d70833d  job: emulator
+=== errors ===
+=== tail ===
+crw-rw-rw- 1 root kvm 10, 232 Dec 20 10:21 /dev/kvm
+2
+               total        used        free      shared  buff/cache   available
+Mem:            7775        1539        4445          46        2102        6235
+Swap:           3071           0        3071
