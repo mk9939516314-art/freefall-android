@@ -74,7 +74,7 @@ def test_session_create_reads_the_platform(monkeypatch):
         asyncio.run(create(platform="beos"))
     with pytest.raises(ValueError):
         asyncio.run(create(platform=["windows"]))
-    assert PLATFORMS == ("macos", "windows", "linux")
+    assert PLATFORMS == ("macos", "windows", "linux", "android")
 
 
 def test_gate_uses_the_clients_platform_not_the_brains(monkeypatch):
@@ -142,3 +142,24 @@ def test_a_windows_session_plans_ctrl_end_to_end(monkeypatch):
 
     lines = asyncio.run(run())
     assert lines == ["press control+="], lines
+
+
+def test_android_is_a_platform_with_touch_keys_and_its_own_prompt():
+    from freefall.act import keys
+    from freefall.brain.prompt import _platform_prompt
+    from freefall.platforms import PLATFORM_NAMES, resolve_platform
+
+    assert resolve_platform("android") == "android" and PLATFORM_NAMES["android"] == "Android"
+    for name in ("back", "recents", "notifications", "quicksettings", "lockscreen", "home"):
+        assert keys.parse_combo(name) == [name]
+    assert keys.parse_combo("appswitch") == ["recents"]
+    assert "back" not in keys.KEY_CODES, "the shared key-code table stays identical across clients"
+    prompt = _platform_prompt("android")
+    assert "Android phone" in prompt and "press back" in prompt and "open \"App Name\"" in prompt
+    assert "Windows" not in prompt and "ctrl+t" not in prompt.split("Commands")[0]
+
+
+def test_android_system_keys_are_global_shortcuts_for_private_mode():
+    from freefall.brain.loop import GLOBAL_COMBOS
+
+    assert {"home"} in GLOBAL_COMBOS["android"] and {"recents"} in GLOBAL_COMBOS["android"]

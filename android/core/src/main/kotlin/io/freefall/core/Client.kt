@@ -153,7 +153,8 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
 
     fun sendText(text: String) = send(Ev.INPUT_TEXT_APPEND, linkedMapOf("text" to text))
 
-    fun sendTaskFinish() = Unit
+    /** Any client-to-brain event with a plain payload (task.dismiss, task.finish...). */
+    fun sendRaw(kind: String, data: Any?) = send(kind, data)
 
     /** One frame (and element table) to the brain. False when stopped or nothing could be grabbed. */
     fun captureOnce(withTable: Boolean = true): Boolean {
@@ -365,6 +366,9 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
 
     /** The stop control (twice within a second kills everything; once interrupts a running turn). */
     fun stopPressed() = postUserEvent(UserEvent.Key(now(), stop = true))
+
+    /** Applies what the user did since the last call (stop, touch); call it every loop turn, not only when commands run. */
+    fun poll(): Decision = pollUser()
 
     private fun pollUser(): Decision {
         var strongest = Decision.Ignore

@@ -104,8 +104,9 @@ KEY_CODES: dict[str, int] = {
 }
 
 # Android system actions. The Android client maps them to global actions (back, recents, ...);
-# no other platform ever posts them. The codes only keep the names valid.
-KEY_CODES.update({"back": 1001, "recents": 1002, "notifications": 1003, "quicksettings": 1004, "lockscreen": 1005})
+# no other platform ever posts them, so they are not in KEY_CODES (the macOS key codes shared with
+# the Swift and Rust clients) and only the parser knows the names.
+ANDROID_KEYS = frozenset({"back", "recents", "notifications", "quicksettings", "lockscreen"})
 
 ALIASES: dict[str, str] = {
     "appswitch": "recents",
@@ -183,7 +184,7 @@ def normalize_key(name: str) -> str | None:
     if sys.platform == "win32" and k == "delete":
         return "forwarddelete"
     k = ALIASES.get(k, k)
-    return k if k in KEY_CODES else None
+    return k if k in KEY_CODES or k in ANDROID_KEYS else None
 
 
 def parse_combo(combo: str) -> list[str] | None:
