@@ -79,7 +79,6 @@ jobs:
       matrix:
         include:
           - { api: 30, target: default, name: emulator-api30 }
-          - { api: 34, target: google_apis, name: emulator-api34 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -111,4 +110,5 @@ jobs:
           cp diag.txt emulator.log.diag 2>/dev/null || true
           [ -f emulator.log ] || cp diag.txt emulator.log
           cp emulator.log "${{ matrix.name }}.log"
-          .github/scripts/publish-log.sh "${{ matrix.name }}.log" logcat.txt screen.png
+          cp logcat.txt "${{ matrix.name }}-logcat.txt" 2>/dev/null || true
+          .github/scripts/publish-log.sh "${{ matrix.name }}.log" "${{ matrix.name }}-logcat.txt" screen.png

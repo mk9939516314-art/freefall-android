@@ -14,5 +14,6 @@ gradle :app:connectedDebugAndroidTest --no-daemon --console=plain --stacktrace >
 code=$?
 adb logcat -d -s FreefallBrain:V python.stderr:V python.stdout:V AndroidRuntime:E System.err:W "*:S" > ../logcat.txt 2>&1
 adb logcat -d > ../logcat_full.txt 2>&1; grep -iE "freefall|chaquopy|python|AndroidRuntime|FATAL" ../logcat_full.txt | tail -300 >> ../logcat.txt
+adb shell dumpsys accessibility | grep -iE -B2 -A6 "freefall|Binding|crash" | head -120 >> ../logcat.txt
 adb exec-out screencap -p > ../screen.png
 exit $code

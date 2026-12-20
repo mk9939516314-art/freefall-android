@@ -34,13 +34,27 @@ class AgentE2ETest {
     private fun shell(cmd: String): String =
         ParcelFileDescriptor.AutoCloseInputStream(ui.executeShellCommand(cmd)).use { it.readBytes().decodeToString() }
 
-    /** The service is enabled by the CI script; after the test APK reinstalls the app it needs a moment to bind. */
+    /**
+     * Starting instrumentation force-stops the app, and a force stop switches its accessibility service off.
+     * So the service is enabled again here (toggled, to be sure the system notices) and waited for.
+     */
     private fun ensureAccessibility() {
         if (AgentAccessibilityService.instance != null) return
         val svc = "io.freefall.android/io.freefall.app.AgentAccessibilityService"
-        shell("settings put secure enabled_accessibility_services $svc")
-        shell("settings put secure accessibility_enabled 1")
-        waitFor("the accessibility service to connect", 90_000) { AgentAccessibilityService.instance != null }
+        repeat(4) { attempt ->
+            shell("settings put secure enabled_accessibility_services null")
+            SystemClock.sleep(800)
+            shell("settings put secure enabled_accessibility_services $svc")
+            shell("settings put secure accessibility_enabled 1")
+            val end = SystemClock.uptimeMillis() + 25_000
+            while (SystemClock.uptimeMillis() < end) {
+                if (AgentAccessibilityService.instance != null) return
+                SystemClock.sleep(250)
+            }
+        }
+        val diag = shell("settings get secure enabled_accessibility_services") + "\n" +
+            shell("dumpsys accessibility").lines().filter { it.contains("freefall", true) || it.contains("Binding", true) || it.contains("crash", true) }.take(25).joinToString("\n")
+        fail("the accessibility service never connected. settings/dumpsys:\n$diag")
     }
 
     private fun waitFor(what: String, timeoutMs: Long, cond: () -> Boolean) {
