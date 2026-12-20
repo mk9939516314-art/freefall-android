@@ -11,7 +11,7 @@ fails = []
 def adb(*args, input=None, timeout=60):
     cmd = ["adb"] + list(args)
     r = subprocess.run(cmd, input=input, capture_output=True, timeout=timeout)
-    return r.stdout.decode("utf-8", "replace")
+    return r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")
 
 
 def sh(cmd, **kw):
@@ -19,14 +19,16 @@ def sh(cmd, **kw):
 
 
 def bc(cmd, **extras):
-    parts = ["am", "broadcast", "-n", f"{PKG}/.DebugControl", "--es", "cmd", cmd]
+    parts = ["am", "broadcast", "-n", f"{PKG}/io.freefall.app.DebugControl", "--es", "cmd", cmd]
     for k, v in extras.items():
         parts += ["--es", k, str(v)]
     return sh(" ".join(shlex.quote(p) for p in parts))
 
 
 def probe():
-    bc("probe")
+    out = bc("probe")
+    if "Broadcast completed" not in out:
+        print("broadcast problem:", out.strip()[:300], flush=True)
     time.sleep(0.5)
     raw = sh(f"run-as {PKG} cat files/probe.json")
     try:
@@ -109,7 +111,7 @@ async def handshake(token, nonce, send_proof, wrong=False):
 def main():
     sh("pm grant io.freefall.android android.permission.POST_NOTIFICATIONS")
     sh("input keyevent 82")
-    sh(f"am start -n {PKG}/.MainActivity")
+    print(sh(f"am start -n {PKG}/io.freefall.app.MainActivity").strip()[:300], flush=True)
     time.sleep(4)
     p = wait("accessibility service bound", lambda p: p.get("acc"), timeout=120)
     if not check("accessibility service is bound by the system", bool(p.get("acc")), json.dumps(p)[:500]):
