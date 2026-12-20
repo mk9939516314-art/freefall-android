@@ -1,0 +1,42 @@
+run: 50578796861  sha: b1f4ec061bc5e059f7a10cce917247b9861c2c14  job: brain-tests
+=== errors ===
+5:    name: (ROOT / ".github/workflows" / name).read_text(encoding="utf-8") for name in ("ci.yml", "release.yml")
+8:    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+11:    return io.open(self, mode, buffering, encoding, errors, newline)
+13:E   FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+16:    name: (ROOT / ".github/workflows" / name).read_text(encoding="utf-8") for name in ("ci.yml", "release.yml")
+19:    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+22:    return io.open(self, mode, buffering, encoding, errors, newline)
+24:E   FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+26:ERROR tests/test_windows_msi_installer.py - FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+27:ERROR tests/test_windows_msi_python.py - FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+28:!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+=== tail ===
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/test_windows_msi_installer.py _____________
+tests/test_windows_msi_installer.py:29: in <module>
+    name: (ROOT / ".github/workflows" / name).read_text(encoding="utf-8") for name in ("ci.yml", "release.yml")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+______________ ERROR collecting tests/test_windows_msi_python.py _______________
+tests/test_windows_msi_python.py:22: in <module>
+    name: (ROOT / ".github/workflows" / name).read_text(encoding="utf-8") for name in ("ci.yml", "release.yml")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+=========================== short test summary info ============================
+ERROR tests/test_windows_msi_installer.py - FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+ERROR tests/test_windows_msi_python.py - FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/freefall-android/freefall-android/.github/workflows/ci.yml'
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
