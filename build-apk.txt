@@ -1,4 +1,4 @@
-run: 50579026582  sha: a1f7e848a133a78f19ec843ebf227c0f4bc46708  job: build-apk
+run: 50608261158  sha: a316bc09c2a10b1b608f9e83f95a095426202459  job: build-apk
 === errors ===
 10:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 12:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -39,24 +39,24 @@ Collecting typing-extensions
   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting Pillow
   Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl (582 kB)
-Collecting chaquopy-libjpeg>=1.5.3
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
 Collecting chaquopy-freetype>=2.9.1
   Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
-Installing collected packages: websockets, certifi, h11, httpcore, typing-extensions, idna, anyio, httpx, chaquopy-libjpeg, chaquopy-freetype, Pillow
+Collecting chaquopy-libjpeg>=1.5.3
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
+Installing collected packages: websockets, certifi, idna, h11, httpcore, typing-extensions, anyio, httpx, chaquopy-freetype, chaquopy-libjpeg, Pillow
 Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
 Chaquopy: Installing for x86_64
 Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
+
+> Task :core:compileKotlin
+
+> Task :app:generateDebugPythonRequirements
 Collecting chaquopy-freetype==2.9.1
   Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_x86_64.whl (567 kB)
 Collecting chaquopy-libjpeg==1.5.3
   Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_x86_64.whl (147 kB)
 Collecting pillow==11.0.0
   Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_x86_64.whl (603 kB)
-
-> Task :core:compileKotlin
-
-> Task :app:generateDebugPythonRequirements
 Installing collected packages: chaquopy-freetype, chaquopy-libjpeg, pillow
 Successfully installed chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 pillow-11.0.0
 
@@ -65,21 +65,21 @@ Successfully installed chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 pillow-11.
 > Task :core:jar
 > Task :app:mergeDebugPythonSources
 > Task :app:generateDebugPythonProxies
-> Task :app:checkDebugAarMetadata
 > Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
 > Task :app:mapDebugSourceSetPaths
 > Task :app:generateDebugResources
-> Task :app:mergeDebugResources
-> Task :app:packageDebugResources
-> Task :app:parseDebugLocalResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
 
 > Task :app:processDebugMainManifest
-/home/runner/work/freefall-android/freefall-android/android/app/src/main/AndroidManifest.xml:15:9-41 Warning:
+/home/runner/work/freefall-android/freefall-android/android/app/src/main/AndroidManifest.xml:22:9-41 Warning:
 	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
 > Task :app:processDebugManifest
 > Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
@@ -119,7 +119,7 @@ PackagingOptions.jniLibs.useLegacyPackaging should be set to true because androi
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797739635223.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797759323804.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -127,5 +127,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 6s
+BUILD SUCCESSFUL in 1m 23s
 46 actionable tasks: 46 executed
