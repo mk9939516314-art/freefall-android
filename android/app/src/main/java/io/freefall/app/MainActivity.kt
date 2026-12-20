@@ -33,7 +33,7 @@ class MainActivity : Activity() {
     private lateinit var setupView: TextView
     private lateinit var logView: TextView
     private lateinit var startButton: Button
-    private lateinit var taskBox: EditText
+    internal lateinit var taskBox: EditText
     private var recognizer: SpeechRecognizer? = null
     private val refresh: () -> Unit = { render() }
 

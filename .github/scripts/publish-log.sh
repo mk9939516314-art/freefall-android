@@ -15,4 +15,6 @@ git config --global user.email ci@local; git config --global user.name ci
 url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 rm -rf /tmp/logs && (git clone --depth 1 -b ci-logs "$url" /tmp/logs 2>/dev/null || (mkdir /tmp/logs && cd /tmp/logs && git init -q -b ci-logs && git remote add origin "$url"))
 cp "$tmp/$name.txt" /tmp/logs/
+shift
+for extra in "$@"; do [ -f "$extra" ] && cp "$extra" /tmp/logs/; done
 cd /tmp/logs && git add -A && git commit -qm "log $name $GITHUB_RUN_ID" && git push -q origin ci-logs
