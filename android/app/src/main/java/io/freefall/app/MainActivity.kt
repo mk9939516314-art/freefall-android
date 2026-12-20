@@ -99,10 +99,11 @@ class MainActivity : Activity() {
 
         setContentView(ScrollView(this).apply { addView(col) })
         AgentState.listeners.add(refresh)
+        instance = this
     }
 
     override fun onResume() { super.onResume(); render() }
-    override fun onDestroy() { AgentState.listeners.remove(refresh); recognizer?.destroy(); super.onDestroy() }
+    override fun onDestroy() { if (instance === this) instance = null; AgentState.listeners.remove(refresh); recognizer?.destroy(); super.onDestroy() }
 
     private fun accessibilityOn(): Boolean {
         val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
@@ -159,6 +160,8 @@ class MainActivity : Activity() {
         })
         r.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM))
     }
+
+    companion object { @Volatile internal var instance: MainActivity? = null }
 
     /** The brain reads its model and keys once at start, so a change needs a fresh process. */
     private fun restartApp() {
