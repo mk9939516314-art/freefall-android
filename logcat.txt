@@ -1,92 +1,300 @@
---------- beginning of main
---------- beginning of system
---------- beginning of kernel
-12-20 10:26:50.345  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 10:26:50.345   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-20 10:26:50.346   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 10:26:50.359   700   700 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
-12-20 10:26:51.218   504   547 I ActivityManager: Start proc 2325:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-20 10:26:51.680  2357  2357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-20 10:26:51.699  2357  2357 I AndroidRuntime: Using default boot image
-12-20 10:26:51.699  2357  2357 I AndroidRuntime: Leaving lock profiling enabled
-12-20 10:26:51.882  2357  2357 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-20 10:26:51.922  2357  2357 D AndroidRuntime: Shutting down VM
-12-20 10:26:57.660  2325  2375 D ProfileInstaller: Installing profile for io.freefall.android
-12-20 10:27:48.607   504   546 I ActivityManager: Force stopping io.freefall.android appid=10130 user=-1: installPackageLI
-12-20 10:27:48.608   504   546 I ActivityManager: Killing 2325:io.freefall.android/u0a130 (adj 100): stop io.freefall.android due to installPackageLI
-12-20 10:27:48.609   504   563 I PackageManager: Update package io.freefall.android code path from /data/app/~~88uHdCT1JJV5CSrabaw2ZA==/io.freefall.android-OuXvBE21VFZMYvkQk9tl6w== to /data/app/~~-xEfLsc_oB7f4xSazdT65w==/io.freefall.android-WO9HwM6jAhmbdlwR1W8PpQ==; Retain data and using new
-12-20 10:27:48.609   504   563 I PackageManager: Update package io.freefall.android resource path from /data/app/~~88uHdCT1JJV5CSrabaw2ZA==/io.freefall.android-OuXvBE21VFZMYvkQk9tl6w== to /data/app/~~-xEfLsc_oB7f4xSazdT65w==/io.freefall.android-WO9HwM6jAhmbdlwR1W8PpQ==; Retain data and using new
-12-20 10:27:48.847   504   563 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: pkg removed
-12-20 10:27:48.863  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_REMOVED
-12-20 10:27:48.865   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 10:27:48.914  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 10:27:48.921   700   700 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
-12-20 10:27:48.939   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-20 10:27:48.939   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 10:27:48.995   504   545 V AccessibilityManagerService: A enabled service requesting a11y button ComponentInfo{io.freefall.android/io.freefall.app.AgentAccessibilityService} should be assign to the button or shortcut.
-12-20 10:27:49.022   504   547 I ActivityManager: Start proc 2428:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-20 10:27:49.386   504   563 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.freefall.android.test token=3 restoreSet=0
-12-20 10:27:49.432  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android.test. Reason: package android.intent.action.PACKAGE_ADDED
-12-20 10:27:49.435   700   700 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android.test
-12-20 10:27:49.476   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-20 10:27:49.476   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 10:27:50.060  2487  2487 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-20 10:27:50.062  2487  2487 I AndroidRuntime: Using default boot image
-12-20 10:27:50.062  2487  2487 I AndroidRuntime: Leaving lock profiling enabled
-12-20 10:27:50.140  2487  2487 D AndroidRuntime: Calling main entry com.android.commands.am.Am
-12-20 10:27:50.144   504  2413 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: start instr
-12-20 10:27:50.145   504  2413 I ActivityManager: Killing 2428:io.freefall.android/u0a130 (adj 100): stop io.freefall.android due to start instr
-12-20 10:27:50.156   504   547 I ActivityManager: Start proc 2499:io.freefall.android/u0a130 for added application io.freefall.android
-12-20 10:27:50.286  2499  2499 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[io.freefall.android]: x86_64, null instrumentation[io.freefall.android.test]: null, null
-12-20 10:27:50.375  2499  2499 I chatty  : uid=10130(u0_a130) io.freefall.android identical 1 line
-12-20 10:27:50.516  2499  2499 I chatty  : uid=10130(u0_a130) io.freefall.android identical 2 lines
-12-20 10:27:50.603  2499  2518 I TestRequestBuilder: Scanning classpath to find tests in paths [/data/app/~~5Gk4Oi5G1HQaVsEUDnR7CA==/io.freefall.android.test-nwYKvIxzR2IR-hYiLuax4Q==/base.apk]
-12-20 10:27:50.653  2499  2518 I TestRunner: started: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
-12-20 10:27:50.812  2499  2518 E TestRunner: failed: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
-12-20 10:27:50.827  2499  2518 E TestRunner: 	at io.freefall.app.AgentE2ETest.theWholeProductOnAPhone(AgentE2ETest.kt:80)
-12-20 10:27:50.828  2499  2518 I TestRunner: finished: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
-12-20 10:27:51.067   504  1538 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: finished inst
-12-20 10:27:51.071   504  1538 I ActivityManager: Killing 2499:io.freefall.android/u0a130 (adj 0): stop io.freefall.android due to finished inst
-12-20 10:27:51.200  2487  2487 D AndroidRuntime: Shutting down VM
-12-20 10:27:52.114   504   546 I ActivityManager: Force stopping io.freefall.android appid=10130 user=-1: deletePackageX
-12-20 10:27:52.118   504   563 I PackageManager: Removing permission io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by io.freefall.android
-12-20 10:27:52.118   504   563 W PackageManager: Removing dangling permission: io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package io.freefall.android
-12-20 10:27:52.179   504   563 I ActivityManager: Force stopping io.freefall.android appid=10130 user=0: pkg removed
-12-20 10:27:52.185   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 10:27:52.186   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
-12-20 10:27:52.187   504   609 V StorageManagerService: Package io.freefall.android does not have legacy storage
-12-20 10:27:52.188  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_REMOVED
-12-20 10:27:52.198   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
-12-20 10:27:52.198   504   504 D WifiService: Remove settings for package:io.freefall.android
-12-20 10:27:52.198   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{9ab3ed4 io.freefall.android}
-12-20 10:27:52.203   504   504 I ConditionProviders: Disallowing condition provider io.freefall.android
-12-20 10:27:52.209   504   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android
-12-20 10:27:52.221   504   653 I PasspointManager: No app ops listener found for io.freefall.android
-12-20 10:27:52.223   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
-12-20 10:27:52.223   504   504 D WifiService: Remove settings for package:io.freefall.android
-12-20 10:27:52.223   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{9608d22 io.freefall.android}
-12-20 10:27:52.228   504   653 I PasspointManager: No app ops listener found for io.freefall.android
-12-20 10:27:52.295   504   546 I ActivityManager: Force stopping io.freefall.android.test appid=10131 user=-1: deletePackageX
-12-20 10:27:52.298   917   917 D Launcher.Model: package removed received io.freefall.android
-12-20 10:27:52.299   917   972 D PackageUpdatedTask: Removing app iconio.freefall.android
-12-20 10:27:52.328   504   563 I ActivityManager: Force stopping io.freefall.android.test appid=10131 user=0: pkg removed
-12-20 10:27:52.333   504   609 V StorageManagerService: Package io.freefall.android.test does not have legacy storage
-12-20 10:27:52.334  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android.test. Reason: package android.intent.action.PACKAGE_REMOVED
-12-20 10:27:52.336   504   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android.test
-12-20 10:27:52.340   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
-12-20 10:27:52.340   504   504 D WifiService: Remove settings for package:io.freefall.android.test
-12-20 10:27:52.341   504   504 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
-12-20 10:27:52.341   504   504 D WifiService: Remove settings for package:io.freefall.android.test
-12-20 10:27:52.341   504   504 I ConditionProviders: Disallowing condition provider io.freefall.android.test
-12-20 10:27:52.342   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{7a5df94 io.freefall.android.test}
-12-20 10:27:52.351   504   653 I PasspointManager: No app ops listener found for io.freefall.android.test
-12-20 10:27:52.351   504   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{b1947fb io.freefall.android.test}
-12-20 10:27:52.399   504   653 I PasspointManager: No app ops listener found for io.freefall.android.test
-12-20 10:27:52.418   917   917 D Launcher.Model: package removed received io.freefall.android.test
-12-20 10:27:52.427   917   972 D PackageUpdatedTask: Removing app iconio.freefall.android.test
-12-20 10:27:52.893  1409  1925 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 10:27:52.895   504  1784 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-20 10:27:52.896   504   546 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:io.freefall.android.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
-12-20 10:27:52.901  1409  1925 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 10:27:52.946  1409  1925 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
-12-20 10:27:52.947  1409  1925 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:io.freefall.android.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b8cde8e com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{69e36af com.google.android.soundpicker/10136} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{60cabc com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{63ca45 com.google.android.configupdater/10129} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{87c559a com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e218ecb com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9cdd6a8 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{1fbc5c1 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{2ba3166 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f384ca7 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{27db554 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fbdfcfd com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fa7fdf2 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5130c43 com.google.android.hotspot2.osulogin/10177} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5aad2c0 com.android.simappdialog/10112} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6726bf9 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{734073e com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{350299f com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5ca5aec com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d64ceb5 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fe5594a com.google.android.as/10126} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f17c0bb com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{57839d8 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-20 10:31:31.312   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ae0a131 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fa7c016 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{df7ad97 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3231b84 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{46d1f6d com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d57c7a2 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{67f8c33 com.android.printspooler/10103} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3786bf0 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6c94569 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f0ebbee com.android.dreams.basic/10104} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e9cb88f com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{690571c com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{1a7cf25 com.google.android.as.oss/10120} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{12ea8fa com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3b64eab com.google.android.devicelockcontroller/10191} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3d9c908 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{32b38a1 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{22e5ac6 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8892a87 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8c66db4 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f21bddd com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f255d52 com.google.android.captiveportallogin/10113} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4c3e823 com.android.musicfx/10088} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{636b120 com.google.android.modulemetadata/10146} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e015ad9 com.google.android.markup/10135} BLOCKED
+12-20 10:31:31.313   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d17fc9e com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{262e37f com.google.android.webview/10133} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8a5bf4c com.google.android.rkpdapp/10178} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fa3cb95 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b0344aa com.google.android.overlay.googleconfig/10055} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4cc389b com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{7158438 com.google.android.apps.customization.pixel/10145} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{dc28c11 com.google.android.tag/10082} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8a90176 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5abc377 com.google.android.partnersetup/10124} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4baabe4 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{a32d84d com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e1bbf02 com.google.android.nearby.halfsheet/10187} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{38f2013 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{168a250 com.google.android.safetycenter.resources/10184} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4e1ac49 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ac94e com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e41aa6f com.google.android.connectivity.resources/10186} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4bd937c com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{58fc405 com.google.android.feedback/10162} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cce2c5a com.google.android.printservice.recommendation/10109} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ce87e8b com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e6b68 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{54d9b81 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e32b426 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9de7867 com.google.mainline.telemetry/10151} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{312d614 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3b76ebd com.android.providers.partnerbookmarks/10100} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{c05ecb2 com.android.wallpaper.livepicker/10089} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{503403 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f513f80 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3f139b9 com.google.mainline.adservices/10137} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b6221fe com.android.imsserviceentitlement/10117} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{7980d5f com.google.android.healthconnect.controller/10181} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{64ad3ac com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d62b875 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6ba600a com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{85a207b com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e677e98 com.android.bookmarkprovider/10116} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{c3366f1 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{aa672d6 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{7604957 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{aa1ec44 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d86812d com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{36ee662 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{23623f3 com.google.android.settings.intelligence/10118} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f388b0 com.google.android.uwb.resources/10170} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cae7e5b com.android.cts.ctsshim/10180} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3770329 com.google.android.wifi.resources/10175} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{75906ae com.google.android.wifi.dialog/10176} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9850c4f com.google.android.apps.wallpaper/10161} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b807fdc com.google.android.odad/10121} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cd3a8e5 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-20 10:31:31.315   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9b2dfba com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5301e6b com.android.bluetoothmidiservice/10106} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{83bdc8 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{c9aee61 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{29f3d86 android.auto_generated_rro_product__/10069} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e303647 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cfaee74 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-20 10:31:31.316   526   925 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d370f9d com.google.android.apps.restore/10119} BLOCKED
+12-20 10:31:31.323  7393  7393 W ziparchive: Unable to open '/data/app/~~7yiGwM3KGWJ1edZ_legABg==/io.freefall.android-oU5mX9MHuKb7bN9uu3BUIA==/base.dm': No such file or directory
+12-20 10:31:31.323  7393  7393 W ziparchive: Unable to open '/data/app/~~7yiGwM3KGWJ1edZ_legABg==/io.freefall.android-oU5mX9MHuKb7bN9uu3BUIA==/base.dm': No such file or directory
+12-20 10:31:31.380   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6de41de com.android.cts.priv.ctsshim/10179} BLOCKED
+12-20 10:31:31.380   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{467dfbf com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{320a68c com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3edc1d5 com.google.android.onetimeinitializer/10125} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d089dea com.google.android.ext.shared/10101} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9c4b8db com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d779f78 com.android.virtualmachine.res/10174} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d55a651 com.google.android.federatedcompute/10171} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9caaeb6 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{34c07b7 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{433b24 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{a7d568d com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5cb0042 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{68f6853 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ae590 com.android.htmlviewer/10114} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3f5ce89 com.google.android.health.connect.backuprestore/10182} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b8cde8e com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{69e36af com.google.android.soundpicker/10136} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{60cabc com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{63ca45 com.google.android.configupdater/10129} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{87c559a com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e218ecb com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9cdd6a8 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{1fbc5c1 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{2ba3166 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f384ca7 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{27db554 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fbdfcfd com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fa7fdf2 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5130c43 com.google.android.hotspot2.osulogin/10177} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5aad2c0 com.android.simappdialog/10112} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6726bf9 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{734073e com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{350299f com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5ca5aec com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-20 10:31:31.381   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d64ceb5 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fe5594a com.google.android.as/10126} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f17c0bb com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{57839d8 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ae0a131 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fa7c016 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{df7ad97 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3231b84 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{46d1f6d com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d57c7a2 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{67f8c33 com.android.printspooler/10103} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3786bf0 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6c94569 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f0ebbee com.android.dreams.basic/10104} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e9cb88f com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{690571c com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{1a7cf25 com.google.android.as.oss/10120} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{12ea8fa com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3b64eab com.google.android.devicelockcontroller/10191} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3d9c908 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{32b38a1 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{22e5ac6 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8892a87 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8c66db4 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f21bddd com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f255d52 com.google.android.captiveportallogin/10113} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4c3e823 com.android.musicfx/10088} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{636b120 com.google.android.modulemetadata/10146} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e015ad9 com.google.android.markup/10135} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d17fc9e com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{262e37f com.google.android.webview/10133} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8a5bf4c com.google.android.rkpdapp/10178} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{fa3cb95 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b0344aa com.google.android.overlay.googleconfig/10055} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4cc389b com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{7158438 com.google.android.apps.customization.pixel/10145} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{dc28c11 com.google.android.tag/10082} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{8a90176 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5abc377 com.google.android.partnersetup/10124} BLOCKED
+12-20 10:31:31.382   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4baabe4 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{a32d84d com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e1bbf02 com.google.android.nearby.halfsheet/10187} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{38f2013 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{168a250 com.google.android.safetycenter.resources/10184} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4e1ac49 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ac94e com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e41aa6f com.google.android.connectivity.resources/10186} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{4bd937c com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{58fc405 com.google.android.feedback/10162} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cce2c5a com.google.android.printservice.recommendation/10109} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{ce87e8b com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e6b68 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{54d9b81 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e32b426 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9de7867 com.google.mainline.telemetry/10151} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{312d614 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3b76ebd com.android.providers.partnerbookmarks/10100} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{c05ecb2 com.android.wallpaper.livepicker/10089} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{503403 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f513f80 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3f139b9 com.google.mainline.adservices/10137} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b6221fe com.android.imsserviceentitlement/10117} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{7980d5f com.google.android.healthconnect.controller/10181} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{64ad3ac com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d62b875 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{6ba600a com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{85a207b com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e677e98 com.android.bookmarkprovider/10116} BLOCKED
+12-20 10:31:31.383   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{c3366f1 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{aa672d6 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{7604957 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{aa1ec44 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d86812d com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{36ee662 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{23623f3 com.google.android.settings.intelligence/10118} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{f388b0 com.google.android.uwb.resources/10170} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cae7e5b com.android.cts.ctsshim/10180} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{3770329 com.google.android.wifi.resources/10175} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{75906ae com.google.android.wifi.dialog/10176} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9850c4f com.google.android.apps.wallpaper/10161} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{b807fdc com.google.android.odad/10121} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cd3a8e5 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{9b2dfba com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{5301e6b com.android.bluetoothmidiservice/10106} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{83bdc8 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{c9aee61 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{29f3d86 android.auto_generated_rro_product__/10069} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{e303647 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{cfaee74 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-20 10:31:31.384   526   610 I AppsFilter: interaction: PackageSetting{60c6d19 io.freefall.android/10192} -> PackageSetting{d370f9d com.google.android.apps.restore/10119} BLOCKED
+12-20 10:31:31.431  7393  7411 I TestRequestBuilder: Scanning classpath to find tests in paths [/data/app/~~deSkfu6aKbbMKbyMWkepyg==/io.freefall.android.test-pMZobIAz2Dy7q9i9dAwadQ==/base.apk]
+12-20 10:31:31.669  7393  7411 I TestRunner: started: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
+12-20 10:31:31.776  7393  7411 E TestRunner: failed: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
+12-20 10:31:31.794  7393  7411 E TestRunner: 	at io.freefall.app.AgentE2ETest.theWholeProductOnAPhone(AgentE2ETest.kt:80)
+12-20 10:31:31.814  7393  7411 I TestRunner: finished: theWholeProductOnAPhone(io.freefall.app.AgentE2ETest)
+12-20 10:31:32.081   526   609 I ActivityManager: Force stopping io.freefall.android appid=10192 user=0: finished inst
+12-20 10:31:32.100   526   609 I ActivityManager: Killing 7393:io.freefall.android/u0a192 (adj 0): stop io.freefall.android due to finished inst
+12-20 10:31:32.155  7381  7381 I AndroidRuntime: VM exiting with result code 0.
+12-20 10:31:32.182   526  1779 V ActivityManager: Got obituary of 7393:io.freefall.android
+12-20 10:31:33.224   526   562 I ActivityManager: Force stopping io.freefall.android appid=10192 user=-1: deletePackageX
+12-20 10:31:33.272   526   585 I PermissionManager: Removing permission io.freefall.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by io.freefall.android
+12-20 10:31:33.352   526   585 I ActivityManager: Force stopping io.freefall.android appid=10192 user=0: pkg removed
+12-20 10:31:33.384  1082  1082 D CarrierSvcBindHelper: onPackageRemoved: io.freefall.android
+12-20 10:31:33.410   526   784 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
+12-20 10:31:33.410   526   784 D WifiService: Remove settings for package:io.freefall.android
+12-20 10:31:33.414   526   784 D WifiConfigManager: Remove all networks for app ApplicationInfo{e051bcd io.freefall.android}
+12-20 10:31:33.440   526   625 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android
+12-20 10:31:33.447   526   653 V StorageManagerService: Package io.freefall.android does not have legacy storage
+12-20 10:31:33.488   526   526 I Telecom : CarModeTracker: Package io.freefall.android is not tracked.: SSH.oR@AXU🔒
+12-20 10:31:33.520   526   562 I ActivityManager: Force stopping io.freefall.android.test appid=10193 user=-1: deletePackageX
+12-20 10:31:33.539   526   784 I PasspointManager: No app ops listener found for io.freefall.android
+12-20 10:31:33.540   526   784 W WifiService: Couldn't get PackageInfo for package:io.freefall.android
+12-20 10:31:33.540   526   784 D WifiService: Remove settings for package:io.freefall.android
+12-20 10:31:33.540   526   784 D WifiConfigManager: Remove all networks for app ApplicationInfo{c902ff4 io.freefall.android}
+12-20 10:31:33.547   526   526 I ConditionProviders: Disallowing condition provider io.freefall.android (userSet: true)
+12-20 10:31:33.551   526   784 I PasspointManager: No app ops listener found for io.freefall.android
+12-20 10:31:33.578  1682  2318 D MediaProvider: Deleted 0 Android/media items belonging to io.freefall.android on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-20 10:31:33.676   526   585 I ActivityManager: Force stopping io.freefall.android.test appid=10193 user=0: pkg removed
+12-20 10:31:33.678  1682  2318 D MediaGrants: Removed 0 media_grants for 0 user for io.freefall.android. Reason: Package orphaned
+12-20 10:31:33.846  1082  1082 D CarrierSvcBindHelper: onPackageRemoved: io.freefall.android.test
+12-20 10:31:33.865  1682  2318 D MediaProvider: Deleted 0 Android/media items belonging to io.freefall.android.test on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-20 10:31:33.883  1682  2318 D MediaGrants: Removed 0 media_grants for 0 user for io.freefall.android.test. Reason: Package orphaned
+12-20 10:31:33.888  6308  7486 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) io.freefall.android
+12-20 10:31:33.936  6308  7506 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) io.freefall.android.test
+12-20 10:31:33.943  6259  7332 I BlockstoreStorage: Clearing all the Blockstore Data for package io.freefall.android [CONTEXT service_id=258 ]
+12-20 10:31:34.109   873   873 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for io.freefall.android for u0
+12-20 10:31:34.134  6259  6358 I Icing   : doRemovePackageData io.freefall.android
+12-20 10:31:34.147   873   873 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for io.freefall.android.test for u0
+12-20 10:31:34.167  6259  7487 W SQLiteLog: (28) double-quoted string literal: "io.freefall.android"
+12-20 10:31:34.407   526   526 I ConditionProviders: Disallowing condition provider io.freefall.android.test (userSet: true)
+12-20 10:31:34.425   526   784 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
+12-20 10:31:34.425   526   784 D WifiService: Remove settings for package:io.freefall.android.test
+12-20 10:31:34.425   526   784 D WifiConfigManager: Remove all networks for app ApplicationInfo{179b9d4 io.freefall.android.test}
+12-20 10:31:34.441   526   784 I PasspointManager: No app ops listener found for io.freefall.android.test
+12-20 10:31:34.441   526   653 V StorageManagerService: Package io.freefall.android.test does not have legacy storage
+12-20 10:31:34.442   526   526 I Telecom : CarModeTracker: Package io.freefall.android.test is not tracked.: SSH.oR@AXg🔒
+12-20 10:31:34.442   526   625 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=io.freefall.android.test
+12-20 10:31:34.450   526   784 W WifiService: Couldn't get PackageInfo for package:io.freefall.android.test
+12-20 10:31:34.450   526   784 D WifiService: Remove settings for package:io.freefall.android.test
+12-20 10:31:34.450   526   784 D WifiConfigManager: Remove all networks for app ApplicationInfo{5694004 io.freefall.android.test}
+12-20 10:31:34.464   526   784 I PasspointManager: No app ops listener found for io.freefall.android.test
+12-20 10:31:34.795  6259  7519 I BlockstoreStorage: Clearing all the Blockstore Data for package io.freefall.android.test [CONTEXT service_id=258 ]
+12-20 10:31:34.980  6259  7488 W SQLiteLog: (28) double-quoted string literal: "io.freefall.android.test"
+12-20 10:31:35.026  6259  6561 I Icing   : doRemovePackageData io.freefall.android.test
+12-20 10:31:35.778  1141  1141 D Launcher.Model: package removed received io.freefall.android
+12-20 10:31:35.779  1141  1190 D PackageUpdatedTask: Removing app iconio.freefall.android
+12-20 10:31:35.797  3792  3792 I AiAiEcho: AppFetcherImplV2 onPackageRemoved io.freefall.android.
+12-20 10:31:35.804  1141  1190 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[io.freefall.android] removedComponents=[]]
+12-20 10:31:36.221  1141  1141 D Launcher.Model: package removed received io.freefall.android.test
+12-20 10:31:36.221  1141  1190 D PackageUpdatedTask: Removing app iconio.freefall.android.test
+12-20 10:31:36.223  3792  3792 I AiAiEcho: AppFetcherImplV2 onPackageRemoved io.freefall.android.test.
+12-20 10:31:36.231  1141  1190 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[io.freefall.android.test] removedComponents=[]]
+12-20 10:31:36.394  2805  2912 W AppInfoHelper: <DWB> Application not found: io.freefall.android.test
+12-20 10:31:36.394  2805  2912 W AppInfoHelper: android.content.pm.PackageManager$NameNotFoundException: io.freefall.android.test
