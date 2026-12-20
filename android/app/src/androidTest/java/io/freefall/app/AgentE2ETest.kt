@@ -1,5 +1,7 @@
 package io.freefall.app
 
+import android.app.UiAutomation
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.system.Os
 import androidx.test.core.app.ActivityScenario
@@ -25,7 +27,21 @@ import java.io.File
 class AgentE2ETest {
     private val inst = InstrumentationRegistry.getInstrumentation()
     private val ctx = inst.targetContext
+    // UiAutomation switches every other accessibility service off unless told not to: ask first, before UiDevice does.
+    private val ui = inst.getUiAutomation(UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
     private val device = UiDevice.getInstance(inst)
+
+    private fun shell(cmd: String): String =
+        ParcelFileDescriptor.AutoCloseInputStream(ui.executeShellCommand(cmd)).use { it.readBytes().decodeToString() }
+
+    /** The service is enabled by the CI script; after the test APK reinstalls the app it needs a moment to bind. */
+    private fun ensureAccessibility() {
+        if (AgentAccessibilityService.instance != null) return
+        val svc = "io.freefall.android/io.freefall.app.AgentAccessibilityService"
+        shell("settings put secure enabled_accessibility_services $svc")
+        shell("settings put secure accessibility_enabled 1")
+        waitFor("the accessibility service to connect", 90_000) { AgentAccessibilityService.instance != null }
+    }
 
     private fun waitFor(what: String, timeoutMs: Long, cond: () -> Boolean) {
         val end = SystemClock.uptimeMillis() + timeoutMs
@@ -77,7 +93,7 @@ class AgentE2ETest {
     }
 
     @Test fun theWholeProductOnAPhone() {
-        assertTrue("turn the accessibility service on before this test", AgentAccessibilityService.instance != null)
+        ensureAccessibility()
         device.wakeUp()
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             val (fx, fy) = taskBoxFrameCenter(scenario)

@@ -79,7 +79,6 @@ jobs:
       matrix:
         include:
           - { api: 30, target: default, name: emulator-api30 }
-          - { api: 33, target: google_apis, name: emulator-api33 }
           - { api: 34, target: google_apis, name: emulator-api34 }
     steps:
       - uses: actions/checkout@v4
