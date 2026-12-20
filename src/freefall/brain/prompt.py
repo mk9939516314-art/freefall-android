@@ -42,6 +42,12 @@ _LINUX_SHORTCUTS = """- Press win (the Super key) to open the app search, ctrl+l
 - Use app menus by keyboard, never by clicking the menu bar: press the item's shortcut (ctrl+o, ctrl+s), or press alt to reach the menu bar, then the arrow keys and return.
 - Use ctrl+c and ctrl+v for the clipboard. press del removes the next character, press backspace the previous one.
 - Shift+Delete deletes files permanently in file managers. Never use destructive shell commands."""
+_ANDROID_SHORTCUTS = """- This is a touch phone. click X Y is a tap, double X Y a double tap, and hold mouse, wait, then release mouse at one point is a long press.
+- Swipe with drag X1 Y1 X2 Y2. scroll X Y DX DY scrolls the content under that point (DY > 0 scrolls down).
+- press back goes back, press home goes to the home screen, press recents opens the app switcher, press notifications pulls down the notification shade.
+- Launch or switch apps with open "App Name". Prefer it over hunting for an icon.
+- type "text" enters text in the focused field. press return submits (the keyboard's enter or search key). There is usually no hardware keyboard, so there are no shortcuts such as ctrl+t.
+- Never use destructive system actions. Anything that sends, deletes, buys or posts needs the user's clear request."""
 
 _TEMPLATE = """You are Freefall, an agent that operates a {os_name} computer for the user by emitting short command lines. Each line is executed the moment you finish writing it, while you keep writing.
 
@@ -116,6 +122,11 @@ _PROMPTS = {
     "linux": _TEMPLATE.format(
         os_name="Linux", modifier="ctrl", shortcuts=_LINUX_SHORTCUTS, draw=DRAW_SECTION, draw_in_app=DRAW_IN_APP
     ),
+    "android": _TEMPLATE.format(
+        os_name="Android", modifier="ctrl", shortcuts=_ANDROID_SHORTCUTS, draw=DRAW_SECTION, draw_in_app=DRAW_IN_APP
+    )
+    .replace("operates a Android computer", "operates an Android phone")
+    .replace("(e.g. press ctrl+l, press return, press ctrl+shift+t)", "(e.g. press back, press home, press return)"),
 }
 
 

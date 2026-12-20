@@ -4,5 +4,5 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class CoreTest {
-    @Test fun linesSpec() = assertEquals(0, LinesSpec.runAll(), "LinesSpec failures")
+    @Test fun allSpecs() = assertEquals(0, CoreSpecs.runAll(), "CoreSpecs failures (see output)")
 }

@@ -103,7 +103,14 @@ KEY_CODES: dict[str, int] = {
     "rightcontrol": 62,
 }
 
+# Android system actions. The Android client maps them to global actions (back, recents, ...);
+# no other platform ever posts them. The codes only keep the names valid.
+KEY_CODES.update({"back": 1001, "recents": 1002, "notifications": 1003, "quicksettings": 1004, "lockscreen": 1005})
+
 ALIASES: dict[str, str] = {
+    "appswitch": "recents",
+    "overview": "recents",
+    "shade": "notifications",
     "command": "cmd",
     "meta": "cmd",
     "super": "cmd",

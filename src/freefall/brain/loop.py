@@ -254,6 +254,13 @@ SYSTEM_COMBOS_MACOS = [
 # `control`. control+space is left out on purpose: in an editor it is the
 # app's own completion shortcut.
 GLOBAL_COMBOS = {
+    "android": [
+        {"home"},
+        {"recents"},
+        {"notifications"},
+        {"quicksettings"},
+        {"lockscreen"},
+    ],
     "macos": [
         {"cmd", "space"},
         {"cmd", "option", "space"},
@@ -729,7 +736,7 @@ class Brain:
                     self._finish_timing(timing)
                     return
                 self.confirmed.append(f"{cmd.as_written} (refused: background mode)")
-                can_open = self.cfg.app_client and resolve_platform(self.cfg.platform) == "macos"
+                can_open = self.cfg.app_client and resolve_platform(self.cfg.platform) in ("macos", "android")
                 how = (
                     'To launch or switch to an app write open "App Name".'
                     if can_open
