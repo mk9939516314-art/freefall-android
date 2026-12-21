@@ -1,8 +1,8 @@
-run: 50665756550  sha: 9a43e5c9879e847155c444feb18a2b6a220c3fd7  job: emulator
+run: 50711596822  sha: cb0c28ff6067adda6abd7b5b5bcffbab2b3e563e  job: emulator
 === errors ===
 7:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 13:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-98:2 FAILED: agent ready in drive mode, a real tap + typing through accessibility filled the field
+98:1 FAILED: a real tap + typing through accessibility filled the field
 === tail ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -74,7 +74,7 @@ Caught exception: Already watching path: /home/runner/work/freefall-android/free
 [EmulatorConsole]: Failed to start Emulator console for 5554
 Installing APK 'app-debug.apk' on 'emulator-5554 - 11' for :app:debug
 Installed on 1 device.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu3-1797793553275.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu3-1797819124441.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -82,7 +82,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 35s
+BUILD SUCCESSFUL in 11s
 47 actionable tasks: 1 executed, 46 up-to-date
 Starting: Intent { cmp=io.freefall.android/io.freefall.app.MainActivity }
 PASS accessibility service is bound by the system
@@ -90,8 +90,8 @@ PASS task box located on screen
 PASS agent ready in dry-run mode
 PASS plan-only run finished
 PASS plan-only posts nothing
-FAIL agent ready in drive mode  [{"acc": true, "running": true, "status": "Problem", "detail": "Invalid event or busy session", "box": "", "fx": 288, "fy": 1238, "log": "connected to freefall/0.2 (plan only mode)\nbrain bad_event: Invalid event or busy session\nbrain bad_event: Invalid event or busy session\nconnected to freefall/0.2 (act mode)\nbrain bad_event: Invalid event or busy session", "_timeout": "ready (drive)"}]
-FAIL a real tap + typing through accessibility filled the field  [{"acc": true, "running": true, "status": "Stopped", "detail": "Listening", "box": "", "fx": 288, "fy": 1238, "log": "connected to freefall/0.2 (plan only mode)\nbrain bad_event: Invalid event or busy session\nbrain bad_event: Invalid event or busy session\nconnected to freefall/0.2 (act mode)\nbrain bad_event: Invalid event or busy session\nbrain bad_event: Invalid event or busy session\nbrain instant: \u201ctype hello\u201d did not run: no_focused_field: tap a text field first", "_timeout": "typed text"}]
+PASS agent ready in drive mode
+FAIL a real tap + typing through accessibility filled the field  [{"acc": true, "running": true, "status": "Problem", "detail": "The Demo model is scripted and runs in dry-run only. Switch to Dry-run, or pick ", "box": "", "fx": 288, "fy": 1265, "log": "connected to freefall/0.2 (plan only mode)\nconnected to freefall/0.2 (act mode)\nbrain dry_run_only: The Demo model is scripted and runs in dry-run only. Switch to Dry-run, or pick a real model for Background or Drive.", "_timeout": "typed text"}]
 PASS Stop reaches 'Stopped'
 PASS a stopped agent never types
 PASS agent ready in drive mode
@@ -101,4 +101,4 @@ PASS brain on the phone proves the owner token and opens a session
 PASS a client without the token gets no session
 PASS a client with a wrong token gets no session
 
-2 FAILED: agent ready in drive mode, a real tap + typing through accessibility filled the field
+1 FAILED: a real tap + typing through accessibility filled the field
