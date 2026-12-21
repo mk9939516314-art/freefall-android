@@ -34,6 +34,7 @@ class MainActivity : Activity() {
     private lateinit var logView: TextView
     private lateinit var startButton: Button
     internal lateinit var taskBox: EditText
+    internal lateinit var scroller: ScrollView
     private var recognizer: SpeechRecognizer? = null
     private val refresh: () -> Unit = { render() }
 
@@ -97,7 +98,8 @@ class MainActivity : Activity() {
         col.addView(row)
         logView = label("", 12f, Color.GRAY).also { it.setTextIsSelectable(true); col.addView(it) }
 
-        setContentView(ScrollView(this).apply { addView(col) })
+        scroller = ScrollView(this).apply { addView(col) }
+        setContentView(scroller)
         AgentState.listeners.add(refresh)
         instance = this
     }

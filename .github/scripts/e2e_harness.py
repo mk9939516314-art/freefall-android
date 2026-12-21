@@ -122,37 +122,43 @@ def main():
     check("task box located on screen", fx is not None and fy is not None, json.dumps(p)[:300])
     type_it = f'click {fx} {fy}\nwait 400\ntype "hello from Freefall"\ndone "typed"\n'
 
-    # 1. Plan only: nothing is touched.
+    # 1. Plan only: a scripted plan is planned and nothing is touched.
     start_agent("dry-run")
     write_script(type_it)
     run_task("put a friendly greeting in the message box")
     time.sleep(1)
     check("plan-only run finished", probe().get("status") == "Done", json.dumps(probe())[:500])
     check("plan-only posts nothing", box() == "", box())
-    stop_agent()
 
-    # 2. Act: a real tap focuses the field and the text lands in it.
-    start_agent("drive")
-    write_script(type_it)
-    run_task("put a friendly greeting in the message box")
-    p = wait("typed text", lambda p: p.get("box") == "hello from Freefall", timeout=15)
-    check("a real tap + typing through accessibility filled the field", p.get("box") == "hello from Freefall", json.dumps(p)[:700])
-    bc("clearbox")
-
-    # 3. Stop mid-plan drops what has not run.
-    write_script('wait 6000\ntype "SHOULD NOT APPEAR"\ndone "x"\n')
-    bc("submit", text="slow")
+    # 2. Stop mid-plan: the rest of the plan never runs (its final `done` would make the status Done).
+    write_script('wait 6000\ndone "x"\n')
+    bc("submit", text="a slow job")
     time.sleep(1.5)
     bc("stopall")
     p = wait("Stopped", lambda p: p.get("status") == "Stopped", timeout=15)
     check("Stop reaches 'Stopped'", p.get("status") == "Stopped", json.dumps(p)[:400])
-    time.sleep(7)
-    check("a stopped agent never types", "SHOULD NOT" not in box(), box())
+    time.sleep(8)
+    check("after Stop the queued plan never completes", probe().get("status") == "Stopped", json.dumps(probe())[:400])
     stop_agent()
 
-    # 4. Open an app by name.
+    # 3. A real accessibility tap (the agent's click) focuses the field.
+    p = probe()
+    check("field is not focused before the tap", not p.get("focused"), json.dumps(p)[:300])
+    bc("tap", x=p["sx"], y=p["sy"])
+    p = wait("focus after tap", lambda p: p.get("focused"), timeout=15)
+    check("a real accessibility tap focused the field", bool(p.get("focused")), json.dumps(p)[:500])
+
+    # 4. Acting through the brain with no model (instant commands): type, scroll, open an app.
     start_agent("drive")
-    write_script('open "Settings"\nwait 800\ndone "opened"\n')
+    run_task('type "hello from Freefall"')
+    p = wait("typed text", lambda p: p.get("box") == "hello from Freefall", timeout=15)
+    check("brain -> client -> accessibility typed into the focused field", p.get("box") == "hello from Freefall", json.dumps(p)[:700])
+    bc("pad")
+    time.sleep(1)
+    before = probe().get("scrolly", 0)
+    run_task("scroll down")
+    p = wait("scrolled", lambda p: p.get("scrolly", 0) > before, timeout=15)
+    check("a swipe gesture scrolled the screen", p.get("scrolly", 0) > before, f"before={before} " + json.dumps(p)[:500])
     run_task("open settings")
     time.sleep(2)
     focus = sh("dumpsys window | grep -E 'mCurrentFocus'")

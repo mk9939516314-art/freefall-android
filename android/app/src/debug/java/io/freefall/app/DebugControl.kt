@@ -5,7 +5,12 @@ import android.content.Context
 import android.content.Intent
 import android.system.Os
 import android.view.WindowManager
+import android.view.View
+import android.widget.LinearLayout
+import io.freefall.core.Act
 import io.freefall.core.Json
+import io.freefall.core.Mode
+import kotlin.concurrent.thread
 import java.io.File
 
 /** Debug builds only. `adb shell am broadcast -n io.freefall.android/.DebugControl --es cmd <name> ...` */
@@ -31,6 +36,15 @@ class DebugControl : BroadcastReceiver() {
                 BrainService.push(name, value)
             }
             "clearbox" -> MainActivity.instance?.taskBox?.setText("")
+            "pad" -> MainActivity.instance?.let { a ->
+                (a.scroller.getChildAt(0) as LinearLayout).addView(View(a), LinearLayout.LayoutParams(1, 6000))
+            }
+            // A real accessibility tap through the Android input backend (what the agent uses for click).
+            "tap" -> {
+                val x = i.getStringExtra("x")?.toDoubleOrNull() ?: return
+                val y = i.getStringExtra("y")?.toDoubleOrNull() ?: return
+                thread { try { AndroidInput().post(listOf(Act.Tap(x, y)), Mode.Drive) } catch (e: Exception) { AgentState.log("tap failed: ${e.message}") } }
+            }
         }
         probe(app)
     }
@@ -48,6 +62,10 @@ class DebugControl : BroadcastReceiver() {
             a.taskBox.getLocationOnScreen(loc)
             val b = ctx.getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
             val scale = minOf(1f, 1280f / maxOf(b.width(), b.height()))
+            m["sx"] = loc[0] + a.taskBox.width / 2
+            m["sy"] = loc[1] + a.taskBox.height / 2
+            m["focused"] = a.taskBox.hasFocus()
+            m["scrolly"] = a.scroller.scrollY
             m["fx"] = ((loc[0] + a.taskBox.width / 2) * scale).toInt()
             m["fy"] = ((loc[1] + a.taskBox.height / 2) * scale).toInt()
         }
