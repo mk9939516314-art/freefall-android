@@ -1,8 +1,8 @@
-run: 50713057998  sha: 62a5245197fd200009d34260de26163ff3282c19  job: emulator
+run: 50719122215  sha: 75a9703b3d804a19577fc661eed5b135df71f8e0  job: emulator
 === errors ===
 7:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-13:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-100:3 FAILED: a real accessibility tap focused the field, brain -> client -> accessibility typed into the focused field, a swipe gesture scrolled the screen
+9:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+100:Unable to strip the following libraries, packaging them as they are: libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libpython3.12.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
 === tail ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -11,70 +11,119 @@ Daemon will be stopped at the end of the build
 Warning: Python version 3.12 may have fewer packages available. If you experience problems, try switching to version 3.8.
 
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:compileKotlin UP-TO-DATE
-> Task :core:compileJava NO-SOURCE
 > Task :core:processResources NO-SOURCE
-> Task :core:classes UP-TO-DATE
-> Task :core:jar UP-TO-DATE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:extractDebugPythonBuildPackages
 
-> Task :app:extractDebugPythonBuildPackages UP-TO-DATE
-Caught exception: Already watching path: /home/runner/work/freefall-android/freefall-android/android/app/build/python/env/debug/lib/python3.12/site-packages/chaquopy
+> Task :app:generateDebugPythonRequirements
+Chaquopy: Installing for arm64-v8a
+Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
+Collecting websockets==15.0.1
+  Downloading websockets-15.0.1-py3-none-any.whl (169 kB)
+Collecting httpx==0.29.0
+  Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Collecting anyio
+  Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Collecting certifi
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Collecting h11
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting httpcore
+  Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Collecting idna
+  Downloading idna-3.22-py3-none-any.whl (70 kB)
+Collecting typing-extensions
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting Pillow
+  Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl (582 kB)
+Collecting chaquopy-freetype>=2.9.1
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
+Collecting chaquopy-libjpeg>=1.5.3
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
+Installing collected packages: websockets, certifi, h11, httpcore, idna, typing-extensions, anyio, httpx, chaquopy-freetype, chaquopy-libjpeg, Pillow
+Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
+Chaquopy: Installing for x86_64
+Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
+Collecting chaquopy-freetype==2.9.1
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_x86_64.whl (567 kB)
+Collecting chaquopy-libjpeg==1.5.3
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_x86_64.whl (147 kB)
 
-> Task :app:generateDebugPythonRequirements UP-TO-DATE
-> Task :app:mergeDebugPythonSources UP-TO-DATE
-> Task :app:generateDebugPythonProxies UP-TO-DATE
+> Task :core:compileKotlin
+
+> Task :app:generateDebugPythonRequirements
+Collecting pillow==11.0.0
+  Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_x86_64.whl (603 kB)
+Installing collected packages: chaquopy-freetype, chaquopy-libjpeg, pillow
+Successfully installed chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 pillow-11.0.0
+
+> Task :core:compileJava NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar
+> Task :app:mergeDebugPythonSources
+> Task :app:generateDebugPythonProxies
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
-> Task :app:checkDebugAarMetadata UP-TO-DATE
-> Task :app:generateDebugResValues UP-TO-DATE
-> Task :app:mapDebugSourceSetPaths UP-TO-DATE
-> Task :app:generateDebugResources UP-TO-DATE
-> Task :app:mergeDebugResources UP-TO-DATE
-> Task :app:packageDebugResources UP-TO-DATE
-> Task :app:parseDebugLocalResources UP-TO-DATE
-> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
-> Task :app:extractDeepLinksDebug UP-TO-DATE
-> Task :app:processDebugMainManifest UP-TO-DATE
-> Task :app:processDebugManifest UP-TO-DATE
-> Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
-> Task :app:compileDebugKotlin UP-TO-DATE
-> Task :app:javaPreCompileDebug UP-TO-DATE
-> Task :app:compileDebugJavaWithJavac NO-SOURCE
-> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:generateDebugResValues
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+
+> Task :app:processDebugMainManifest
+/home/runner/work/freefall-android/freefall-android/android/app/src/main/AndroidManifest.xml:22:9-41 Warning:
+	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
+The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
+
+> Task :app:processDebugManifest
+> Task :app:javaPreCompileDebug
+> Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:generateDebugPythonMiscAssets UP-TO-DATE
-> Task :app:generateDebugPythonRequirementsAssets UP-TO-DATE
-> Task :app:generateDebugPythonSourceAssets UP-TO-DATE
-> Task :app:generateDebugPythonBuildAssets UP-TO-DATE
-> Task :app:mergeDebugAssets UP-TO-DATE
-> Task :app:compressDebugAssets UP-TO-DATE
-> Task :app:desugarDebugFileDependencies UP-TO-DATE
-> Task :app:dexBuilderDebug UP-TO-DATE
-> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
-> Task :app:processDebugJavaRes UP-TO-DATE
-> Task :app:mergeDebugJavaResource UP-TO-DATE
-> Task :app:checkDebugDuplicateClasses UP-TO-DATE
-> Task :app:mergeExtDexDebug UP-TO-DATE
-> Task :app:mergeLibDexDebug UP-TO-DATE
-> Task :app:mergeProjectDexDebug UP-TO-DATE
-> Task :app:generateDebugPythonJniLibs UP-TO-DATE
-> Task :app:mergeDebugJniLibFolders UP-TO-DATE
-> Task :app:mergeDebugNativeLibs UP-TO-DATE
-> Task :app:stripDebugDebugSymbols UP-TO-DATE
-> Task :app:validateSigningDebug UP-TO-DATE
-> Task :app:writeDebugAppMetadata UP-TO-DATE
-> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
-> Task :app:packageDebug UP-TO-DATE
-> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:generateDebugPythonMiscAssets
+> Task :app:generateDebugPythonRequirementsAssets
+> Task :app:generateDebugPythonSourceAssets
+> Task :app:generateDebugPythonBuildAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugDuplicateClasses
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugResources
+> Task :app:mergeLibDexDebug
+> Task :app:generateDebugPythonJniLibs
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libpython3.12.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
+
+> Task :app:mergeExtDexDebug
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+
+> Task :app:packageDebug
+PackagingOptions.jniLibs.useLegacyPackaging should be set to true because android:extractNativeLibs is set to "true" in AndroidManifest.xml.
+
+> Task :app:createDebugApkListingFileRedirect
 
 > Task :app:installDebug
 [EmulatorConsole]: Failed to start Emulator console for 5554
 Installing APK 'app-debug.apk' on 'emulator-5554 - 11' for :app:debug
 Installed on 1 device.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu3-1797819965757.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu1-1797822660202.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -82,8 +131,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 18s
-47 actionable tasks: 1 executed, 46 up-to-date
+BUILD SUCCESSFUL in 47s
+47 actionable tasks: 47 executed
 Starting: Intent { cmp=io.freefall.android/io.freefall.app.MainActivity }
 PASS accessibility service is bound by the system
 PASS task box located on screen
@@ -93,14 +142,14 @@ PASS plan-only posts nothing
 PASS Stop reaches 'Stopped'
 PASS after Stop the queued plan never completes
 PASS field is not focused before the tap
-FAIL a real accessibility tap focused the field  [{"acc": true, "running": false, "status": "Stopped", "detail": "a slow job", "box": "", "sx": 540, "sy": 2323, "focused": false, "scrolly": 0, "fx": 288, "fy": 1238, "log": "connected to freefall/0.2 (plan only mode)", "_timeout": "focus after tap"}]
+PASS a real accessibility tap focused the field
 PASS agent ready in drive mode
-FAIL brain -> client -> accessibility typed into the focused field  [{"acc": true, "running": true, "status": "Stopped", "detail": "Listening", "box": "", "sx": 540, "sy": 2323, "focused": false, "scrolly": 0, "fx": 288, "fy": 1238, "log": "connected to freefall/0.2 (plan only mode)\nconnected to freefall/0.2 (act mode)\nbrain instant: \u201ctype \"hello from Freefall\"\u201d did not run: blocked by the safety gate", "_timeout": "typed text"}]
-FAIL a swipe gesture scrolled the screen  [before=0 {"acc": true, "running": true, "status": "Done", "detail": "Listening", "box": "", "sx": 540, "sy": 2323, "focused": false, "scrolly": 0, "fx": 288, "fy": 1238, "log": "connected to freefall/0.2 (plan only mode)\nconnected to freefall/0.2 (act mode)\nbrain instant: \u201ctype \"hello from Freefall\"\u201d did not run: blocked by the safety gate", "_timeout": "scrolled"}]
+PASS brain -> client -> accessibility typed into the focused field
+PASS a swipe gesture scrolled the screen
 PASS open "Settings" brought Settings to the front
 PASS debug build exposes the owner token to the harness
 PASS brain on the phone proves the owner token and opens a session
 PASS a client without the token gets no session
 PASS a client with a wrong token gets no session
 
-3 FAILED: a real accessibility tap focused the field, brain -> client -> accessibility typed into the focused field, a swipe gesture scrolled the screen
+ALL PASSED
