@@ -48,6 +48,29 @@ jobs:
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: .github/scripts/publish-log.sh brain-tests.log
 
+  live-models:
+    # Real keys (repository secrets): every model, with text and a screenshot, then real failover. Never on pull requests.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e . pytest
+      - name: Live models and failover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          WEB2API_API_KEY: ${{ secrets.WEB2API_API_KEY }}
+          WEB2API_BASE_URL: ${{ secrets.WEB2API_BASE_URL }}
+        run: |
+          set -o pipefail
+          python scripts/live_smoke.py 2>&1 | tee live-models.log
+      - name: Publish log
+        if: always()
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: .github/scripts/publish-log.sh live-models.log
+
   build-apk:
     runs-on: ubuntu-latest
     steps:

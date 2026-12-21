@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import os
 import inspect
 from typing import Any
 
@@ -25,6 +26,8 @@ VENDORS: dict[str, str] = {
     "gemini-computer-use": "gemini_computer_use",
     "openrouter": "openrouter",
     "deepseek": "deepseek",
+    "web2api": "openai_compatible",  # a self-hosted gemini-web2api style gateway: FREEFALL_WEB2API_BASE_URL + WEB2API_API_KEY
+    "groq": "openai_compatible",  # OpenAI-compatible: GROQ_API_KEY, https://api.groq.com/openai/v1
     "vercel": "vercel",
     "openai-compatible": "openai_compatible",
     "ollama": "openai_compatible",
@@ -54,8 +57,7 @@ def instantiate(module: Any, suffix: str, rest: str, config: Config, **extra: An
     raise ValueError(f"{module.__name__} has no create() or *{suffix} class")
 
 
-def get_provider(spec: str, config: Config | None = None) -> Provider:
-    config = config or Config()
+def _build(spec: str, config: Config) -> Provider:
     vendor, model = split_spec(spec)
     mod_name = VENDORS.get(vendor)
     if mod_name is None:
@@ -68,3 +70,21 @@ def get_provider(spec: str, config: Config | None = None) -> Provider:
         raise ConfigError(f"provider {vendor!r} is not available in this build ({exc.name})") from exc
     extra = {"vendor": vendor} if mod_name == "openai_compatible" else {}
     return instantiate(module, "Provider", model, config, **extra)
+
+
+# Providers that stream text turns and can sit in a failover chain (not the live/realtime sockets).
+_NOT_CHAINED = frozenset({"fake", "gemini_live", "gemini_computer_use", "openai_realtime", "chatgpt"})
+
+
+def get_provider(spec: str, config: Config | None = None) -> Provider:
+    """The provider for `spec`. With FREEFALL_FALLBACKS set (comma-separated specs), a model that hits its
+    limit, quota or an outage hands the turn to the next one (providers/failover.py)."""
+    config = config or Config()
+    primary = _build(spec, config)
+    fallbacks = [s.strip() for s in os.environ.get("FREEFALL_FALLBACKS", "").split(",") if s.strip()]
+    vendor, _ = split_spec(spec)
+    if not fallbacks or VENDORS.get(vendor) in _NOT_CHAINED or not callable(getattr(primary, "stream", None)):
+        return primary
+    from .failover import FailoverProvider
+
+    return FailoverProvider(primary, fallbacks, lambda s: _build(s, config))
