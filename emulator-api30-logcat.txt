@@ -1,57 +1,57 @@
-12-21 09:03:35.751  1409  1409 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
-12-21 09:03:35.752   503   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-21 09:03:35.752   503   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-21 09:03:35.757   697   697 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
-12-21 09:03:36.296   503   544 I ActivityManager: Start proc 2354:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-21 09:03:39.027  2391  2391 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-21 09:03:39.029  2391  2391 I AndroidRuntime: Using default boot image
-12-21 09:03:39.029  2391  2391 I AndroidRuntime: Leaving lock profiling enabled
-12-21 09:03:39.069  2391  2391 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-21 09:03:39.074  2391  2391 D AndroidRuntime: Shutting down VM
-12-21 09:03:39.493   503  1137 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.freefall.android/io.freefall.app.MainActivity} from uid 2000
-12-21 09:03:40.365   503   542 D ArtManagerInternalImpl: /data/misc/iorapd/io.freefall.android/1/io.freefall.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-21 09:03:40.366   503   542 I ActivityTaskManager: Displayed io.freefall.android/io.freefall.app.MainActivity: +871ms
-12-21 09:03:42.402  2354  2428 D ProfileInstaller: Installing profile for io.freefall.android
-12-21 09:03:44.348   503  2441 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~Wj949r1pCThrEsUzV0cr3A==/io.freefall.android-OkhzJmiqncS93j5hel7aig==/base.apk pkg=io.freefall.android isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~Wj949r1pCThrEsUzV0cr3A==/io.freefall.android-OkhzJmiqncS93j5hel7aig==/oat classLoaderContext=PCL[]{}
-12-21 09:03:44.349   412   412 V installd: DexInv: --- BEGIN '/data/app/~~Wj949r1pCThrEsUzV0cr3A==/io.freefall.android-OkhzJmiqncS93j5hel7aig==/base.apk' ---
-12-21 09:03:44.361  2442  2442 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~Wj949r1pCThrEsUzV0cr3A==/io.freefall.android-OkhzJmiqncS93j5hel7aig== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-12-21 09:03:44.889   503   503 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
-12-21 09:03:44.890   503   503 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
-12-21 09:03:44.926  2442  2442 W dex2oat32: Verification of io.freefall.core.Frame io.freefall.app.AndroidCapture.grab() took 104.819ms (524.71 bytecodes/s) (1648B approximate peak alloc)
-12-21 09:03:44.936   715   715 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|2|null|10130
-12-21 09:03:44.936   715   715 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|2|null|10130
-12-21 09:03:44.984   412   412 V installd: DexInv: --- END '/data/app/~~Wj949r1pCThrEsUzV0cr3A==/io.freefall.android-OkhzJmiqncS93j5hel7aig==/base.apk' (success) ---
-12-21 09:03:45.098   503   503 D NotificationService: 0|io.freefall.android|1|null|10130: granting content://settings/system/notification_sound
-12-21 09:03:45.099   503   503 D NotificationService: 0|io.freefall.android|1|null|10130: granting content://settings/system/notification_sound
-12-21 09:03:45.092  2354  2354 W freefall-brain: type=1400 audit(0.0:28): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/zlib.so" dev="dm-5" ino=131097 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.110   715   715 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|1|null|10130
-12-21 09:03:45.110   715   715 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|1|null|10130
-12-21 09:03:45.136  2354  2354 W freefall-brain: type=1400 audit(0.0:29): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-5" ino=131086 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.136  2354  2354 W freefall-brain: type=1400 audit(0.0:30): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_ctypes.so" dev="dm-5" ino=131090 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.140  2354  2354 W freefall-brain: type=1400 audit(0.0:31): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_struct.so" dev="dm-5" ino=131083 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.160  2354  2354 W freefall-brain: type=1400 audit(0.0:32): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_bz2.so" dev="dm-5" ino=131091 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.160  2354  2354 W freefall-brain: type=1400 audit(0.0:33): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_lzma.so" dev="dm-5" ino=131093 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.180  2354  2354 W freefall-brain: type=1400 audit(0.0:34): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_datetime.so" dev="dm-5" ino=131096 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-21 09:03:45.255   503  2441 I BackgroundDexOptService: Pinning optimized code {io.freefall.android, android}
-12-21 09:03:45.255   503  2441 D IorapForwardingService: onPackagesUpdated: io.freefall.android
-12-21 09:03:45.553  2354  2468 I python.stdout: brain python: /system/bin/app_process64 (Python 3.12.7, not bundled)
-12-21 09:03:45.553  2354  2468 I python.stdout: note: your model fake:script runs on this computer, so the safety check uses the offline 'local' checker instead of openai:gpt-6-luna (set decider to choose a hosted one)
-12-21 09:03:45.553  2354  2468 I python.stdout: note: your model fake:script runs on this computer, so push to talk does not send your voice to openai:gpt-4o-mini-transcribe: pick a speech model on this computer (Settings > Voice, or --stt parakeet:v3), or set stt to choose a hosted one
-12-21 09:03:45.553  2354  2468 I python.stdout: brain listening on ws://127.0.0.1:8765/v1/session (provider=fake:script decider=local)
-12-21 09:03:45.849   503   503 W Looper  : Slow dispatch took 231ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@b69291c> m=0
-12-21 09:03:45.849   503   503 W Looper  : Slow delivery took 229ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@df53925> m=0
-12-21 09:04:09.891   503   503 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
-12-21 09:04:09.900   503   503 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
-12-21 09:04:09.932   715   715 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|2|null|10130
-12-21 09:04:09.933   715   715 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|2|null|10130
-12-21 09:04:15.548   503   503 W Looper  : Slow dispatch took 118ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@b69291c> m=0
-12-21 09:04:17.999  1100  1100 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.TopLevelAccessibilityPreferenceController
-12-21 09:04:19.796   503   503 W Looper  : Slow dispatch took 163ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@9671775> m=0
-12-21 09:04:23.609  2799  2799 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-21 09:04:23.611  2799  2799 I AndroidRuntime: Using default boot image
-12-21 09:04:23.611  2799  2799 I AndroidRuntime: Leaving lock profiling enabled
-12-21 09:04:23.655  2799  2799 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-21 09:04:23.656  2799  2799 D AndroidRuntime: Shutting down VM
+12-21 09:14:39.636  1410  1410 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
+12-21 09:14:39.638   517   556 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-21 09:14:39.638   517   556 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-21 09:14:39.639   710   710 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
+12-21 09:14:39.911   517   557 I ActivityManager: Start proc 2384:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
+12-21 09:14:40.989  2419  2419 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:14:40.990  2419  2419 I AndroidRuntime: Using default boot image
+12-21 09:14:40.990  2419  2419 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:14:41.042  2419  2419 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:14:41.049  2419  2419 D AndroidRuntime: Shutting down VM
+12-21 09:14:41.487   517  1641 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.freefall.android/io.freefall.app.MainActivity} from uid 2000
+12-21 09:14:42.512   517   555 D ArtManagerInternalImpl: /data/misc/iorapd/io.freefall.android/1/io.freefall.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-21 09:14:42.514   517   555 I ActivityTaskManager: Displayed io.freefall.android/io.freefall.app.MainActivity: +1s23ms
+12-21 09:14:45.845  2384  2455 D ProfileInstaller: Installing profile for io.freefall.android
+12-21 09:14:46.820  2384  2384 W freefall-brain: type=1400 audit(0.0:26): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/zlib.so" dev="dm-5" ino=131097 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:46.903   517   517 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
+12-21 09:14:46.904   517   517 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
+12-21 09:14:46.904   517   517 D NotificationService: 0|io.freefall.android|1|null|10130: granting content://settings/system/notification_sound
+12-21 09:14:46.904   517   517 D NotificationService: 0|io.freefall.android|1|null|10130: granting content://settings/system/notification_sound
+12-21 09:14:46.944   730   730 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|2|null|10130
+12-21 09:14:46.944   730   730 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|2|null|10130
+12-21 09:14:46.945   730   730 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|1|null|10130
+12-21 09:14:46.945   730   730 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|1|null|10130
+12-21 09:14:46.868  2384  2384 W freefall-brain: type=1400 audit(0.0:27): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-5" ino=131086 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:46.884  2384  2384 W freefall-brain: type=1400 audit(0.0:28): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_ctypes.so" dev="dm-5" ino=131090 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:46.884  2384  2384 W freefall-brain: type=1400 audit(0.0:29): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_struct.so" dev="dm-5" ino=131083 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:46.896  2384  2384 W freefall-brain: type=1400 audit(0.0:30): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_bz2.so" dev="dm-5" ino=131091 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:46.916  2384  2384 W freefall-brain: type=1400 audit(0.0:31): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_lzma.so" dev="dm-5" ino=131093 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:46.952  2384  2384 W freefall-brain: type=1400 audit(0.0:32): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_datetime.so" dev="dm-5" ino=131096 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:47.000  2384  2384 W freefall-brain: type=1400 audit(0.0:33): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/math.so" dev="dm-5" ino=131088 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:47.008  2384  2384 W freefall-brain: type=1400 audit(0.0:34): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_random.so" dev="dm-5" ino=131094 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:47.386  2384  2482 I python.stdout: brain python: /system/bin/app_process64 (Python 3.12.7, not bundled)
+12-21 09:14:47.386  2384  2482 I python.stdout: note: your model fake:script runs on this computer, so the safety check uses the offline 'local' checker instead of openai:gpt-6-luna (set decider to choose a hosted one)
+12-21 09:14:47.386  2384  2482 I python.stdout: note: your model fake:script runs on this computer, so push to talk does not send your voice to openai:gpt-4o-mini-transcribe: pick a speech model on this computer (Settings > Voice, or --stt parakeet:v3), or set stt to choose a hosted one
+12-21 09:14:47.387  2384  2482 I python.stdout: brain listening on ws://127.0.0.1:8765/v1/session (provider=fake:script decider=local)
+12-21 09:14:47.785   517   517 W Looper  : Slow dispatch took 142ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@1b0b12b> m=0
+12-21 09:14:48.004  2384  2384 W freefall-brain: type=1400 audit(0.0:55): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/AssetFinder/requirements/PIL/_imagingmath.so" dev="dm-5" ino=131147 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
+12-21 09:14:49.216  2384  2482 W python.stderr: task 1269044844200001 max_turns: Stopped after 6 turns without finishing
+12-21 09:15:15.382   517  2636 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~bmxqgUKyDPNGc1BcOuIbNg==/io.freefall.android-7JI5rjfnF0oJiLJfgcqgtA==/base.apk pkg=io.freefall.android isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~bmxqgUKyDPNGc1BcOuIbNg==/io.freefall.android-7JI5rjfnF0oJiLJfgcqgtA==/oat classLoaderContext=PCL[]{}
+12-21 09:15:15.383   437   585 V installd: DexInv: --- BEGIN '/data/app/~~bmxqgUKyDPNGc1BcOuIbNg==/io.freefall.android-7JI5rjfnF0oJiLJfgcqgtA==/base.apk' ---
+12-21 09:15:15.410  2637  2637 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~bmxqgUKyDPNGc1BcOuIbNg==/io.freefall.android-7JI5rjfnF0oJiLJfgcqgtA== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-21 09:15:15.705   437   585 V installd: DexInv: --- END '/data/app/~~bmxqgUKyDPNGc1BcOuIbNg==/io.freefall.android-7JI5rjfnF0oJiLJfgcqgtA==/base.apk' (success) ---
+12-21 09:15:15.790   517  2636 I BackgroundDexOptService: Pinning optimized code {io.freefall.android, android}
+12-21 09:15:15.790   517  2636 D IorapForwardingService: onPackagesUpdated: io.freefall.android
+12-21 09:16:40.827   517   517 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
+12-21 09:16:40.827   517   517 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
+12-21 09:16:40.831   730   730 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|2|null|10130
+12-21 09:16:40.835   730   730 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|2|null|10130
+12-21 09:16:48.873  1100  1100 D PrefCtrlListHelper: Could not find Context-only controller for pref: com.android.settings.accessibility.TopLevelAccessibilityPreferenceController
+12-21 09:16:54.001  3219  3219 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:16:54.002  3219  3219 I AndroidRuntime: Using default boot image
+12-21 09:16:54.002  3219  3219 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:16:54.044  3219  3219 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:16:54.048  3219  3219 D AndroidRuntime: Shutting down VM
      button:{}
      button target:{null}
      Bound services:{Service[label=Freefall, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=50, requestA11yBtn=true]}
@@ -59,6 +59,6 @@
      Binding services:{}
      Crashed services:{}]
 Display[0] : 
-Window[AccessibilityWindowInfo[title=Navigation bar, displayId=0, id=4, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,2274,1080,2400)), bounds=Rect(0, 2274 - 1080, 2400), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
-Window[AccessibilityWindowInfo[title=null, displayId=0, id=2, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,1080,63)), bounds=Rect(0, 0 - 1080, 63), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
-Window[AccessibilityWindowInfo[title=Quickstep, displayId=0, id=0, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]
+Window[AccessibilityWindowInfo[title=Navigation bar, displayId=0, id=3, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,2274,1080,2400)), bounds=Rect(0, 2274 - 1080, 2400), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
+Window[AccessibilityWindowInfo[title=null, displayId=0, id=4, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,1080,63)), bounds=Rect(0, 0 - 1080, 63), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
+Window[AccessibilityWindowInfo[title=Quickstep, displayId=0, id=1, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]
