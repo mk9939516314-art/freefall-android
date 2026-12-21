@@ -36,6 +36,7 @@ class DebugControl : BroadcastReceiver() {
                 BrainService.push(name, value)
             }
             "clearbox" -> MainActivity.instance?.taskBox?.setText("")
+            "reveal" -> MainActivity.instance?.let { a -> a.scroller.post { a.scroller.scrollTo(0, (a.taskBox.top - 700).coerceAtLeast(0)) } }
             "pad" -> MainActivity.instance?.let { a ->
                 (a.scroller.getChildAt(0) as LinearLayout).addView(View(a), LinearLayout.LayoutParams(1, 6000))
             }

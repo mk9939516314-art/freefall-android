@@ -37,6 +37,8 @@ interface AxBackend {
     fun tree(frameW: Int, frameH: Int, region: DoubleArray): List<AxNode>
     /** Acts on the live node that matches [el] and returns how ("ax-action", "ax-set-value"). */
     fun act(el: AxElement, action: AxAction): String
+    /** The focused input element (role and name, never its value), or null when none is focused. */
+    fun focus(): AxFocus? = null
 }
 
 class InputException(message: String) : Exception(message)
@@ -93,6 +95,7 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
     private var wakeNs: Long? = null
     private val finished = ArrayList<CommandResult>()
     private val userEvents = ConcurrentLinkedQueue<UserEvent>()
+    private var lastCmdId: String? = null
 
     @Volatile var stopped = false
         private set
@@ -174,6 +177,7 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
         frames.addLast(seq to Mapping(region, frame.width, frame.height))
         while (frames.size > KEEP_FRAMES) frames.removeFirst()
         if (withTable) sendTable(seq, region, frame.width, frame.height)
+        reportState()
         return true
     }
 
@@ -259,6 +263,8 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
             }
             finished.add(execute(c))
             queue.removeFirst()
+            // A command may have moved focus: tell the brain what is focused now, tagged with the command, before the result.
+            if (!cfg.mode.postsNothing && c.line.isNotBlank()) { lastCmdId = c.cmdId; reportState() }
         }
         sendResults()
     }
@@ -406,11 +412,20 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
     /** Lets a stopped client work again (the user pressed Start after a stop). */
     fun resume() { stopped = false; arbiter.kill.reset() }
 
-    fun sendState(held: List<String>, pointer: Pair<Int, Int>, frontmostApp: String? = null) {
-        val m = linkedMapOf<String, Any?>(
-            "held" to held, "frontmost_app" to frontmostApp, "pointer" to linkedMapOf("x" to pointer.first, "y" to pointer.second),
-        )
+    /**
+     * `client.state`: what is held and what is focused. The brain's gate asks the user before typing when the focused
+     * element is unknown, so a client that can read focus must say what it is (role and name, never a value).
+     */
+    fun reportState() {
+        val m = linkedMapOf<String, Any?>("held" to b.input.held())
         if (cfg.mode == Mode.Drive) m["drive_consent"] = cfg.driveConsent
+        val f = try { b.ax.focus() } catch (_: Exception) { null }
+        if (f != null) {
+            val af = linkedMapOf<String, Any?>("role" to f.role, "title" to f.title)
+            f.context?.let { af["context"] = it }
+            lastCmdId?.let { af["after_cmd"] = it }
+            m["ax_focus"] = af
+        }
         send(Ev.CLIENT_STATE, m)
     }
 

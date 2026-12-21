@@ -9,6 +9,7 @@ import io.freefall.core.Act
 import io.freefall.core.AxAction
 import io.freefall.core.AxBackend
 import io.freefall.core.AxElement
+import io.freefall.core.AxFocus
 import io.freefall.core.AxNode
 import io.freefall.core.CaptureBackend
 import io.freefall.core.DeviceBackend
@@ -53,6 +54,8 @@ class AndroidAx : AxBackend {
         fun near(n: AxNode, d: Int) = Math.abs(n.x - el.x) <= d && Math.abs(n.y - el.y) <= d && Math.abs(n.w - el.w) <= d && Math.abs(n.h - el.h) <= d
         return last.firstOrNull { same(it.ax) && near(it.ax, 2) } ?: last.filter { same(it.ax) }.singleOrNull()
     }
+
+    override fun focus(): AxFocus? = AgentAccessibilityService.instance?.focusDescription()?.let { AxFocus(it.first, it.second, it.third) }
 
     override fun act(el: AxElement, action: AxAction): String {
         val svc = AgentAccessibilityService.requireInstance()

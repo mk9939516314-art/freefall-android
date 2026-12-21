@@ -224,6 +224,27 @@ class AgentAccessibilityService : AccessibilityService() {
         if (!ok) throw InputException("input_refused: the field did not take the text")
     }
 
+    /** The focused input's role and name for the safety gate. Never its text. A password field is named as one. */
+    fun focusDescription(): Triple<String, String, String?>? {
+        val n = findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: return null
+        val role = roleOf(n, null, null)
+        if (n.isPassword) return Triple(role, "Password", null)
+        fun name(x: AccessibilityNodeInfo): String? =
+            (if (Build.VERSION.SDK_INT >= 26) x.hintText?.toString() else null)?.takeIf { it.isNotBlank() }
+                ?: x.contentDescription?.toString()?.takeIf { it.isNotBlank() }
+                ?: x.paneTitle?.toString()?.takeIf { it.isNotBlank() }
+        var title = name(n)
+        var up: AccessibilityNodeInfo? = n.parent
+        var context: String? = null
+        var depth = 0
+        while (up != null && depth < 6) {
+            if (title == null) title = name(up) ?: up.text?.toString()?.takeIf { it.isNotBlank() && !up!!.isEditable }
+            if (context == null) context = up.paneTitle?.toString()?.takeIf { it.isNotBlank() }
+            up = up.parent; depth++
+        }
+        return Triple(role, (title ?: role).take(200), context?.take(200))
+    }
+
     fun appendTo(n: AccessibilityNodeInfo, text: String): Boolean = setText(n, currentText(n) + text)
 
     fun backspace() {

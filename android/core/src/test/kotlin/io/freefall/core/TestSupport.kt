@@ -42,6 +42,8 @@ class FakeCapture(val w: Int = 540, val h: Int = 1170) : CaptureBackend {
 
 class FakeAx(var nodes: List<AxNode> = defaultNodes()) : AxBackend {
     val acted = ArrayList<Pair<AxElement, AxAction>>()
+    var focused: AxFocus? = null
+    override fun focus(): AxFocus? = focused
     override fun tree(frameW: Int, frameH: Int, region: DoubleArray) = nodes
     override fun act(el: AxElement, action: AxAction): String { acted.add(el to action); return "ax-action" }
 

@@ -92,7 +92,54 @@ object BrainE2e {
         }
     }
 
+    /** The real `freefall serve` (what runs on the phone) with an owner token: Drive is only offered to the app holding it. */
+    private fun serve(token: String): Brain? {
+        val py = System.getenv("FREEFALL_PYTHON") ?: return null
+        val root = repo()
+        val home = File(root, ".scratch/serve-home").also { it.mkdirs() }
+        val port = java.net.ServerSocket(0).use { it.localPort }
+        val pb = ProcessBuilder(py, "-m", "freefall", "serve", "--host", "127.0.0.1", "--port", port.toString(), "--app-provider", "fake:script").directory(root)
+        pb.environment()["HOME"] = home.path
+        pb.environment()["FREEFALL_OWNER_TOKEN"] = token
+        listOf("OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY").forEach { pb.environment().remove(it) }
+        pb.redirectErrorStream(true); pb.redirectOutput(File(home, "serve.log"))
+        val p = pb.start()
+        val end = System.currentTimeMillis() + 20_000
+        while (System.currentTimeMillis() < end) {
+            try { java.net.Socket("127.0.0.1", port).close(); return Brain(p, "ws://127.0.0.1:$port/v1/session") } catch (_: Exception) { Thread.sleep(200) }
+        }
+        p.destroyForcibly(); error("freefall serve did not start: " + File(home, "serve.log").readText().takeLast(500))
+    }
+
+    fun driveTypingNeedsTheFocusReportAndThenRuns() {
+        val token = Owner.newToken()
+        serve(token)?.use { b ->
+            // 1. Focused field reported: the gate lets `type` through and the client posts the text.
+            val f = Fakes(); f.ax.focused = AxFocus("field", "Message")
+            val t = JdkWsTransport(b.url)
+            val c = Client(ClientConfig("freefall-test/0.1", mode = Mode.Drive, driveConsent = true, ownerToken = token), t, f.backends)
+            c.start(8000); c.captureOnce(); c.sendText("type \"hello from Freefall\"")
+            val end = System.currentTimeMillis() + 15_000; var last = 0L
+            while (System.currentTimeMillis() < end && f.input.posted.isEmpty()) {
+                c.pump(100)
+                if (System.currentTimeMillis() - last > 500) { c.captureOnce(); last = System.currentTimeMillis() }
+            }
+            check(f.input.posted.flatten().contains(Act.Text("hello from Freefall"))) { "typed text posted: ${f.input.posted} log=${c.log}" }
+            t.close()
+            // 2. Nothing focused: the gate asks, and with no one to ask the answer is no.
+            val f2 = Fakes(); val t2 = JdkWsTransport(b.url)
+            val c2 = Client(ClientConfig("freefall-test/0.1", mode = Mode.Drive, driveConsent = true, ownerToken = token), t2, f2.backends)
+            c2.start(8000); c2.captureOnce(); c2.sendText("type \"hello again\"")
+            val end2 = System.currentTimeMillis() + 8_000
+            while (System.currentTimeMillis() < end2) c2.pump(100)
+            check(f2.input.posted.isEmpty()) { "typing into an unknown focus must not run unasked: ${f2.input.posted}" }
+            check(c2.log.any { it.startsWith("confirm false") }) { "the gate asked: ${c2.log}" }
+            t2.close()
+        }
+    }
+
     val all: List<Pair<String, () -> Unit>> = listOf(
+        "e2e.driveTypingNeedsTheFocusReportAndThenRuns" to ::driveTypingNeedsTheFocusReportAndThenRuns,
         "e2e.dryRunDemoWithTheRealBrainPostsNothing" to ::dryRunDemoWithTheRealBrainPostsNothing,
         "e2e.ownerOnlyBrainServesOnlyTheAppThatHoldsTheToken" to ::ownerOnlyBrainServesOnlyTheAppThatHoldsTheToken,
         "e2e.androidPlatformIsAcceptedAndPlansTouchLines" to ::androidPlatformIsAcceptedAndPlansTouchLines,

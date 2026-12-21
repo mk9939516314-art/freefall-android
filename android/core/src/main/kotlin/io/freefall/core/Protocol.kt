@@ -81,6 +81,9 @@ data class AxElement(
     }
 }
 
+/** What the focused element is, for the brain's safety gate: its role and name, never its value. */
+data class AxFocus(val role: String, val title: String, val context: String? = null)
+
 data class ElementRef(val table: String, val n: Int)
 
 data class WireCommand(

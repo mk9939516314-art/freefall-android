@@ -150,7 +150,7 @@ object CoreSpecs {
         val (c, t, _) = started()
         check(c.captureOnce())
         eq(t.sentBinary.size, 1); eq(Media.decode(t.sentBinary[0]).seq, 1L)
-        eq(t.sentTypes(), listOf(Ev.FRAME_META, Ev.AX_ELEMENTS))
+        eq(t.sentTypes(), listOf(Ev.FRAME_META, Ev.AX_ELEMENTS, Ev.CLIENT_STATE))
         val table = t.sent(Ev.AX_ELEMENTS)[0]
         eq(table.str("table"), "t1"); eq(table["elements"].list()!!.size, 3)
         c.captureOnce()
@@ -243,6 +243,23 @@ object CoreSpecs {
         eq(t.sent(Ev.CONFIRM_REPLY)[0].bool("approved"), true)
     }
 
+    fun stateReportsTheFocusedElementButNeverItsValue() {
+        val (c, t, f) = started(Mode.Drive, consent = true)
+        f.ax.focused = AxFocus("field", "Message", "New message")
+        c.captureOnce()
+        val st = t.sent(Ev.CLIENT_STATE)[0]
+        eq(st["ax_focus"].obj()!!.str("role"), "field"); eq(st["ax_focus"].obj()!!.str("title"), "Message")
+        eq(st["ax_focus"].obj()!!.str("context"), "New message"); eq(st.bool("drive_consent"), true)
+        check(!st["ax_focus"].obj()!!.containsKey("value")) { "never a value" }
+        t.sentText.clear()
+        t.brainSays(Ev.COMMANDS, cmds("click 5 5")); c.pump(500)
+        val after = t.sent(Ev.CLIENT_STATE)[0]["ax_focus"].obj()!!
+        eq(after.str("after_cmd"), "c1", "focus read after a command is tagged with it")
+        eq(t.sentTypes(), listOf(Ev.CLIENT_STATE, Ev.COMMAND_RESULTS), "state goes before the result")
+        f.ax.focused = null; t.sentText.clear(); c.captureOnce()
+        check(!t.sent(Ev.CLIENT_STATE)[0].containsKey("ax_focus")) { "nothing focused: no ax_focus" }
+    }
+
     fun waitCommandsPauseTheQueue() {
         val (c, t, _) = started()
         c.captureOnce(); t.sentText.clear()
@@ -269,6 +286,7 @@ object CoreSpecs {
         "elementCommandsActOnTheLiveNodeAndSecureFieldsAreNeverReachable" to ::elementCommandsActOnTheLiveNodeAndSecureFieldsAreNeverReachable,
         "userTouchInterruptsAndStopTwiceStops" to ::userTouchInterruptsAndStopTwiceStops,
         "confirmationsUseThePolicyOrTheUi" to ::confirmationsUseThePolicyOrTheUi,
+        "stateReportsTheFocusedElementButNeverItsValue" to ::stateReportsTheFocusedElementButNeverItsValue,
         "waitCommandsPauseTheQueue" to ::waitCommandsPauseTheQueue,
     )
 

@@ -86,12 +86,17 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
             AgentState.update(status = if (wantDrive) "Ready (acting)" else "Ready (plan only)", detail = "")
             try { c.captureOnce() } catch (e: Exception) { AgentState.log("first capture failed: ${e.message}") }
 
+            var seenResults = 0
             while (alive) {
                 jobs.poll()?.invoke()
                 if (c.poll() == Decision.KillAll) {
                     dismissTask(); AgentState.update(status = "Stopped", detail = "")
                 }
                 c.pump(100)
+                while (seenResults < c.results.size) {
+                    val r = c.results[seenResults++]
+                    AgentState.log((if (r.ok) "ran " else "failed ") + (r.observed?.get("via") ?: r.error ?: ""))
+                }
                 val now = System.currentTimeMillis()
                 if (taskActive && !c.stopped && now - lastCapture > CAPTURE_EVERY_MS) {
                     try { c.captureOnce() } catch (e: Exception) { AgentState.log("capture failed: ${e.message}") }

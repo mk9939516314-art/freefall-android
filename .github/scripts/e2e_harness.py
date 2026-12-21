@@ -142,6 +142,7 @@ def main():
     stop_agent()
 
     # 3. A real accessibility tap (the agent's click) focuses the field.
+    bc("pad"); time.sleep(0.5); bc("reveal"); time.sleep(1.5)
     p = probe()
     check("field is not focused before the tap", not p.get("focused"), json.dumps(p)[:300])
     bc("tap", x=p["sx"], y=p["sy"])
@@ -153,8 +154,6 @@ def main():
     run_task('type "hello from Freefall"')
     p = wait("typed text", lambda p: p.get("box") == "hello from Freefall", timeout=15)
     check("brain -> client -> accessibility typed into the focused field", p.get("box") == "hello from Freefall", json.dumps(p)[:700])
-    bc("pad")
-    time.sleep(1)
     before = probe().get("scrolly", 0)
     run_task("scroll down")
     p = wait("scrolled", lambda p: p.get("scrolly", 0) > before, timeout=15)
