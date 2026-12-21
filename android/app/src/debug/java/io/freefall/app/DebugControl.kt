@@ -35,9 +35,9 @@ class DebugControl : BroadcastReceiver() {
                 Os.setenv(name, value, true)
                 BrainService.push(name, value)
             }
-            "clearbox" -> MainActivity.instance?.taskBox?.setText("")
-            "reveal" -> MainActivity.instance?.let { a -> a.scroller.post { a.scroller.scrollTo(0, (a.taskBox.top - 700).coerceAtLeast(0)) } }
-            "pad" -> MainActivity.instance?.let { a ->
+            "clearbox" -> BenchActivity.instance?.taskBox?.setText("")
+            "reveal" -> BenchActivity.instance?.let { a -> a.scroller.post { a.scroller.scrollTo(0, (a.taskBox.top - 700).coerceAtLeast(0)) } }
+            "pad" -> BenchActivity.instance?.let { a ->
                 (a.scroller.getChildAt(0) as LinearLayout).addView(View(a), LinearLayout.LayoutParams(1, 6000))
             }
             // A real accessibility tap through the Android input backend (what the agent uses for click).
@@ -51,7 +51,7 @@ class DebugControl : BroadcastReceiver() {
     }
 
     private fun probe(ctx: Context) {
-        val a = MainActivity.instance
+        val a = BenchActivity.instance
         val m = LinkedHashMap<String, Any?>()
         m["acc"] = AgentAccessibilityService.instance != null
         m["running"] = AgentState.running

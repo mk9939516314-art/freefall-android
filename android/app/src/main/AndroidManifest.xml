@@ -17,6 +17,7 @@
 
     <application
         android:label="Freefall"
+        android:theme="@style/Theme.Freefall"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:extractNativeLibs="true">

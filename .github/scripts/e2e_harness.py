@@ -111,7 +111,7 @@ async def handshake(token, nonce, send_proof, wrong=False):
 def main():
     sh("pm grant io.freefall.android android.permission.POST_NOTIFICATIONS")
     sh("input keyevent 82")
-    print(sh(f"am start -n {PKG}/io.freefall.app.MainActivity").strip()[:300], flush=True)
+    print(sh(f"am start -n {PKG}/io.freefall.app.BenchActivity").strip()[:300], flush=True)
     time.sleep(4)
     p = wait("accessibility service bound", lambda p: p.get("acc"), timeout=120)
     if not check("accessibility service is bound by the system", bool(p.get("acc")), json.dumps(p)[:500]):
