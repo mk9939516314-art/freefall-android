@@ -61,7 +61,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
             AgentState.update(status = "Starting the brain", detail = "", running = true)
             BrainService.ensureStarted(app)
             if (!BrainService.waitUntilListening(120_000)) throw ClientException("the brain did not start (see the log)")
-            prefs.keyEnv().forEach { (k, v) -> BrainService.push(k, v) }
+            prefs.brainEnv().forEach { (k, v) -> BrainService.push(k, v) }
 
             val svc = AgentAccessibilityService.instance ?: throw ClientException("Turn Freefall on under Settings > Accessibility first")
             val wantDrive = prefs.mode == "drive" && prefs.driveConsent

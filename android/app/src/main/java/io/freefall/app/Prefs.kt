@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import io.freefall.core.KeyImport
 
 /** Settings. API keys live in encrypted preferences and never leave the phone except to the vendor you chose. */
 class Prefs(ctx: Context) {
@@ -35,23 +36,54 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("speak", true)
         set(v) { sp.edit().putBoolean("speak", v).apply() }
 
+    /** Models tried, in order, when the main one hits its limit, quota or an outage. Comma-separated vendor:model. */
+    var fallbacks: String
+        get() = sp.getString("fallbacks", DEFAULT_FALLBACKS) ?: DEFAULT_FALLBACKS
+        set(v) { sp.edit().putString("fallbacks", v.trim()).apply() }
+
+    /** Base URL of a self-hosted OpenAI-style gateway (the web2api vendor). */
+    var gatewayUrl: String
+        get() = sp.getString("web2api_url", "") ?: ""
+        set(v) { sp.edit().putString("web2api_url", v.trim()).apply() }
+
+    /** Saves every key found in pasted text. Returns the vendors that were set. */
+    fun importKeys(text: String): List<String> {
+        val found = KeyImport.parse(text)
+        found.keys.forEach { (v, k) -> setKey(v, k) }
+        found.urls["web2api"]?.let { gatewayUrl = it }
+        return found.keys.keys.toList()
+    }
+
     fun key(vendor: String): String = sp.getString("key_$vendor", "") ?: ""
     fun setKey(vendor: String, value: String) { sp.edit().putString("key_$vendor", value.trim()).apply() }
 
     /** The environment variable the brain reads for each vendor's key. */
     fun keyEnv(): Map<String, String> = VENDORS.mapNotNull { (v, env) -> key(v).takeIf { it.isNotEmpty() }?.let { env to it } }.toMap()
 
+    /** Everything the brain reads from its environment: keys, the fallback chain (only models that have a key), the gateway URL. */
+    fun brainEnv(): Map<String, String> {
+        val env = LinkedHashMap(keyEnv())
+        val chain = fallbacks.split(',').map { it.trim() }.filter { it.isNotEmpty() && key(it.substringBefore(':')).isNotEmpty() }
+        env["FREEFALL_FALLBACKS"] = chain.joinToString(",")
+        if (gatewayUrl.isNotEmpty()) env["FREEFALL_WEB2API_BASE_URL"] = KeyImport.openAiBase(gatewayUrl)
+        return env
+    }
+
     /** The vendor of the chosen provider ("anthropic:claude-..." -> anthropic). */
     fun providerVendor(): String = provider.substringBefore(':')
 
-    fun hasKeyForProvider(): Boolean = key(providerVendor()).isNotEmpty() || providerVendor() == "fake"
+    fun hasKeyForProvider(): Boolean = key(providerVendor()).isNotEmpty() || providerVendor() == "fake" ||
+        fallbacks.split(',').any { it.isNotBlank() && key(it.trim().substringBefore(':')).isNotEmpty() }
 
     companion object {
-        const val DEFAULT_PROVIDER = "openrouter:anthropic/claude-haiku-5.5"
+        const val DEFAULT_PROVIDER = "gemini:gemini-3.1-flash-lite"
+        const val DEFAULT_FALLBACKS = "groq:qwen/qwen3.8-27b,web2api:gemini-3.1-pro-enhanced"
         val VENDORS = linkedMapOf(
+            "gemini" to "GEMINI_API_KEY",
+            "groq" to "GROQ_API_KEY",
+            "web2api" to "WEB2API_API_KEY",
             "anthropic" to "ANTHROPIC_API_KEY",
             "openai" to "OPENAI_API_KEY",
-            "gemini" to "GEMINI_API_KEY",
             "openrouter" to "OPENROUTER_API_KEY",
         )
     }

@@ -17,4 +17,10 @@ rm -rf /tmp/logs && (git clone --depth 1 -b ci-logs "$url" /tmp/logs 2>/dev/null
 cp "$tmp/$name.txt" /tmp/logs/
 shift
 for extra in "$@"; do [ -f "$extra" ] && cp "$extra" /tmp/logs/; done
-cd /tmp/logs && git add -A && git commit -qm "log $name $GITHUB_RUN_ID" && git push -q origin ci-logs
+cd /tmp/logs && git add -A && git commit -qm "log $name $GITHUB_RUN_ID"
+for n in 1 2 3 4 5 6 7 8; do
+  git push -q origin ci-logs && exit 0
+  git fetch -q origin ci-logs && (git rebase -q origin/ci-logs || git rebase --abort)
+  sleep $((n * 2))
+done
+exit 1

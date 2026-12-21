@@ -260,6 +260,18 @@ object CoreSpecs {
         check(!t.sent(Ev.CLIENT_STATE)[0].containsKey("ax_focus")) { "nothing focused: no ax_focus" }
     }
 
+    fun importsKeysFromPastedText() {
+        val text = "groq:- gsk_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdef\ngemini AQ.Ab8RN6aaaBBBcccDDDeeeFFF_ggg-hhh\n" +
+            "web2api https://gemini-web2api.example.workers.dev sk-IMBtw_fVY_uEVZcJqtMtB5HU6VqCyxFN1-im8lyzsDs\n\njust some words 12345"
+        val f = KeyImport.parse(text)
+        eq(f.keys.keys.toList(), listOf("groq", "gemini", "web2api"), f.keys.toString())
+        check(f.keys["groq"]!!.startsWith("gsk_") && f.keys["gemini"]!!.startsWith("AQ.") && f.keys["web2api"]!!.startsWith("sk-IMBtw"))
+        eq(f.urls["web2api"], "https://gemini-web2api.example.workers.dev")
+        eq(KeyImport.openAiBase("https://h.dev/"), "https://h.dev/v1"); eq(KeyImport.openAiBase("https://h.dev/v1"), "https://h.dev/v1")
+        eq(KeyImport.parse("sk-ant-api03-xxxxxxxxxxxxxxxxxxxx9").keys.keys.toList(), listOf("anthropic"), "key shape alone")
+        eq(KeyImport.parse("hello there general kenobi").count, 0)
+    }
+
     fun waitCommandsPauseTheQueue() {
         val (c, t, _) = started()
         c.captureOnce(); t.sentText.clear()
@@ -287,6 +299,7 @@ object CoreSpecs {
         "userTouchInterruptsAndStopTwiceStops" to ::userTouchInterruptsAndStopTwiceStops,
         "confirmationsUseThePolicyOrTheUi" to ::confirmationsUseThePolicyOrTheUi,
         "stateReportsTheFocusedElementButNeverItsValue" to ::stateReportsTheFocusedElementButNeverItsValue,
+        "importsKeysFromPastedText" to ::importsKeysFromPastedText,
         "waitCommandsPauseTheQueue" to ::waitCommandsPauseTheQueue,
     )
 

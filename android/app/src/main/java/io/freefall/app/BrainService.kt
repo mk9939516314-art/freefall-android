@@ -47,7 +47,7 @@ class BrainService : Service() {
                 try {
                     if (!Python.isStarted()) Python.start(AndroidPlatform(this))
                     val mod = Python.getInstance().getModule("android_entry")
-                    prefs.keyEnv().forEach { (k, v) -> mod.callAttr("set_env", k, v) }
+                    prefs.brainEnv().forEach { (k, v) -> mod.callAttr("set_env", k, v) }
                     mod.callAttr("serve", filesDir.absolutePath, PORT, provider)
                 } catch (t: Throwable) {
                     Log.e(TAG, "brain stopped", t)
