@@ -1,8 +1,8 @@
-run: 50957426222  sha: 1c77f0d186fabd65c5a0d165366e89b6baf4e7d8  job: build-apk
+run: 51029493577  sha: b2eb75106b086e141da9ac0b2bcd530adcbb110e  job: build-apk
 === errors ===
 10:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 12:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-101:Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libpython3.12.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
+102:Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libpython3.12.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
 === tail ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -16,6 +16,7 @@ Warning: Python version 3.12 may have fewer packages available. If you experienc
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:processResources NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateDebugBuildConfig
 > Task :app:extractDebugPythonBuildPackages
 
 > Task :app:generateDebugPythonRequirements
@@ -39,15 +40,15 @@ Collecting typing-extensions
   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
 Collecting Pillow
   Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl (582 kB)
-
-> Task :core:compileKotlin
-
-> Task :app:generateDebugPythonRequirements
 Collecting chaquopy-freetype>=2.9.1
   Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
 Collecting chaquopy-libjpeg>=1.5.3
   Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
 Installing collected packages: websockets, certifi, typing-extensions, idna, anyio, h11, httpcore, httpx, chaquopy-freetype, chaquopy-libjpeg, Pillow
+
+> Task :core:compileKotlin
+
+> Task :app:generateDebugPythonRequirements
 Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
 Chaquopy: Installing for x86_64
 Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
@@ -81,23 +82,23 @@ Successfully installed chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 pillow-11.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
 > Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
 > Task :app:javaPreCompileDebug
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:processDebugResources
 > Task :app:generateDebugPythonMiscAssets
 > Task :app:generateDebugPythonRequirementsAssets
 > Task :app:generateDebugPythonSourceAssets
 > Task :app:generateDebugPythonBuildAssets
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
-> Task :app:processDebugManifestForPackage
 > Task :app:checkDebugDuplicateClasses
 > Task :app:desugarDebugFileDependencies
-> Task :app:mergeLibDexDebug
 > Task :app:generateDebugPythonJniLibs
-> Task :app:processDebugResources
 > Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
 > Task :app:mergeDebugNativeLibs
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
@@ -111,7 +112,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:60:29 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 
-> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics
 > Task :app:processDebugJavaRes
@@ -123,7 +124,7 @@ PackagingOptions.jniLibs.useLegacyPackaging should be set to true because androi
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797907789565.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797933916324.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -131,5 +132,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 47s
-46 actionable tasks: 46 executed
+BUILD SUCCESSFUL in 43s
+48 actionable tasks: 48 executed
