@@ -76,18 +76,21 @@ class Palette(
     val bg: Color, val surface: Color, val surfaceHi: Color, val hairline: Color,
     val text: Color, val text2: Color, val text3: Color,
     val accent: Color, val onAccent: Color, val good: Color, val warn: Color, val bad: Color,
+    val segTrack: Color, val segOn: Color,
     val dark: Boolean,
 )
 
 val DarkPalette = Palette(
     bg = Color(0xFF000000), surface = Color(0xFF111114), surfaceHi = Color(0xFF1B1B20), hairline = Color(0x1FFFFFFF),
     text = Color(0xFFF5F5F7), text2 = Color(0xFF9A9AA1), text3 = Color(0xFF636368),
-    accent = Color(0xFF0A84FF), onAccent = Color.White, good = Color(0xFF30D158), warn = Color(0xFFFFD60A), bad = Color(0xFFFF453A), dark = true,
+    accent = Color(0xFF0A84FF), onAccent = Color.White, good = Color(0xFF30D158), warn = Color(0xFFFFD60A), bad = Color(0xFFFF453A),
+    segTrack = Color(0xFF1C1C1E), segOn = Color(0xFF3A3A3C), dark = true,
 )
 val LightPalette = Palette(
-    bg = Color(0xFFF2F2F7), surface = Color(0xFFFFFFFF), surfaceHi = Color(0xFFEDEDF2), hairline = Color(0x1F000000),
+    bg = Color(0xFFF2F2F7), surface = Color(0xFFFFFFFF), surfaceHi = Color(0xFFE5E5EA), hairline = Color(0x1F000000),
     text = Color(0xFF000000), text2 = Color(0xFF6C6C70), text3 = Color(0xFFAEAEB2),
-    accent = Color(0xFF007AFF), onAccent = Color.White, good = Color(0xFF248A3D), warn = Color(0xFFB25000), bad = Color(0xFFD70015), dark = false,
+    accent = Color(0xFF007AFF), onAccent = Color.White, good = Color(0xFF248A3D), warn = Color(0xFFB25000), bad = Color(0xFFD70015),
+    segTrack = Color(0xFFE3E3E8), segOn = Color(0xFFFFFFFF), dark = false,
 )
 
 val LocalPalette = staticCompositionLocalOf { DarkPalette }
@@ -182,12 +185,12 @@ fun SectionLabel(text: String) {
 fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     val p = pal
     val shape = RoundedCornerShape(16.dp)
-    Row(modifier.fillMaxWidth().clip(shape).background(p.surfaceHi).padding(3.dp)) {
+    Row(modifier.fillMaxWidth().clip(shape).background(p.segTrack).padding(3.dp)) {
         options.forEachIndexed { i, label ->
             val on = i == selected
             Box(
                 Modifier.weight(1f).heightIn(min = 44.dp).clip(RoundedCornerShape(13.dp))
-                    .background(if (on) p.surface else Color.Transparent)
+                    .background(if (on) p.segOn else Color.Transparent)
                     .pressable(label, role = Role.RadioButton) { onSelect(i) },
                 contentAlignment = Alignment.Center,
             ) { Text(label, Type.callout.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium), color = if (on) p.text else p.text2) }

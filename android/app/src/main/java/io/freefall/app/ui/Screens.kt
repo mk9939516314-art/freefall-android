@@ -91,7 +91,7 @@ fun HomeScreen(prefs: Prefs, host: Host, tick: Int) {
                 !running && !(acc && hasKey) -> "Almost ready" to "Two quick steps, then it works on its own."
                 !running -> "Ready when you are" to "Start Freefall, then tell it what to do."
                 status.startsWith("Starting") -> "Waking up" to "Loading the brain on your phone."
-                status == "Working" -> "Working" to detail.ifEmpty { "On it." }
+                status == "Working" -> "Working" to (if (detail.isEmpty() || detail == "Working") "Planning the next step." else detail)
                 status.startsWith("Needs") -> "Needs your OK" to detail
                 status == "Done" -> "Done" to detail
                 status == "Stopped" -> "Stopped" to "Nothing else will run."
