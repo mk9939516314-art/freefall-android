@@ -108,6 +108,45 @@ async def handshake(token, nonce, send_proof, wrong=False):
         return {"_closed": repr(e)[:120]}
 
 
+def shot(name):
+    r = subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60)
+    open(f"shot_{name}.png", "wb").write(r.stdout)
+
+
+def tap_tab(i):
+    import re
+    m = re.search(r"(\d+)x(\d+)", sh("wm size"))
+    w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
+    sh(f"input tap {int(w * (2 * i + 1) / 6)} {h - 150}")
+    time.sleep(1.2)
+
+
+def design_shots():
+    """Screenshots of the real product UI for review (light and dark), not part of pass/fail."""
+    sh("cmd uimode night no")
+    sh(f"am start -n {PKG}/io.freefall.app.MainActivity")
+    time.sleep(3)
+    shot("home_setup_light")
+    tap_tab(1); shot("models_light")
+    tap_tab(2); shot("activity_empty_light")
+    tap_tab(0)
+    sh("cmd uimode night yes"); time.sleep(2)
+    shot("home_setup_dark")
+    tap_tab(1); shot("models_dark")
+    bc("config", provider="fake:script", mode="dry-run", consent="0")
+    bc("start")
+    wait("ready for shots", lambda p: str(p.get("status", "")).startswith("Ready"), timeout=300)
+    tap_tab(0); time.sleep(1.5); shot("home_ready_dark")
+    write_script('wait 5000\ndone "x"\n')
+    bc("submit", text="show something slow")
+    time.sleep(2.5); shot("home_working_dark")
+    bc("stopall"); time.sleep(1.5); shot("home_stopped_dark")
+    tap_tab(2); time.sleep(1); shot("activity_dark")
+    sh("cmd uimode night no"); time.sleep(2)
+    tap_tab(0); time.sleep(1.5); shot("home_stopped_light")
+    stop_agent()
+
+
 def main():
     sh("pm grant io.freefall.android android.permission.POST_NOTIFICATIONS")
     sh("input keyevent 82")
@@ -177,6 +216,10 @@ def main():
     check("a client without the token gets no session", bad is None or "session" not in bad, str(bad)[:300])
     wrong = asyncio.run(handshake(token, nonce, True, wrong=True))
     check("a client with a wrong token gets no session", wrong is None or "session" not in wrong, str(wrong)[:300])
+    try:
+        design_shots()
+    except Exception as e:
+        print("design shots skipped:", repr(e)[:200], flush=True)
 
 
 if __name__ == "__main__":

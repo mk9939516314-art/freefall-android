@@ -167,4 +167,4 @@ jobs:
           [ -f emulator.log ] || cp diag.txt emulator.log
           cp emulator.log "${{ matrix.name }}.log"
           cp logcat.txt "${{ matrix.name }}-logcat.txt" 2>/dev/null || true
-          .github/scripts/publish-log.sh "${{ matrix.name }}.log" "${{ matrix.name }}-logcat.txt" screen.png
+          .github/scripts/publish-log.sh "${{ matrix.name }}.log" "${{ matrix.name }}-logcat.txt" screen.png shot_*.png
