@@ -6,6 +6,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -93,7 +96,7 @@ fun HomeScreen(prefs: Prefs, host: Host, tick: Int) {
                 status == "Done" -> "Done" to detail
                 status == "Stopped" -> "Stopped" to "Nothing else will run."
                 status == "Problem" -> "That didn't work" to detail
-                else -> "Listening" to "Tell me what to do."
+                else -> "Ready" to "Tell me what to do."
             }
             Text(headline, Type.largeTitle, Modifier.fillMaxWidth(), color = p.text, maxLines = 2)
             Gap(Space.xs)
@@ -184,6 +187,7 @@ private val PRESETS = listOf(
 
 private fun nameOf(spec: String) = PRESETS.firstOrNull { it.second == spec }?.first ?: spec
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
     val p = pal
@@ -200,7 +204,7 @@ fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
         Text("If one runs out of quota or goes down, the next one takes over.", Type.callout, Modifier.padding(start = Space.xs, top = Space.xs), color = p.text2)
 
         SectionLabel("Main model")
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Space.xs), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             PRESETS.forEach { (label, spec) -> Chip(label, selected = primary == spec) { primary = spec; chain.remove(spec) } }
         }
         Gap(Space.s)
@@ -213,7 +217,7 @@ fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
                 if (i > 0) Hairline()
                 val vendor = spec.substringBefore(':')
                 Row(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.xs, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${i + 1}", Type.caption, Modifier.padding(end = 12.dp), color = p.text3)
+                    Text("${i + 1}", Type.caption, Modifier.width(26.dp), color = p.text3)
                     Column(Modifier.weight(1f)) {
                         Text(nameOf(spec), Type.headline, maxLines = 1)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -231,7 +235,7 @@ fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
         val addable = PRESETS.filter { it.second != primary && it.second !in chain }
         if (addable.isNotEmpty()) {
             Gap(Space.m)
-            Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = Space.xs), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 addable.forEach { (label, spec) -> Chip("+ $label") { chain.add(spec) } }
             }
         }

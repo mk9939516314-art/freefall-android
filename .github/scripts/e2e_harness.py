@@ -156,6 +156,7 @@ def main():
     if not check("accessibility service is bound by the system", bool(p.get("acc")), json.dumps(p)[:500]):
         sh(f"dumpsys accessibility | grep -iE 'freefall|Enabled|Bound' | head -20")
         return
+    bc("pad"); time.sleep(0.5); bc("reveal"); time.sleep(1.5)   # bring the field fully on screen
     p = probe()
     fx, fy = p.get("fx"), p.get("fy")
     check("task box located on screen", fx is not None and fy is not None, json.dumps(p)[:300])
@@ -181,7 +182,7 @@ def main():
     stop_agent()
 
     # 3. A real accessibility tap (the agent's click) focuses the field.
-    bc("pad"); time.sleep(0.5); bc("reveal"); time.sleep(1.5)
+    bc("reveal"); time.sleep(1.5)
     p = probe()
     check("field is not focused before the tap", not p.get("focused"), json.dumps(p)[:300])
     bc("tap", x=p["sx"], y=p["sy"])

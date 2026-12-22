@@ -175,7 +175,7 @@ fun Hairline() { Box(Modifier.fillMaxWidth().height(0.5.dp).background(pal.hairl
 
 @Composable
 fun SectionLabel(text: String) {
-    Text(text.uppercase(), Type.caption.copy(letterSpacing = 0.8.sp), Modifier.padding(start = Space.l, top = Space.xl, bottom = Space.s), color = pal.text2)
+    Text(text.uppercase(), Type.caption.copy(letterSpacing = 0.8.sp), Modifier.padding(start = Space.xs, top = Space.xl, bottom = Space.s), color = pal.text2)
 }
 
 @Composable

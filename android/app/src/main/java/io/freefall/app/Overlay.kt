@@ -64,6 +64,7 @@ object Overlay {
     fun render() {
         val s = svc ?: return
         val manager = wm ?: return
+        val showChip = AgentState.running && !AgentState.appVisible
         if (!AgentState.running) {
             chip?.let { try { manager.removeView(it) } catch (_: Exception) {} }
             sentinel?.let { try { manager.removeView(it) } catch (_: Exception) {} }
@@ -91,6 +92,11 @@ object Overlay {
                 ).apply { gravity = Gravity.TOP or Gravity.START },
             )
         }
+        if (!showChip) {
+            chip?.let { try { manager.removeView(it) } catch (_: Exception) {} }
+            chip = null; chipText = null
+            return
+        }
         if (chip == null) {
             val ctx = ContextThemeWrapper(s, android.R.style.Theme_DeviceDefault)
             val text = TextView(ctx).apply { setTextColor(Color.WHITE); textSize = 13f; maxLines = 2; maxWidth = dp(220) }
@@ -109,7 +115,7 @@ object Overlay {
             chip = row; chipText = text
             manager.addView(row, params(WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL, Gravity.TOP or Gravity.CENTER_HORIZONTAL).apply { y = dp(56) })
         }
-        chipText?.text = if (AgentState.detail.isNotEmpty()) "${AgentState.status}: ${AgentState.detail}" else AgentState.status
+        chipText?.text = if (AgentState.detail.isNotEmpty() && AgentState.detail != AgentState.status) "${AgentState.status}: ${AgentState.detail}" else AgentState.status
     }
 
     /** The ghost cursor: a ring where the agent is about to tap. */

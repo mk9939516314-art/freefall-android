@@ -79,6 +79,9 @@ class MainActivity : ComponentActivity(), Host {
         }
     }
 
+    override fun onStart() { super.onStart(); AgentState.appVisible = true; AgentState.update() }
+    override fun onStop() { AgentState.appVisible = false; AgentState.update(); super.onStop() }
+
     override fun onDestroy() { recognizer?.destroy(); super.onDestroy() }
 
     override fun accessibilityOn(): Boolean {
