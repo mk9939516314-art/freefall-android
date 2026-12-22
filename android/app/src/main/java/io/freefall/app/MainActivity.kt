@@ -59,9 +59,9 @@ class MainActivity : ComponentActivity(), Host {
                 var tab by remember { mutableIntStateOf(0) }
                 val owner = LocalLifecycleOwner.current
                 DisposableEffect(owner) {
-                    val change = { tick++ }
+                    val change: () -> Unit = { tick++ }
                     AgentState.listeners.add(change)
-                    val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) tick++ }
+                    val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) tick++ else Unit }
                     owner.lifecycle.addObserver(obs)
                     onDispose { AgentState.listeners.remove(change); owner.lifecycle.removeObserver(obs) }
                 }
