@@ -1,17 +1,17 @@
-run: 50827318219  sha: 87507280bdd87582a3429592bfbe8b6ca9fa1f87  job: live-models
+run: 50953182499  sha: 72944d211520a4d534084febdefc2b593231b4ae  job: live-models
 === errors ===
-1:FAIL gemini text  [ProviderError: HTTP 503 from generativelanguage.googleapis.com: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please]
-2:FAIL gemini image  [ProviderError: HTTP 503 from generativelanguage.googleapis.com: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please]
 5:FAIL web2api text  [ProviderError: HTTP 401 from gemini-web2api.mk9939516314.workers.dev: invalid api key]
 6:FAIL web2api image  [ProviderError: HTTP 401 from gemini-web2api.mk9939516314.workers.dev: invalid api key]
-9:4 FAILED: gemini text, gemini image, web2api text, web2api image
+11:2 FAILED: web2api text, web2api image
 === tail ===
-FAIL gemini text  [ProviderError: HTTP 503 from generativelanguage.googleapis.com: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please]
-FAIL gemini image  [ProviderError: HTTP 503 from generativelanguage.googleapis.com: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please]
+PASS gemini text
+PASS gemini image
 PASS groq text
 PASS groq image
 FAIL web2api text  [ProviderError: HTTP 401 from gemini-web2api.mk9939516314.workers.dev: invalid api key]
 FAIL web2api image  [ProviderError: HTTP 401 from gemini-web2api.mk9939516314.workers.dev: invalid api key]
-SKIP failover: needs gemini plus one more live model
+model gemini:gemini-3.1-flash-lite unavailable (auth), cooling 3600s, next: groq:qwen/qwen3.8-27b
+PASS failover: refused primary -> next live model answered
+INFO failover served by groq:qwen/qwen3.8-27b; switches: [('gemini:gemini-3.1-flash-lite', 'groq:qwen/qwen3.8-27b', 'auth'), ('gemini:gemini-3.1-flash-lite', 'groq:qwen/qwen3.8-27b', 'back')]
 
-4 FAILED: gemini text, gemini image, web2api text, web2api image
+2 FAILED: web2api text, web2api image
