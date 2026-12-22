@@ -44,7 +44,6 @@ async def main() -> None:
     models = [
         ("gemini", "gemini:gemini-3.1-flash-lite", "GEMINI_API_KEY"),
         ("groq", "groq:qwen/qwen3.8-27b", "GROQ_API_KEY"),
-        ("web2api", "web2api:gemini-3.1-pro-enhanced", "WEB2API_API_KEY"),
     ]
     live = []
     for label, spec, env in models:

@@ -181,7 +181,6 @@ private fun ConsentDialog(onDeny: () -> Unit, onAllow: () -> Unit) {
 private val PRESETS = listOf(
     "Gemini Flash-Lite" to "gemini:gemini-3.1-flash-lite",
     "Groq Qwen 3.8" to "groq:qwen/qwen3.8-27b",
-    "Gemini Pro (gateway)" to "web2api:gemini-3.1-pro-enhanced",
     "Claude Haiku (OpenRouter)" to "openrouter:anthropic/claude-haiku-5.5",
 )
 
@@ -195,7 +194,6 @@ fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
     val chain = remember { mutableStateListOf<String>().also { it.addAll(prefs.fallbacks.split(',').map(String::trim).filter(String::isNotEmpty)) } }
     var paste by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
-    var gateway by remember { mutableStateOf(prefs.gatewayUrl) }
     var version by remember { mutableStateOf(0) }
 
     Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(horizontal = Space.l)) {
@@ -247,7 +245,7 @@ fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
             val got = prefs.importKeys(paste)
             note = if (got.isEmpty()) "No keys found in that text." else "Saved: ${got.joinToString(", ")}."
             if (got.isNotEmpty()) paste = ""
-            gateway = prefs.gatewayUrl; version++
+            version++
         }
         if (note.isNotEmpty()) Text(note, Type.callout, Modifier.padding(top = Space.s, start = Space.xs), color = p.text2)
         Gap(Space.m)
@@ -264,14 +262,11 @@ fun ModelsScreen(prefs: Prefs, host: Host, tick: Int) {
                 }
             }
         }
-        Gap(Space.m)
-        Field(gateway, { gateway = it }, "Gateway URL (optional, for a self-hosted gateway)")
 
         Gap(Space.xl)
         PillButton("Save and restart", modifier = Modifier.fillMaxWidth()) {
             prefs.provider = primary.ifBlank { Prefs.DEFAULT_PROVIDER }
             prefs.fallbacks = chain.joinToString(",")
-            prefs.gatewayUrl = gateway
             host.restartApp()
         }
         Text("Keys stay encrypted on this phone and go only to the company you picked.", Type.caption, Modifier.fillMaxWidth().padding(top = Space.m, bottom = Space.xxl), color = p.text3)

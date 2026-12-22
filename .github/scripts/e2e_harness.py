@@ -1,7 +1,7 @@
 """End-to-end test of the Android port on an emulator, driven over adb like a person would:
 the app is launched normally, the system binds the accessibility service, the on-device Python brain runs a
 scripted model, and real taps/typing land in a real field. Prints PASS/FAIL per check, exits non-zero on failure."""
-import asyncio, hashlib, hmac, json, shlex, subprocess, sys, time
+import asyncio, hashlib, hmac, json, os, shlex, subprocess, sys, time
 
 PKG = "io.freefall.android"
 SCRIPT_PATH = f"/data/data/{PKG}/files/script.txt"
@@ -147,6 +147,29 @@ def design_shots():
     stop_agent()
 
 
+def real_model_test():
+    """The real Gemini model (seeded key) reads the screen and operates the phone: no script, no instant shortcut."""
+    if not os.environ.get("FREEFALL_SEED_GEMINI"):
+        print("SKIP real model: this build has no seeded key", flush=True)
+        return
+    sh(f"am force-stop {PKG}"); time.sleep(2)
+    svc = f"{PKG}/io.freefall.app.AgentAccessibilityService"
+    sh("settings put secure enabled_accessibility_services null"); time.sleep(1)
+    sh(f"settings put secure enabled_accessibility_services {svc}"); sh("settings put secure accessibility_enabled 1")
+    sh(f"am start -n {PKG}/io.freefall.app.BenchActivity"); time.sleep(4)
+    p = wait("service bound again", lambda p: p.get("acc"), timeout=90)
+    check("real-model run: accessibility service bound", bool(p.get("acc")), json.dumps(p)[:300])
+    bc("config", provider="gemini:gemini-3.1-flash-lite", mode="drive", consent="1")
+    bc("clearbox"); bc("pad"); time.sleep(0.5); bc("reveal"); time.sleep(1.5)
+    bc("start")
+    p = wait("real brain ready", lambda p: str(p.get("status", "")).startswith("Ready"), timeout=420)
+    check("real-model run: agent ready (seeded Gemini key)", str(p.get("status", "")).startswith("Ready"), json.dumps(p)[:600])
+    bc("submit", text="Put the word hello into the empty text field on this screen.")
+    p = wait("model typed", lambda p: "hello" in (p.get("box") or "").lower(), timeout=240, every=2.0)
+    check("real Gemini read the screen, tapped the field and typed into it", "hello" in (p.get("box") or "").lower(), json.dumps(p)[:900])
+    stop_agent()
+
+
 def main():
     sh("pm grant io.freefall.android android.permission.POST_NOTIFICATIONS")
     sh("input keyevent 82")
@@ -221,6 +244,7 @@ def main():
         design_shots()
     except Exception as e:
         print("design shots skipped:", repr(e)[:200], flush=True)
+    real_model_test()
 
 
 if __name__ == "__main__":

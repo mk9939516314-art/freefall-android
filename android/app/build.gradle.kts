@@ -14,6 +14,11 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        // Private builds only: the keys are given by the build environment (CI secrets) and are empty everywhere else.
+        for ((field, env) in listOf("SEED_GEMINI" to "FREEFALL_SEED_GEMINI", "SEED_GROQ" to "FREEFALL_SEED_GROQ")) {
+            val v = (System.getenv(env) ?: "").filter { it.isLetterOrDigit() || it in "_-." }
+            buildConfigField("String", field, "\"$v\"")
+        }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
@@ -22,7 +27,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 
 chaquopy {

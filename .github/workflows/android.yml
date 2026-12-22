@@ -61,8 +61,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          WEB2API_API_KEY: ${{ secrets.WEB2API_API_KEY }}
-          WEB2API_BASE_URL: ${{ secrets.WEB2API_BASE_URL }}
         run: |
           set -o pipefail
           python scripts/live_smoke.py 2>&1 | tee live-models.log
@@ -70,6 +68,33 @@ jobs:
         if: always()
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: .github/scripts/publish-log.sh live-models.log
+
+  private-apk:
+    # The owner's build: Gemini and Groq keys inside. It only ever leaves CI encrypted (see publish-private.sh).
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.10.2 }
+      - name: Build with the owner's keys
+        working-directory: android
+        env:
+          FREEFALL_SEED_GEMINI: ${{ secrets.GEMINI_API_KEY }}
+          FREEFALL_SEED_GROQ: ${{ secrets.GROQ_API_KEY }}
+        run: gradle :app:assembleDebug --no-daemon --console=plain
+      - name: Encrypt and publish to a private-apk branch
+        env:
+          APK_PASSWORD: ${{ secrets.APK_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install -q pyzipper
+          python .github/scripts/encrypt_apk.py android/app/build/outputs/apk/debug/app-debug.apk private.zip
+          bash .github/scripts/publish-private.sh private.zip
 
   build-apk:
     runs-on: ubuntu-latest
@@ -117,6 +142,7 @@ jobs:
           ls -l /dev/kvm | tee diag.txt; nproc | tee -a diag.txt; free -m | tee -a diag.txt
       - name: Instrumented end-to-end test on an emulator (attempt 1)
         id: emu1
+        env: { FREEFALL_SEED_GEMINI: "${{ secrets.GEMINI_API_KEY }}", FREEFALL_SEED_GROQ: "${{ secrets.GROQ_API_KEY }}" }
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -130,6 +156,7 @@ jobs:
           script: bash .github/scripts/emulator-e2e.sh
       - name: Instrumented end-to-end test on an emulator (attempt 2)
         id: emu2
+        env: { FREEFALL_SEED_GEMINI: "${{ secrets.GEMINI_API_KEY }}", FREEFALL_SEED_GROQ: "${{ secrets.GROQ_API_KEY }}" }
         if: steps.emu1.outcome == 'failure'
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
@@ -144,6 +171,7 @@ jobs:
           script: bash .github/scripts/emulator-e2e.sh
       - name: Instrumented end-to-end test on an emulator (attempt 3)
         id: emu3
+        env: { FREEFALL_SEED_GEMINI: "${{ secrets.GEMINI_API_KEY }}", FREEFALL_SEED_GROQ: "${{ secrets.GROQ_API_KEY }}" }
         if: steps.emu2.outcome == 'failure'
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2

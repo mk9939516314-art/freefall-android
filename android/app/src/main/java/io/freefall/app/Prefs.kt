@@ -19,6 +19,18 @@ class Prefs(ctx: Context) {
         ctx.getSharedPreferences("freefall_plain", Context.MODE_PRIVATE)
     }
 
+    init { seedOnce() }
+
+    /** A private build ships with its owner's keys (BuildConfig is empty in public builds). Applied once, so removing a key sticks. */
+    private fun seedOnce() {
+        if (sp.getBoolean("seeded_v1", false)) return
+        val e = sp.edit()
+        if (BuildConfig.SEED_GEMINI.isNotEmpty()) e.putString("key_gemini", BuildConfig.SEED_GEMINI)
+        if (BuildConfig.SEED_GROQ.isNotEmpty()) e.putString("key_groq", BuildConfig.SEED_GROQ)
+        e.putString("provider", DEFAULT_PROVIDER).putString("fallbacks", DEFAULT_FALLBACKS)
+        e.putBoolean("seeded_v1", true).apply()
+    }
+
     var provider: String
         get() = sp.getString("provider", DEFAULT_PROVIDER) ?: DEFAULT_PROVIDER
         set(v) { sp.edit().putString("provider", v.trim()).apply() }
@@ -77,11 +89,10 @@ class Prefs(ctx: Context) {
 
     companion object {
         const val DEFAULT_PROVIDER = "gemini:gemini-3.1-flash-lite"
-        const val DEFAULT_FALLBACKS = "groq:qwen/qwen3.8-27b,web2api:gemini-3.1-pro-enhanced"
+        const val DEFAULT_FALLBACKS = "groq:qwen/qwen3.8-27b"
         val VENDORS = linkedMapOf(
             "gemini" to "GEMINI_API_KEY",
             "groq" to "GROQ_API_KEY",
-            "web2api" to "WEB2API_API_KEY",
             "anthropic" to "ANTHROPIC_API_KEY",
             "openai" to "OPENAI_API_KEY",
             "openrouter" to "OPENROUTER_API_KEY",
