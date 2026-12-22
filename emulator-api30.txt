@@ -1,13 +1,8 @@
-run: 50827318219  sha: 87507280bdd87582a3429592bfbe8b6ca9fa1f87  job: emulator
+run: 50953182499  sha: 72944d211520a4d534084febdefc2b593231b4ae  job: emulator
 === errors ===
 7:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 13:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-58:> Task :app:compileDebugKotlin FAILED
-59:e: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:63:46 Argument type mismatch: actual type is 'kotlin.Function0<kotlin.Int>', but 'kotlin.Function0<kotlin.Unit>!' was expected.
-60:e: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:66:54 Type inference failed. The value of the type parameter 'T' should be mentioned in input types (argument types, receiver type, or expected type). Try to specify it explicitly.
-65:* What went wrong:
-68:   > Compilation error. See log for more details
-82:BUILD FAILED in 26s
+100:1 FAILED: plan-only run finished
 === tail ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -44,7 +39,9 @@ Caught exception: Already watching path: /home/runner/work/freefall-android/free
 > Task :app:processDebugManifest UP-TO-DATE
 > Task :app:processDebugManifestForPackage UP-TO-DATE
 > Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
 > Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
@@ -55,9 +52,14 @@ Caught exception: Already watching path: /home/runner/work/freefall-android/free
 > Task :app:mergeDebugAssets UP-TO-DATE
 > Task :app:compressDebugAssets UP-TO-DATE
 > Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug UP-TO-DATE
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
 > Task :app:checkDebugDuplicateClasses UP-TO-DATE
 > Task :app:mergeExtDexDebug UP-TO-DATE
 > Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeProjectDexDebug UP-TO-DATE
 > Task :app:generateDebugPythonJniLibs UP-TO-DATE
 > Task :app:mergeDebugJniLibFolders UP-TO-DATE
 > Task :app:mergeDebugNativeLibs UP-TO-DATE
@@ -65,24 +67,14 @@ Caught exception: Already watching path: /home/runner/work/freefall-android/free
 > Task :app:validateSigningDebug UP-TO-DATE
 > Task :app:writeDebugAppMetadata UP-TO-DATE
 > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug UP-TO-DATE
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 
-> Task :app:compileDebugKotlin FAILED
-e: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:63:46 Argument type mismatch: actual type is 'kotlin.Function0<kotlin.Int>', but 'kotlin.Function0<kotlin.Unit>!' was expected.
-e: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:66:54 Type inference failed. The value of the type parameter 'T' should be mentioned in input types (argument types, receiver type, or expected type). Try to specify it explicitly.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu3-1797865150070.json
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileDebugKotlin'.
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
-   > Compilation error. See log for more details
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
+> Task :app:installDebug
+[EmulatorConsole]: Failed to start Emulator console for 5554
+Installing APK 'app-debug.apk' on 'emulator-5554 - 11' for :app:debug
+Installed on 1 device.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu3-1797906615509.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -90,6 +82,25 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 26s
-39 actionable tasks: 1 executed, 38 up-to-date
-install failed
+BUILD SUCCESSFUL in 14s
+47 actionable tasks: 1 executed, 46 up-to-date
+Starting: Intent { cmp=io.freefall.android/io.freefall.app.BenchActivity }
+PASS accessibility service is bound by the system
+PASS task box located on screen
+PASS agent ready in dry-run mode
+FAIL plan-only run finished  [{"acc": true, "running": true, "status": "Stopped", "detail": "Listening", "box": "", "sx": 540, "sy": 2412, "focused": false, "scrolly": 0, "fx": 288, "fy": 1286, "log": "connected to freefall/0.2 (plan only mode)\nbrain max_turns: Stopped after 6 turns without finishing"}]
+PASS plan-only posts nothing
+PASS Stop reaches 'Stopped'
+PASS after Stop the queued plan never completes
+PASS field is not focused before the tap
+PASS a real accessibility tap focused the field
+PASS agent ready in drive mode
+PASS brain -> client -> accessibility typed into the focused field
+PASS a swipe gesture scrolled the screen
+PASS open "Settings" brought Settings to the front
+PASS debug build exposes the owner token to the harness
+PASS brain on the phone proves the owner token and opens a session
+PASS a client without the token gets no session
+PASS a client with a wrong token gets no session
+
+1 FAILED: plan-only run finished
