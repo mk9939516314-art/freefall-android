@@ -9,6 +9,10 @@ adb shell settings put secure accessibility_enabled 1
 adb shell appops set io.freefall.android SYSTEM_ALERT_WINDOW allow
 adb logcat -c
 python3 -m pip install -q websockets >> emulator.log 2>&1
+if [ "${E2E_MODE:-scripted}" = "real" ]; then
+  sudo apt-get install -y -qq espeak-ng >> emulator.log 2>&1 || true
+  python3 .github/scripts/make_voice.py >> emulator.log 2>&1 || true
+fi
 python3 .github/scripts/e2e_harness.py >> emulator.log 2>&1
 code=$?
 adb logcat -d > logcat_full.txt 2>&1

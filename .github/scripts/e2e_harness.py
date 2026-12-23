@@ -244,10 +244,99 @@ def main():
         design_shots()
     except Exception as e:
         print("design shots skipped:", repr(e)[:200], flush=True)
-    real_model_test()
+
+
+def screen_text():
+    bc("screentext"); time.sleep(1.0)
+    return sh(f"run-as {PKG} cat files/screen.txt")
+
+
+def model_task(label, text, expect, timeout=240):
+    """A natural-language task for the real model; passes when the screen shows what was asked for."""
+    import base64
+    sh("input keyevent KEYCODE_HOME"); time.sleep(1.5)
+    t0 = time.time()
+    bc("submit", text_b64=base64.b64encode(text.encode()).decode())
+    end = time.time() + timeout
+    status = ""
+    while time.time() < end:
+        status = probe().get("status", "")
+        if status in ("Done", "Stopped", "Problem"):
+            break
+        time.sleep(1.5)
+    took = time.time() - t0
+    time.sleep(2.0)
+    scr = screen_text()
+    ok = any(e.lower() in scr.lower() for e in expect)
+    print(f"INFO {label}: status={status} took={took:.0f}s", flush=True)
+    check(f"{label} (real model, {took:.0f}s)", ok, f"status={status}; screen: {scr[:400]!r}; log: {probe().get('log', '')[-700:]!r}")
+    return ok
+
+
+def voice_task(label, pcm_path, expect, timeout=240):
+    """A spoken sentence (recorded as PCM16 24 kHz) goes through the microphone path: VAD output -> brain speech-to-text -> action."""
+    if not os.path.exists(pcm_path):
+        print(f"SKIP {label}: no recording", flush=True); return
+    sh("input keyevent KEYCODE_HOME"); time.sleep(1.5)
+    subprocess.run(["adb", "shell", f"run-as {PKG} sh -c 'cat > files/voice.pcm'"], input=open(pcm_path, "rb").read(), capture_output=True, timeout=60)
+    AgentState_ready = probe()
+    t0 = time.time()
+    bc("voicefile")
+    end = time.time() + timeout; status = ""
+    time.sleep(3)
+    while time.time() < end:
+        status = probe().get("status", "")
+        if status in ("Done", "Stopped", "Problem"):
+            break
+        time.sleep(1.5)
+    time.sleep(2.0)
+    scr = screen_text()
+    ok = any(e.lower() in scr.lower() for e in expect)
+    check(f"{label} (spoken, {time.time() - t0:.0f}s)", ok, f"status={status}; screen: {scr[:300]!r}; log: {probe().get('log', '')[-600:]!r}")
+
+
+def real_mode():
+    pk = sh("pm list packages")
+    print("INFO apps:", [x.split(":")[1] for x in pk.split() if any(k in x for k in ("calc", "contacts", "settings", "deskclock", "browser", "chrome", "dialer"))], flush=True)
+    sh("pm grant io.freefall.android android.permission.POST_NOTIFICATIONS")
+    sh("pm grant io.freefall.android android.permission.RECORD_AUDIO")
+    sh("input keyevent 82")
+    print(sh(f"am start -n {PKG}/io.freefall.app.BenchActivity").strip()[:200], flush=True)
+    time.sleep(4)
+    p = wait("service bound", lambda p: p.get("acc"), timeout=120)
+    if not check("accessibility service is bound by the system", bool(p.get("acc")), json.dumps(p)[:400]):
+        return
+    bc("pad"); time.sleep(0.5); bc("reveal"); time.sleep(1.5)
+    bc("start")
+    p = wait("agent ready", lambda p: str(p.get("status", "")).startswith("Ready"), timeout=420)
+    if not check("agent ready with the real Gemini model and a seeded key", str(p.get("status", "")).startswith("Ready"), json.dumps(p)[:600]):
+        return
+    t0 = time.time()
+    # 1. A field on screen, told in plain English
+    sh(f"am start -n {PKG}/io.freefall.app.BenchActivity"); time.sleep(2); bc("clearbox"); bc("reveal"); time.sleep(1.5)
+    bc("submit", text="Put the word hello into the empty text field on this screen.")
+    p = wait("typed", lambda p: "hello" in (p.get("box") or "").lower(), timeout=240, every=2.0)
+    check("real model: tapped the field and typed into it", "hello" in (p.get("box") or "").lower(), json.dumps(p)[:700])
+    # 2. Another app, several steps
+    model_task("English: calculator 23 x 7", "Open the Calculator app and work out 23 times 7.", ["161"])
+    # 3. Hindi / Hinglish instructions
+    model_task("Hindi: calculator 9 x 8", "कैलकुलेटर खोलो और 9 गुणा 8 निकालो", ["72"])
+    model_task("Hinglish: calculator 12 + 30", "calculator kholo aur 12 plus 30 karo", ["42"])
+    # 4. Voice, the way the phone is used
+    voice_task("voice English: calculator 8 x 7", "/tmp/voice_en.pcm", ["56"])
+    voice_task("voice Hindi: calculator 6 x 7", "/tmp/voice_hi.pcm", ["42"])
+    print(f"INFO suite took {time.time() - t0:.0f}s", flush=True)
+    stop_agent()
 
 
 if __name__ == "__main__":
+    if os.environ.get("E2E_MODE") == "real":
+        try:
+            real_mode()
+        except Exception as e:
+            check(f"harness crashed: {e!r}", False)
+        print(f"\n{'ALL PASSED' if not fails else str(len(fails)) + ' FAILED: ' + ', '.join(fails)}")
+        sys.exit(1 if fails else 0)
     try:
         main()
     except Exception as e:

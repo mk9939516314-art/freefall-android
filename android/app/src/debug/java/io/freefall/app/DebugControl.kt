@@ -27,7 +27,10 @@ class DebugControl : BroadcastReceiver() {
             }
             "start" -> AgentController.start(app)
             "shutdown" -> AgentController.shutdown(app)
-            "submit" -> { AgentState.update(status = "Ready"); AgentController.submit(i.getStringExtra("text") ?: "") }
+            "submit" -> {
+                val text = i.getStringExtra("text_b64")?.let { String(android.util.Base64.decode(it, android.util.Base64.DEFAULT), Charsets.UTF_8) } ?: i.getStringExtra("text") ?: ""
+                AgentState.update(status = "Ready"); AgentController.submit(text)
+            }
             "stopall" -> AgentController.stopAll()
             "setenv" -> {
                 val name = i.getStringExtra("name") ?: return
