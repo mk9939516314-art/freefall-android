@@ -18,6 +18,10 @@ object AgentState {
     var detail by mutableStateOf("")
     /** True while the app's own screen is in front: the floating chip is only for when the user is in another app. */
     var appVisible by mutableStateOf(false)
+    /** True while the microphone hears the user speaking. */
+    var listening by mutableStateOf(false)
+    /** The microphone is on (tap to talk or hands-free). */
+    var micOn by mutableStateOf(false)
     private var logVersion by mutableIntStateOf(0)
     private val lines = ArrayDeque<String>()
     /** Plain callbacks for non-Compose observers (the debug bench). */

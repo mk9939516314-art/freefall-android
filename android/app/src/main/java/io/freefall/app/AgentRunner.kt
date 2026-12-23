@@ -28,7 +28,50 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
     private var taskId: String? = null
     private var lastCapture = 0L
 
-    fun start() { thread(name = "freefall-agent", isDaemon = true) { loop() } }
+    private var voice: VoiceInput? = null
+    private var handsFree = prefs.handsFree
+
+    /** The agent never gives up: when the brain, the network or the accessibility service drops, it waits and reconnects. */
+    fun start() {
+        thread(name = "freefall-agent", isDaemon = true) {
+            var backoff = 3_000L
+            while (alive) {
+                val began = System.currentTimeMillis()
+                loop()
+                if (!alive) break
+                backoff = if (System.currentTimeMillis() - began > 60_000) 3_000L else minOf(backoff * 2, 30_000L)
+                AgentState.update(status = "Reconnecting", detail = "")
+                Thread.sleep(backoff)
+            }
+        }
+    }
+
+    private fun micAllowed() = app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+    private fun ensureVoice(): VoiceInput = voice ?: VoiceInput({ Speaker.speaking }, ::submitAudio).also { voice = it }
+
+    /** Tap to talk: listen for one sentence. */
+    fun listenOnce() { jobs.add { if (micAllowed()) { ensureVoice().start(once = true); AgentState.micOn = true } else AgentState.log("microphone permission is off") } }
+
+    fun setHandsFree(on: Boolean) {
+        handsFree = on; prefs.handsFree = on
+        jobs.add {
+            if (on && micAllowed()) { ensureVoice().start(once = false); AgentState.micOn = true }
+            else if (!on) { voice?.stop(); AgentState.micOn = false }
+        }
+    }
+
+    /** What was said (PCM16 mono 24 kHz) goes to the brain, which transcribes it in any language and acts. */
+    fun submitAudio(pcm: ByteArray) {
+        jobs.add {
+            val c = client ?: return@add
+            if (c.stopped) c.resume()
+            c.sendAudio(pcm)
+            taskActive = true
+            lastCapture = 0
+            AgentState.update(status = "Working", detail = "Heard you")
+        }
+    }
 
     fun submit(text: String) {
         jobs.add {
@@ -47,7 +90,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
         jobs.add { dismissTask(); AgentState.update(status = "Stopped", detail = "") }
     }
 
-    fun shutdown() { alive = false; jobs.add { } }
+    fun shutdown() { alive = false; voice?.stop(); jobs.add { } }
 
     private fun dismissTask() {
         taskActive = false
@@ -85,6 +128,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
             AgentState.log("connected to ${created.brain} (${if (wantDrive) "act" else "plan only"} mode)")
             AgentState.update(status = if (wantDrive) "Ready (acting)" else "Ready (plan only)", detail = "")
             try { c.captureOnce() } catch (e: Exception) { AgentState.log("first capture failed: ${e.message}") }
+            if (handsFree && micAllowed()) { ensureVoice().start(once = false); AgentState.micOn = true }
 
             var seenResults = 0
             while (alive) {
@@ -109,6 +153,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
             AgentState.update(status = "Stopped", detail = e.message ?: "")
         } finally {
             AgentAccessibilityService.instance?.userEventListener = null
+            voice?.stop(); AgentState.micOn = false
             transport?.close(); transport = null; client = null
             AgentState.update(running = false)
         }
@@ -118,7 +163,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
         when (ev) {
             is BrainEvent.Say -> { AgentState.log("agent: ${ev.text}"); if (prefs.speak) Speaker.speak(ev.text) }
             is BrainEvent.Label -> AgentState.update(detail = ev.label)
-            is BrainEvent.Error -> { AgentState.log("brain ${ev.code}: ${ev.message}"); AgentState.update(status = "Problem", detail = ev.message.take(80)) }
+            is BrainEvent.Error -> { AgentState.log("brain ${ev.code}: ${ev.message}"); if (ev.speechFallback) AgentState.log("could not understand the audio"); AgentState.update(status = "Problem", detail = ev.message.take(80)) }
             is BrainEvent.TaskUpdated -> {
                 taskId = ev.taskId
                 if (ev.state == "done" || ev.state == "stopped") {

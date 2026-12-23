@@ -8,9 +8,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Process
 import android.provider.Settings
-import android.speech.RecognitionListener
-import android.speech.RecognizerIntent
-import android.speech.SpeechRecognizer
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -44,7 +41,6 @@ import io.freefall.app.ui.pal
 
 /** The app. All screens live in ui/; this class owns what needs an Activity: permissions, speech, restart. */
 class MainActivity : ComponentActivity(), Host {
-    private var recognizer: SpeechRecognizer? = null
     private lateinit var prefs: Prefs
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,7 +78,7 @@ class MainActivity : ComponentActivity(), Host {
     override fun onStart() { super.onStart(); AgentState.appVisible = true; AgentState.update() }
     override fun onStop() { AgentState.appVisible = false; AgentState.update(); super.onStop() }
 
-    override fun onDestroy() { recognizer?.destroy(); super.onDestroy() }
+    override fun onDestroy() { super.onDestroy() }
 
     override fun accessibilityOn(): Boolean {
         val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
@@ -97,31 +93,28 @@ class MainActivity : ComponentActivity(), Host {
     override fun startAgent() {
         if (!accessibilityOn()) { toast("Turn Freefall on in Accessibility first"); return }
         if (!prefs.hasKeyForProvider()) { toast("Add a model key under Models"); return }
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        val need = listOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.RECORD_AUDIO).filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (need.isNotEmpty()) requestPermissions(need.toTypedArray(), 1)
         AgentController.start(this)
     }
 
     override fun stopSession() { AgentController.shutdown(this) }
 
-    override fun listen(onText: (String) -> Unit) {
+    override fun talk() {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 2); return }
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) { toast("No speech recognition on this phone"); return }
-        val r = recognizer ?: SpeechRecognizer.createSpeechRecognizer(this).also { recognizer = it }
-        r.setRecognitionListener(object : RecognitionListener {
-            override fun onResults(results: Bundle?) {
-                results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let(onText)
-            }
-            override fun onError(error: Int) { toast("Didn't catch that") }
-            override fun onReadyForSpeech(p: Bundle?) {}
-            override fun onBeginningOfSpeech() {}
-            override fun onRmsChanged(rmsdB: Float) {}
-            override fun onBufferReceived(buffer: ByteArray?) {}
-            override fun onEndOfSpeech() {}
-            override fun onPartialResults(partialResults: Bundle?) {}
-            override fun onEvent(eventType: Int, params: Bundle?) {}
-        })
-        r.startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM))
+        if (!AgentController.isRunning) { toast("Press Start first"); return }
+        AgentController.listenOnce()
     }
+
+    override fun setHandsFree(on: Boolean) {
+        prefs.handsFree = on
+        if (on && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 3); return }
+        AgentController.setHandsFree(on)
+    }
+
+    override fun batteryOn(): Boolean = getSystemService(android.os.PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)
+    @android.annotation.SuppressLint("BatteryLife")
+    override fun openBattery() { startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))) }
 
     /** Hands the screen to whatever the task is about. */
     override fun leaveApp() { startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

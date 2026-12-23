@@ -37,6 +37,17 @@ class DebugControl : BroadcastReceiver() {
             }
             "clearbox" -> BenchActivity.instance?.taskBox?.setText("")
             "reveal" -> BenchActivity.instance?.let { a -> a.scroller.post { a.scroller.scrollTo(0, (a.taskBox.top - 700).coerceAtLeast(0)) } }
+            // What is on screen right now, read through the agent's own accessibility service.
+            "screentext" -> {
+                val svc = AgentAccessibilityService.instance
+                val out = StringBuilder()
+                if (svc != null) svc.liveTree { r -> intArrayOf(r.left, r.top, r.width(), r.height()) }.all.forEach { n ->
+                    listOfNotNull(n.ax.title, n.ax.label, n.ax.value, n.ax.placeholder).forEach { out.append(it).append('\n') }
+                }
+                File(ctx.filesDir, "screen.txt").writeText(out.toString())
+            }
+            // Feeds a recorded utterance (PCM16 mono 24 kHz) through the same path as the microphone.
+            "voicefile" -> File(ctx.filesDir, "voice.pcm").takeIf { it.exists() }?.let { AgentController.submitAudio(it.readBytes()) }
             "pad" -> BenchActivity.instance?.let { a ->
                 (a.scroller.getChildAt(0) as LinearLayout).addView(View(a), LinearLayout.LayoutParams(1, 6000))
             }

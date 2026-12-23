@@ -49,7 +49,10 @@ interface Host {
     fun openOverlay()
     fun startAgent()
     fun stopSession()
-    fun listen(onText: (String) -> Unit)
+    fun talk()
+    fun setHandsFree(on: Boolean)
+    fun batteryOn(): Boolean
+    fun openBattery()
     fun leaveApp()
     fun restartApp()
 }
@@ -70,7 +73,8 @@ fun HomeScreen(prefs: Prefs, host: Host, tick: Int) {
     val running = AgentState.running
     val status = AgentState.status
     val detail = AgentState.detail
-    val mood = moodOf(running, status)
+    val mood = if (running && AgentState.listening) OrbMood.Working else moodOf(running, status)
+    var handsFree by remember { mutableStateOf(prefs.handsFree) }
     val acc = host.accessibilityOn()
     val hasKey = prefs.hasKeyForProvider()
     var mode by remember { mutableStateOf(if (prefs.mode == "drive" && prefs.driveConsent) 1 else 0) }
@@ -81,7 +85,9 @@ fun HomeScreen(prefs: Prefs, host: Host, tick: Int) {
     Column(Modifier.fillMaxSize().imePadding().padding(horizontal = Space.xl), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(Modifier.fillMaxWidth().padding(top = Space.l), verticalAlignment = Alignment.CenterVertically) {
             Text("Freefall", Type.headline, Modifier.weight(1f))
-            if (running) Chip("End session", onClick = { host.stopSession() })
+            if (running) Chip(if (handsFree) "Hands-free on" else "Hands-free off", selected = handsFree, onClick = { handsFree = !handsFree; host.setHandsFree(handsFree) })
+            if (running) HGap(8.dp)
+            if (running) Chip("End", onClick = { host.stopSession() })
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             Gap(Space.xl)
@@ -90,6 +96,7 @@ fun HomeScreen(prefs: Prefs, host: Host, tick: Int) {
             val (headline, sub) = when {
                 !running && !(acc && hasKey) -> "Almost ready" to "Two quick steps, then it works on its own."
                 !running -> "Ready when you are" to "Start Freefall, then tell it what to do."
+                AgentState.listening -> "Listening" to "Go ahead, I'm listening."
                 status.startsWith("Starting") -> "Waking up" to "Loading the brain on your phone."
                 status == "Working" -> "Working" to (if (detail.isEmpty() || detail == "Working") "Planning the next step." else detail)
                 status.startsWith("Needs") -> "Needs your OK" to detail
@@ -109,6 +116,8 @@ fun HomeScreen(prefs: Prefs, host: Host, tick: Int) {
                     CheckRow(hasKey, "Add a model key", "Paste your keys under Models", null)
                     Hairline()
                     CheckRow(host.overlayOn(), "Open apps by name", "Allow display over other apps (recommended)", host::openOverlay)
+                    Hairline()
+                    CheckRow(host.batteryOn(), "Keep running 24 x 7", "Turn off battery optimisation for Freefall", host::openBattery)
                 }
             }
             Gap(Space.xl)
@@ -143,7 +152,7 @@ private fun Composer(text: String, onText: (String) -> Unit, working: Boolean, h
         Modifier.fillMaxWidth().clip(shape).background(p.surface).border(0.5.dp, p.hairline, shape).padding(4.dp),
         verticalAlignment = Alignment.Bottom,
     ) {
-        IconButton(Icon.Mic, "Speak a task", p.text2) { host.listen { onText(it); onSend() } }
+        IconButton(Icon.Mic, "Speak a task", if (AgentState.micOn) p.accent else p.text2) { host.talk() }
         Box(Modifier.weight(1f).heightIn(min = 48.dp).padding(vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
             val style = Type.body.copy(color = p.text)
             if (text.isEmpty()) Text("Tell Freefall what to do", style, color = p.text3)

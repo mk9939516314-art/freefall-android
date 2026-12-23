@@ -272,6 +272,50 @@ object CoreSpecs {
         eq(KeyImport.parse("hello there general kenobi").count, 0)
     }
 
+    private fun tone(ms: Int, amp: Int, hz: Double = 440.0, rate: Int = 24_000): ShortArray =
+        ShortArray(rate * ms / 1000) { (amp * Math.sin(2 * Math.PI * hz * it / rate)).toInt().toShort() }
+    private fun hiss(ms: Int, amp: Int, seed: Long = 1, rate: Int = 24_000): ShortArray {
+        val r = java.util.Random(seed); return ShortArray(rate * ms / 1000) { ((r.nextDouble() * 2 - 1) * amp).toInt().toShort() }
+    }
+    private fun feed(v: Vad, pcm: ShortArray): List<ByteArray> {
+        val out = ArrayList<ByteArray>(); var i = 0
+        while (i + v.frameSamples <= pcm.size) { v.push(pcm.copyOfRange(i, i + v.frameSamples))?.let(out::add); i += v.frameSamples }
+        return out
+    }
+
+    fun vadCutsSpeechIntoUtterancesAndIgnoresNoise() {
+        val v = Vad()
+        val said = feed(v, hiss(1000, 120) + tone(1000, 6000) + hiss(1200, 120, 2))
+        eq(said.size, 1, "one utterance")
+        val ms = said[0].size / 2 * 1000 / 24_000
+        check(ms in 1100..1700) { "length $ms ms includes pre-roll and a little tail, not the whole hangover" }
+        eq(feed(Vad(), hiss(500, 120) + tone(100, 6000) + hiss(1500, 120, 3)).size, 0, "a 100 ms click is not speech")
+        // a pause inside a sentence does not split it
+        val two = feed(Vad(), hiss(300, 100) + tone(700, 6000) + hiss(500, 100, 4) + tone(700, 6000) + hiss(1200, 100, 5))
+        eq(two.size, 1, "a half-second pause stays one utterance")
+        // two separate sentences
+        eq(feed(Vad(), hiss(300, 100) + tone(600, 6000) + hiss(1500, 100, 6) + tone(600, 6000) + hiss(1500, 100, 7)).size, 2)
+        // steady loud background (a fan at 1500) is learned as the floor, then speech on top of it still triggers
+        val vf = Vad()
+        eq(feed(vf, hiss(6000, 1500, 8)).size, 0, "steady noise alone never triggers")
+        eq(feed(vf, tone(900, 9000) + hiss(1200, 1500, 9)).size, 1, "speech above the learned floor")
+        // a never-ending tone is cut at the length cap
+        val cut = feed(Vad(maxUtteranceMs = 2000), tone(5000, 6000))
+        check(cut.isNotEmpty() && cut[0].size / 2 * 1000 / 24_000 <= 2400) { "length cap" }
+    }
+
+    fun sendAudioStreamsPcmFramesThenEndsTheUtterance() {
+        val (c, t, _) = started()
+        c.sendAudio(ByteArray(25_000) { 1 })
+        eq(t.sentBinary.size, 3, "9600 + 9600 + 5800 bytes")
+        val f = Media.decode(t.sentBinary[0]); eq(f.kind, MediaKind.AudioIn); eq(f.payload.size, 9600)
+        eq(Media.decode(t.sentBinary[2]).seq, 3L)
+        eq(t.sentTypes(), listOf(Ev.INPUT_AUDIO_END))
+        t.brainSays(Ev.ERROR, linkedMapOf("code" to "audio", "message" to "no speech", "speech_fallback" to true))
+        val e = Protocol.parseEvent((t.incoming.poll() as Incoming.Text).text) as BrainEvent.Error
+        eq(e.speechFallback, true)
+    }
+
     fun waitCommandsPauseTheQueue() {
         val (c, t, _) = started()
         c.captureOnce(); t.sentText.clear()
@@ -300,6 +344,8 @@ object CoreSpecs {
         "confirmationsUseThePolicyOrTheUi" to ::confirmationsUseThePolicyOrTheUi,
         "stateReportsTheFocusedElementButNeverItsValue" to ::stateReportsTheFocusedElementButNeverItsValue,
         "importsKeysFromPastedText" to ::importsKeysFromPastedText,
+        "vadCutsSpeechIntoUtterancesAndIgnoresNoise" to ::vadCutsSpeechIntoUtterancesAndIgnoresNoise,
+        "sendAudioStreamsPcmFramesThenEndsTheUtterance" to ::sendAudioStreamsPcmFramesThenEndsTheUtterance,
         "waitCommandsPauseTheQueue" to ::waitCommandsPauseTheQueue,
     )
 

@@ -18,6 +18,9 @@ object AgentController {
     internal fun detach() { runner = null }
 
     fun submit(text: String) { runner?.submit(text) }
+    fun submitAudio(pcm: ByteArray) { runner?.submitAudio(pcm) }
+    fun listenOnce() { runner?.listenOnce() }
+    fun setHandsFree(on: Boolean) { runner?.setHandsFree(on) }
 
     fun stopAll() { runner?.stopAll(); Speaker.stop() }
 

@@ -47,6 +47,8 @@ _ANDROID_SHORTCUTS = """- This is a touch phone. click X Y is a tap, double X Y 
 - press back goes back, press home goes to the home screen, press recents opens the app switcher, press notifications pulls down the notification shade.
 - Launch or switch apps with open "App Name". Prefer it over hunting for an icon.
 - type "text" enters text in the focused field. press return submits (the keyboard's enter or search key). There is usually no hardware keyboard, so there are no shortcuts such as ctrl+t.
+- Speak the user's language: answer in Hindi (Devanagari) when they speak Hindi or Hinglish, otherwise in English. When a task is done, say one short sentence about the result.
+- To search inside an app (YouTube, Chrome, Settings, Play Store), tap its search icon or field, type the query, then press return. Check the screen after each step.
 - Never use destructive system actions. Anything that sends, deletes, buys or posts needs the user's clear request."""
 
 _TEMPLATE = """You are Freefall, an agent that operates a {os_name} computer for the user by emitting short command lines. Each line is executed the moment you finish writing it, while you keep writing.

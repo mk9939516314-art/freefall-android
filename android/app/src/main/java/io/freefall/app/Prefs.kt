@@ -28,6 +28,7 @@ class Prefs(ctx: Context) {
         if (BuildConfig.SEED_GEMINI.isNotEmpty()) e.putString("key_gemini", BuildConfig.SEED_GEMINI)
         if (BuildConfig.SEED_GROQ.isNotEmpty()) e.putString("key_groq", BuildConfig.SEED_GROQ)
         e.putString("provider", DEFAULT_PROVIDER).putString("fallbacks", DEFAULT_FALLBACKS)
+        if (BuildConfig.SEED_GEMINI.isNotEmpty()) e.putString("mode", "drive").putBoolean("drive_consent", true).putBoolean("hands_free", true)
         e.putBoolean("seeded_v1", true).apply()
     }
 
@@ -43,6 +44,11 @@ class Prefs(ctx: Context) {
     var driveConsent: Boolean
         get() = sp.getBoolean("drive_consent", false)
         set(v) { sp.edit().putBoolean("drive_consent", v).apply() }
+
+    /** Keep the microphone open and act on what is said (needs the microphone permission). */
+    var handsFree: Boolean
+        get() = sp.getBoolean("hands_free", false)
+        set(v) { sp.edit().putBoolean("hands_free", v).apply() }
 
     var speak: Boolean
         get() = sp.getBoolean("speak", true)
@@ -77,6 +83,8 @@ class Prefs(ctx: Context) {
         val env = LinkedHashMap(keyEnv())
         val chain = fallbacks.split(',').map { it.trim() }.filter { it.isNotEmpty() && key(it.substringBefore(':')).isNotEmpty() }
         env["FREEFALL_FALLBACKS"] = chain.joinToString(",")
+        // Speech to text for any language: Whisper on Groq when there is a Groq key.
+        if (key("groq").isNotEmpty()) env["FREEFALL_STT"] = "groq:whisper-large-v3-turbo"
         if (gatewayUrl.isNotEmpty()) env["FREEFALL_WEB2API_BASE_URL"] = KeyImport.openAiBase(gatewayUrl)
         return env
     }

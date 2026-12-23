@@ -156,6 +156,20 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
 
     fun sendText(text: String) = send(Ev.INPUT_TEXT_APPEND, linkedMapOf("text" to text))
 
+    private var audioSeq = 0L
+
+    /** One spoken utterance (PCM16, mono, 24 kHz) to the brain, which transcribes it (any language) and acts on it. */
+    fun sendAudio(pcm: ByteArray, chunkBytes: Int = 9_600) {
+        var i = 0
+        while (i < pcm.size) {
+            val end = minOf(pcm.size, i + chunkBytes)
+            audioSeq++
+            t.sendBinary(Media.encode(MediaKind.AudioIn, now(), audioSeq, pcm.copyOfRange(i, end)))
+            i = end
+        }
+        send(Ev.INPUT_AUDIO_END, linkedMapOf<String, Any?>())
+    }
+
     /** Any client-to-brain event with a plain payload (task.dismiss, task.finish...). */
     fun sendRaw(kind: String, data: Any?) = send(kind, data)
 

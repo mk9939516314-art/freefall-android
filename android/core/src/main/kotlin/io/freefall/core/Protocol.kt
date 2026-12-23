@@ -110,7 +110,7 @@ sealed class BrainEvent {
     data class Commands(val cmds: List<WireCommand>, val turn: String?, val frameSeq: Long?) : BrainEvent()
     data class Label(val label: String, val detail: String?) : BrainEvent()
     data class Say(val text: String) : BrainEvent()
-    data class Error(val code: String, val message: String) : BrainEvent()
+    data class Error(val code: String, val message: String, val speechFallback: Boolean = false) : BrainEvent()
     data class ConfirmRequest(val confirmId: String, val cmdId: String?, val summary: String, val countdownS: Double) : BrainEvent()
     data class AxQuery(val queryId: String) : BrainEvent()
     data class TaskUpdated(val taskId: String, val state: String, val title: String) : BrainEvent()
@@ -143,7 +143,7 @@ object Protocol {
             )
             Ev.LABEL_UPDATED -> BrainEvent.Label(d.str("label") ?: "", d.str("detail"))
             Ev.SAY -> BrainEvent.Say(d.str("text") ?: "")
-            Ev.ERROR -> BrainEvent.Error(d.str("code") ?: "error", d.str("message") ?: "")
+            Ev.ERROR -> BrainEvent.Error(d.str("code") ?: "error", d.str("message") ?: "", d.bool("speech_fallback") == true)
             Ev.CONFIRM_REQUEST -> BrainEvent.ConfirmRequest(
                 d.str("confirm_id") ?: "", d.str("cmd_id"), d.str("summary") ?: "", d.dbl("countdown_s") ?: 0.0,
             )
