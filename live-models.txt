@@ -1,4 +1,4 @@
-run: 51219556349  sha: 93e161d544f11d5f2728483776fc962e3a78e3db  job: live-models
+run: 51220031007  sha: e1a67f31260686f45b65a67e1fa1d6481a364313  job: live-models
 === errors ===
 === tail ===
 PASS gemini text
