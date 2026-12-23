@@ -1,4 +1,4 @@
-run: 51219556349  sha: 93e161d544f11d5f2728483776fc962e3a78e3db  job: build-apk
+run: 51220031007  sha: e1a67f31260686f45b65a67e1fa1d6481a364313  job: build-apk
 === errors ===
 10:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 12:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -38,18 +38,18 @@ Collecting idna
   Downloading idna-3.22-py3-none-any.whl (70 kB)
 Collecting typing-extensions
   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
-Collecting Pillow
-  Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl (582 kB)
-Collecting chaquopy-freetype>=2.9.1
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
-Collecting chaquopy-libjpeg>=1.5.3
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
-Installing collected packages: websockets, idna, typing-extensions, anyio, h11, certifi, httpcore, httpx, chaquopy-freetype, chaquopy-libjpeg, Pillow
-Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
 
 > Task :core:compileKotlin
 
 > Task :app:generateDebugPythonRequirements
+Collecting Pillow
+  Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl (582 kB)
+Collecting chaquopy-libjpeg>=1.5.3
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
+Collecting chaquopy-freetype>=2.9.1
+  Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
+Installing collected packages: websockets, idna, h11, certifi, httpcore, typing-extensions, anyio, httpx, chaquopy-libjpeg, chaquopy-freetype, Pillow
+Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
 Chaquopy: Installing for x86_64
 Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
 Collecting chaquopy-freetype==2.9.1
@@ -124,7 +124,7 @@ PackagingOptions.jniLibs.useLegacyPackaging should be set to true because androi
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797989658584.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797989853720.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -132,5 +132,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 38s
+BUILD SUCCESSFUL in 57s
 48 actionable tasks: 48 executed
