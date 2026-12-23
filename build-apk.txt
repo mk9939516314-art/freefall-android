@@ -1,4 +1,4 @@
-run: 51029493577  sha: b2eb75106b086e141da9ac0b2bcd530adcbb110e  job: build-apk
+run: 51219556349  sha: 93e161d544f11d5f2728483776fc962e3a78e3db  job: build-apk
 === errors ===
 10:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 12:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -44,12 +44,12 @@ Collecting chaquopy-freetype>=2.9.1
   Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
 Collecting chaquopy-libjpeg>=1.5.3
   Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
-Installing collected packages: websockets, certifi, typing-extensions, idna, anyio, h11, httpcore, httpx, chaquopy-freetype, chaquopy-libjpeg, Pillow
+Installing collected packages: websockets, idna, typing-extensions, anyio, h11, certifi, httpcore, httpx, chaquopy-freetype, chaquopy-libjpeg, Pillow
+Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
 
 > Task :core:compileKotlin
 
 > Task :app:generateDebugPythonRequirements
-Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
 Chaquopy: Installing for x86_64
 Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
 Collecting chaquopy-freetype==2.9.1
@@ -77,7 +77,7 @@ Successfully installed chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 pillow-11.
 > Task :app:parseDebugLocalResources
 
 > Task :app:processDebugMainManifest
-/home/runner/work/freefall-android/freefall-android/android/app/src/main/AndroidManifest.xml:23:9-41 Warning:
+/home/runner/work/freefall-android/freefall-android/android/app/src/main/AndroidManifest.xml:27:9-41 Warning:
 	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
 
@@ -110,7 +110,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:mergeExtDexDebug
 
 > Task :app:compileDebugKotlin
-w: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:60:29 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
+w: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:56:29 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
 
 > Task :app:compileDebugJavaWithJavac
 > Task :app:dexBuilderDebug
@@ -124,7 +124,7 @@ PackagingOptions.jniLibs.useLegacyPackaging should be set to true because androi
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797933916324.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797989658584.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -132,5 +132,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 43s
+BUILD SUCCESSFUL in 38s
 48 actionable tasks: 48 executed
