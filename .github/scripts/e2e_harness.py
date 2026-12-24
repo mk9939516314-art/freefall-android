@@ -329,10 +329,90 @@ def real_mode():
     stop_agent()
 
 
+def vol():
+    return probe().get("vol", -1)
+
+
+def set_vol(n):
+    sh(f"cmd media_session volume --stream 3 --set {n}"); time.sleep(0.8)
+
+
+def contact_has(needle):
+    out = sh("content query --uri content://com.android.contacts/data/phones --projection data1")
+    return needle in out.replace(" ", "").replace("-", "")
+
+
+def until(cond, timeout, every=1.5):
+    end = time.time() + timeout
+    while time.time() < end:
+        if cond(): return True
+        time.sleep(every)
+    return cond()
+
+
+def say_text(text):
+    import base64
+    bc("submit", text_b64=base64.b64encode(text.encode()).decode())
+
+
+def voice(pcm_path):
+    if not os.path.exists(pcm_path): return False
+    subprocess.run(["adb", "shell", f"run-as {PKG} sh -c 'cat > files/voice.pcm'"], input=open(pcm_path, "rb").read(), capture_output=True, timeout=60)
+    bc("voicefile"); return True
+
+
+def real_mode2():
+    """The product as a person uses it, with the real Gemini model, Groq speech and the fast lane. Each check names what it proves."""
+    sh("pm grant io.freefall.android android.permission.POST_NOTIFICATIONS")
+    for perm in ("RECORD_AUDIO", "READ_CONTACTS", "CALL_PHONE"): sh(f"pm grant io.freefall.android android.permission.{perm}")
+    sh("input keyevent 82")
+    print(sh(f"am start -n {PKG}/io.freefall.app.BenchActivity").strip()[:160], flush=True)
+    time.sleep(4)
+    p = wait("service bound", lambda p: p.get("acc"), timeout=120)
+    if not check("accessibility service is bound by the system", bool(p.get("acc")), json.dumps(p)[:400]): return
+    bc("pad"); time.sleep(0.5); bc("reveal"); time.sleep(1.5)
+    bc("start")
+    p = wait("agent ready", lambda p: str(p.get("status", "")).startswith("Ready"), timeout=420)
+    if not check("agent ready with the real Gemini model and seeded keys", str(p.get("status", "")).startswith("Ready"), json.dumps(p)[:600]): return
+    T0 = time.time()
+    def lg(): return probe().get("log", "")
+
+    # --- the fast lane: instant, no model (Hindi, Hinglish, English) ---
+    set_vol(3); v0 = vol(); t = time.time(); say_text("volume badhao")
+    check(f"fast lane: 'volume badhao' raised the volume ({time.time() - t:.1f}s)", until(lambda: vol() > v0, 15, 0.5), f"{v0} -> {vol()}; {lg()[-300:]!r}")
+    sh("input keyevent KEYCODE_HOME"); time.sleep(1); t = time.time(); say_text("wifi settings kholo")
+    check(f"fast lane: 'wifi settings kholo' opened Settings ({time.time() - t:.1f}s)", until(lambda: "settings" in sh("dumpsys window | grep mCurrentFocus").lower(), 15, 0.5), sh("dumpsys window | grep mCurrentFocus")[:200])
+    say_text("kitne baje hain"); check("fast lane answers the time in Hindi", until(lambda: "बजे" in lg() or "बजकर" in lg(), 15, 0.5), lg()[-300:])
+    say_text("what time is it"); check("fast lane answers the time in English", until(lambda: "It's" in lg(), 15, 0.5), lg()[-300:])
+    say_text("battery kitni hai"); check("fast lane answers the battery", until(lambda: "बैटरी" in lg(), 15, 0.5), lg()[-300:])
+
+    # --- the brain with the real model: multi-step jobs in other apps, checked in the phone's own data ---
+    sh("input keyevent KEYCODE_HOME"); time.sleep(1); t = time.time()
+    say_text("Open the Contacts app and create a new contact named Ravi Sharma with the phone number 9876543210.")
+    ok = until(lambda: contact_has("9876543210"), 300, 3.0)
+    check(f"real model (English): created a contact in the Contacts app ({time.time() - t:.0f}s)", ok, f"status={probe().get('status')}; log: {lg()[-900:]!r}")
+    until(lambda: probe().get("status") in ("Done", "Stopped", "Problem"), 60)
+    sh("input keyevent KEYCODE_HOME"); time.sleep(1); t = time.time()
+    say_text("कांटेक्ट्स खोलो और अमित वर्मा नाम से नया कांटेक्ट बनाओ, नंबर 9123456780")
+    ok = until(lambda: contact_has("9123456780"), 300, 3.0)
+    check(f"real model (Hindi): created a contact from a Hindi request ({time.time() - t:.0f}s)", ok, f"status={probe().get('status')}; log: {lg()[-900:]!r}")
+    until(lambda: probe().get("status") in ("Done", "Stopped", "Problem"), 60)
+
+    # --- the microphone path: speech -> Groq Whisper -> fast lane ---
+    sh("input keyevent KEYCODE_HOME"); time.sleep(1); set_vol(3); v0 = vol(); t = time.time()
+    if voice("/tmp/voice_en.pcm"):
+        check(f"voice English 'turn the volume up': heard and done ({time.time() - t:.1f}s)", until(lambda: vol() > v0, 40, 0.5), f"{v0} -> {vol()}; {lg()[-400:]!r}")
+    set_vol(3); v0 = vol(); t = time.time()
+    if voice("/tmp/voice_hi.pcm"):
+        check(f"voice Hindi 'आवाज़ बढ़ाओ': heard and done ({time.time() - t:.1f}s)", until(lambda: vol() > v0, 40, 0.5), f"{v0} -> {vol()}; {lg()[-400:]!r}")
+    print(f"INFO real suite took {time.time() - T0:.0f}s; heard lines: {[l for l in lg().splitlines() if l.startswith('heard')]}", flush=True)
+    stop_agent()
+
+
 if __name__ == "__main__":
     if os.environ.get("E2E_MODE") == "real":
         try:
-            real_mode()
+            real_mode2()
         except Exception as e:
             check(f"harness crashed: {e!r}", False)
         print(f"\n{'ALL PASSED' if not fails else str(len(fails)) + ' FAILED: ' + ', '.join(fails)}")

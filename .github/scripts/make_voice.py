@@ -11,5 +11,5 @@ def make(voice, text, out):
     open(out, "wb").write(pad + pcm + pad + pad)
     print("wrote", out, len(pcm) // 48, "ms of speech")
 
-make("en-us", "Open the calculator and work out eight times seven", "/tmp/voice_en.pcm")
-make("hi", "कैलकुलेटर खोलो और छह गुणा सात निकालो", "/tmp/voice_hi.pcm")
+make("en-us", "turn the volume up", "/tmp/voice_en.pcm")
+make("hi", "आवाज़ बढ़ाओ", "/tmp/voice_hi.pcm")
