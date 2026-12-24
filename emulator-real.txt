@@ -1,11 +1,10 @@
-run: 51481689282  sha: 9929b7f89ac25a9e8192c9cfa3740c664029af63  job: emulator
+run: 51482302133  sha: cc26356a408f9e7b3ef058387260c72f3709d7be  job: emulator
 === errors ===
 7:> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-9:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-101:Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libpython3.12.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
-214:FAIL English: calculator 23 x 7 (real model, 3s)  [status=Stopped; screen: 'Back\nOverview\nHome\n1:25\n1:25 AM\nFreefall notification: Freefall brain running\nAndroid System notification: Serial console enabled\nWifi signal full.\nPhone three bars.\nBattery charging, 100 percent.\nApps list\nSearch\nGallery\nGallery\nPhone\nPhone\nMessaging\nMessaging\nWebView Browser Tester\nWebView Browser Tester\nCamera\nCamera\n'; log: 'connected to freefall/0.2 (act mode)\nlistening (hands-free)\nran ax-set-text\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied']
-216:FAIL Hindi: calculator 9 x 8 (real model, 3s)  [status=Stopped; screen: 'Back\nOverview\nHome\n1:25\n1:25 AM\nFreefall notification: Freefall brain running\nAndroid System notification: Serial console enabled\nWifi signal full.\nPhone three bars.\nBattery charging, 100 percent.\nApps list\nSearch\nGallery\nGallery\nPhone\nPhone\nMessaging\nMessaging\nWebView Browser Tester\nWebView Browser Tester\nCamera\nCamera\n'; log: 'connected to freefall/0.2 (act mode)\nlistening (hands-free)\nran ax-set-text\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied']
-218:FAIL Hinglish: calculator 12 + 30 (real model, 5s)  [status=Stopped; screen: 'Back\nOverview\nHome\n1:25\n1:25 AM\nFreefall notification: Freefall brain running\nAndroid System notification: Serial console enabled\nWifi signal full.\nPhone three bars.\nBattery charging, 100 percent.\nApps list\nSearch\nGallery\nGallery\nPhone\nPhone\nMessaging\nMessaging\nWebView Browser Tester\nWebView Browser Tester\nCamera\nCamera\n'; log: 'connected to freefall/0.2 (act mode)\nlistening (hands-free)\nran ax-set-text\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied']
+13:> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+89:PASS fast lane: 'volume badhao' raised the volume (0.0s)
+90:PASS fast lane: 'wifi settings kholo' opened Settings (0.0s)
+100:3 FAILED: real model (English): created a contact in the Contacts app (304s), real model (Hindi): created a contact from a Hindi request (301s), voice Hindi 'आवाज़ बढ़ाओ': heard and done (0.0s)
 === tail ===
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -14,124 +13,71 @@ Daemon will be stopped at the end of the build
 Warning: Python version 3.12 may have fewer packages available. If you experience problems, try switching to version 3.8.
 
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
 > Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
-> Task :app:generateDebugBuildConfig
-> Task :app:extractDebugPythonBuildPackages
+> Task :app:generateDebugBuildConfig UP-TO-DATE
 
-> Task :app:generateDebugPythonRequirements
-Chaquopy: Installing for arm64-v8a
-Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
-Collecting websockets==15.0.1
-  Downloading websockets-15.0.1-py3-none-any.whl (169 kB)
-Collecting httpx==0.29.0
-  Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
-Collecting anyio
-  Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
-Collecting certifi
-  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
-Collecting h11
-  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
-Collecting httpcore
-  Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
-Collecting idna
-  Downloading idna-3.22-py3-none-any.whl (70 kB)
-Collecting typing-extensions
-  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
-Collecting Pillow
-  Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_arm64_v8a.whl (582 kB)
-Collecting chaquopy-libjpeg>=1.5.3
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_arm64_v8a.whl (176 kB)
-Collecting chaquopy-freetype>=2.9.1
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_arm64_v8a.whl (533 kB)
-Installing collected packages: websockets, idna, typing-extensions, anyio, certifi, h11, httpcore, httpx, chaquopy-libjpeg, chaquopy-freetype, Pillow
-Successfully installed Pillow-11.0.0 anyio-4.16.0 certifi-2026.11.20 chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing-extensions-4.16.0 websockets-15.0.1
-Chaquopy: Installing for x86_64
-Looking in indexes: https://pypi.org/simple, https://chaquo.com/pypi-13.1
-Collecting chaquopy-freetype==2.9.1
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-freetype/chaquopy_freetype-2.9.1-2-py3-none-android_21_x86_64.whl (567 kB)
-Collecting chaquopy-libjpeg==1.5.3
-  Downloading https://chaquo.com/pypi-13.1/chaquopy-libjpeg/chaquopy_libjpeg-1.5.3-1-py3-none-android_21_x86_64.whl (147 kB)
+> Task :app:extractDebugPythonBuildPackages UP-TO-DATE
+Caught exception: Already watching path: /home/runner/work/freefall-android/freefall-android/android/app/build/python/env/debug/lib/python3.12/site-packages/chaquopy
 
-> Task :core:compileKotlin
-
-> Task :app:generateDebugPythonRequirements
-Collecting pillow==11.0.0
-  Downloading https://chaquo.com/pypi-13.1/pillow/pillow-11.0.0-0-cp312-cp312-android_24_x86_64.whl (603 kB)
-Installing collected packages: chaquopy-freetype, chaquopy-libjpeg, pillow
-Successfully installed chaquopy-freetype-2.9.1 chaquopy-libjpeg-1.5.3 pillow-11.0.0
-
-> Task :core:compileJava NO-SOURCE
-> Task :core:classes UP-TO-DATE
-> Task :core:jar
-> Task :app:mergeDebugPythonSources
-> Task :app:generateDebugPythonProxies
-> Task :app:generateDebugResValues
-> Task :app:checkDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :app:mergeDebugResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :app:parseDebugLocalResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/freefall-android/freefall-android/android/app/src/main/AndroidManifest.xml:30:9-41 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-
-> Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
-> Task :app:javaPreCompileDebug
-> Task :app:mergeDebugShaders
+> Task :app:generateDebugPythonRequirements UP-TO-DATE
+> Task :app:mergeDebugPythonSources UP-TO-DATE
+> Task :app:generateDebugPythonProxies UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :app:processDebugResources
-> Task :app:generateDebugPythonMiscAssets
-> Task :app:generateDebugPythonRequirementsAssets
-> Task :app:generateDebugPythonSourceAssets
-> Task :app:generateDebugPythonBuildAssets
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
-> Task :app:checkDebugDuplicateClasses
-> Task :app:desugarDebugFileDependencies
-> Task :app:generateDebugPythonJniLibs
-> Task :app:mergeDebugJniLibFolders
-> Task :app:mergeLibDexDebug
-> Task :app:mergeDebugNativeLibs
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libchaquopy_java.so, libcrypto_chaquopy.so, libcrypto_python.so, libpython3.12.so, libsqlite3_chaquopy.so, libsqlite3_python.so, libssl_chaquopy.so, libssl_python.so.
-
-> Task :app:mergeExtDexDebug
-
-> Task :app:compileDebugKotlin
-w: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/FastExecutor.kt:89:141 'static field TIMES_CONTACTED: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/freefall-android/freefall-android/android/app/src/main/java/io/freefall/app/MainActivity.kt:56:29 'val LocalLifecycleOwner: ProvidableCompositionLocal<LifecycleOwner>' is deprecated. Moved to lifecycle-runtime-compose library in androidx.lifecycle.compose package.
-
-> Task :app:compileDebugJavaWithJavac
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics
-> Task :app:processDebugJavaRes
-> Task :app:mergeProjectDexDebug
-> Task :app:mergeDebugJavaResource
-
-> Task :app:packageDebug
-PackagingOptions.jniLibs.useLegacyPackaging should be set to true because android:extractNativeLibs is set to "true" in AndroidManifest.xml.
-
-> Task :app:createDebugApkListingFileRedirect
+> Task :app:generateDebugPythonMiscAssets UP-TO-DATE
+> Task :app:generateDebugPythonRequirementsAssets UP-TO-DATE
+> Task :app:generateDebugPythonSourceAssets UP-TO-DATE
+> Task :app:generateDebugPythonBuildAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:dexBuilderDebug UP-TO-DATE
+> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeProjectDexDebug UP-TO-DATE
+> Task :app:generateDebugPythonJniLibs UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:packageDebug UP-TO-DATE
+> Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 
 > Task :app:installDebug
 [EmulatorConsole]: Failed to start Emulator console for 5554
 Installing APK 'app-debug.apk' on 'emulator-5554 - 11' for :app:debug
 Installed on 1 device.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu1-1798075427094.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/emu3-1798077219809.json
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -139,89 +85,24 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 10s
-49 actionable tasks: 49 executed
-Selecting previously unselected package libasyncns0:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214874 files and directories currently installed.)
-Preparing to unpack .../00-libasyncns0_0.8-7_amd64v3.deb ...
-Unpacking libasyncns0:amd64 (0.8-7) ...
-Selecting previously unselected package libflac14:amd64.
-Preparing to unpack .../01-libflac14_1.5.0+ds-5_amd64v3.deb ...
-Unpacking libflac14:amd64 (1.5.0+ds-5) ...
-Selecting previously unselected package libmpg123-0t64:amd64.
-Preparing to unpack .../02-libmpg123-0t64_1.33.3-2_amd64v3.deb ...
-Unpacking libmpg123-0t64:amd64 (1.33.3-2) ...
-Selecting previously unselected package libmp3lame0:amd64.
-Preparing to unpack .../03-libmp3lame0_3.101~svn6525+dfsg-2ubuntu0.1_amd64v3.deb ...
-Unpacking libmp3lame0:amd64 (3.101~svn6525+dfsg-2ubuntu0.1) ...
-Selecting previously unselected package libopus0:amd64.
-Preparing to unpack .../04-libopus0_1.6.1-1_amd64v3.deb ...
-Unpacking libopus0:amd64 (1.6.1-1) ...
-Selecting previously unselected package libvorbisenc2:amd64.
-Preparing to unpack .../05-libvorbisenc2_1.3.7-3build2_amd64v3.deb ...
-Unpacking libvorbisenc2:amd64 (1.3.7-3build2) ...
-Selecting previously unselected package libsndfile1:amd64.
-Preparing to unpack .../06-libsndfile1_1.2.2-4ubuntu0.26.04.2_amd64v3.deb ...
-Unpacking libsndfile1:amd64 (1.2.2-4ubuntu0.26.04.2) ...
-Selecting previously unselected package libpulse0:amd64.
-Preparing to unpack .../07-libpulse0_1%3a17.0+dfsg1-2ubuntu4_amd64v3.deb ...
-Unpacking libpulse0:amd64 (1:17.0+dfsg1-2ubuntu4) ...
-Selecting previously unselected package libpcaudio0:amd64.
-Preparing to unpack .../08-libpcaudio0_1.3-1build1_amd64v3.deb ...
-Unpacking libpcaudio0:amd64 (1.3-1build1) ...
-Selecting previously unselected package libsonic0:amd64.
-Preparing to unpack .../09-libsonic0_0.2.0-13build2_amd64v3.deb ...
-Unpacking libsonic0:amd64 (0.2.0-13build2) ...
-Selecting previously unselected package espeak-ng-data:amd64.
-Preparing to unpack .../10-espeak-ng-data_1.52.0+dfsg-5build1_amd64v3.deb ...
-Unpacking espeak-ng-data:amd64 (1.52.0+dfsg-5build1) ...
-Selecting previously unselected package libespeak-ng1:amd64.
-Preparing to unpack .../11-libespeak-ng1_1.52.0+dfsg-5build1_amd64v3.deb ...
-Unpacking libespeak-ng1:amd64 (1.52.0+dfsg-5build1) ...
-Selecting previously unselected package espeak-ng.
-Preparing to unpack .../12-espeak-ng_1.52.0+dfsg-5build1_amd64v3.deb ...
-Unpacking espeak-ng (1.52.0+dfsg-5build1) ...
-Setting up libmpg123-0t64:amd64 (1.33.3-2) ...
-Setting up libopus0:amd64 (1.6.1-1) ...
-Setting up libflac14:amd64 (1.5.0+ds-5) ...
-Setting up libsonic0:amd64 (0.2.0-13build2) ...
-Setting up libasyncns0:amd64 (0.8-7) ...
-Setting up libmp3lame0:amd64 (3.101~svn6525+dfsg-2ubuntu0.1) ...
-Setting up espeak-ng-data:amd64 (1.52.0+dfsg-5build1) ...
-Setting up libvorbisenc2:amd64 (1.3.7-3build2) ...
-Setting up libsndfile1:amd64 (1.2.2-4ubuntu0.26.04.2) ...
-Setting up libpulse0:amd64 (1:17.0+dfsg1-2ubuntu4) ...
-Setting up libpcaudio0:amd64 (1.3-1build1) ...
-Setting up libespeak-ng1:amd64 (1.52.0+dfsg-5build1) ...
-Setting up espeak-ng (1.52.0+dfsg-5build1) ...
-Processing triggers for man-db (2.13.1-1build1) ...
-Not building database; man-db/auto-update is not 'true'.
-Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
-
-Running kernel seems to be up-to-date.
-
-Restarting services...
-
-Service restarts being deferred:
- systemctl restart hosted-compute-agent.service
-
-No containers need to be restarted.
-
-No user sessions are running outdated binaries.
-
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
+BUILD SUCCESSFUL in 14s
+49 actionable tasks: 1 executed, 48 up-to-date
 /home/runner/work/freefall-android/freefall-android/.github/scripts/make_voice.py:2: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
   import audioop, subprocess, wave
-wrote /tmp/voice_en.pcm 4230 ms of speech
-wrote /tmp/voice_hi.pcm 3648 ms of speech
-INFO apps: ['com.android.contacts', 'com.android.settings.intelligence', 'com.android.providers.settings', 'com.android.theme.icon_pack.filled.settings', 'com.android.providers.settings.auto_generated_rro_product__', 'com.android.theme.icon_pack.circular.settings', 'com.android.dialer', 'com.android.settings', 'com.android.deskclock', 'com.android.providers.contacts', 'com.android.theme.icon_pack.rounded.settings']
+wrote /tmp/voice_en.pcm 1846 ms of speech
+wrote /tmp/voice_hi.pcm 1558 ms of speech
 Starting: Intent { cmp=io.freefall.android/io.freefall.app.BenchActivity }
 PASS accessibility service is bound by the system
-PASS agent ready with the real Gemini model and a seeded key
-PASS real model: tapped the field and typed into it
-INFO English: calculator 23 x 7: status=Stopped took=3s
-FAIL English: calculator 23 x 7 (real model, 3s)  [status=Stopped; screen: 'Back\nOverview\nHome\n1:25\n1:25 AM\nFreefall notification: Freefall brain running\nAndroid System notification: Serial console enabled\nWifi signal full.\nPhone three bars.\nBattery charging, 100 percent.\nApps list\nSearch\nGallery\nGallery\nPhone\nPhone\nMessaging\nMessaging\nWebView Browser Tester\nWebView Browser Tester\nCamera\nCamera\n'; log: 'connected to freefall/0.2 (act mode)\nlistening (hands-free)\nran ax-set-text\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied']
-INFO Hindi: calculator 9 x 8: status=Stopped took=3s
-FAIL Hindi: calculator 9 x 8 (real model, 3s)  [status=Stopped; screen: 'Back\nOverview\nHome\n1:25\n1:25 AM\nFreefall notification: Freefall brain running\nAndroid System notification: Serial console enabled\nWifi signal full.\nPhone three bars.\nBattery charging, 100 percent.\nApps list\nSearch\nGallery\nGallery\nPhone\nPhone\nMessaging\nMessaging\nWebView Browser Tester\nWebView Browser Tester\nCamera\nCamera\n'; log: 'connected to freefall/0.2 (act mode)\nlistening (hands-free)\nran ax-set-text\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied']
-INFO Hinglish: calculator 12 + 30: status=Stopped took=5s
-FAIL Hinglish: calculator 12 + 30 (real model, 5s)  [status=Stopped; screen: 'Back\nOverview\nHome\n1:25\n1:25 AM\nFreefall notification: Freefall brain running\nAndroid System notification: Serial console enabled\nWifi signal full.\nPhone three bars.\nBattery charging, 100 percent.\nApps list\nSearch\nGallery\nGallery\nPhone\nPhone\nMessaging\nMessaging\nWebView Browser Tester\nWebView Browser Tester\nCamera\nCamera\n'; log: 'connected to freefall/0.2 (act mode)\nlistening (hands-free)\nran ax-set-text\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied\nfailed app_not_found: no app named "Calculator" on this phone\nbrain stopped: Task stopped: command failed or denied\nbrain error stopped: Task stopped: command failed or denied']
+PASS agent ready with the real Gemini model and seeded keys
+PASS fast lane: 'volume badhao' raised the volume (0.0s)
+PASS fast lane: 'wifi settings kholo' opened Settings (0.0s)
+PASS fast lane answers the time in Hindi
+PASS fast lane answers the time in English
+PASS fast lane answers the battery
+FAIL real model (English): created a contact in the Contacts app (304s)  [status=Done; log: "connected to freefall/0.2 (act mode)\nlistening (hands-free)\nfast: Volume\nfast: Settings\nfast:\nagent: अभी 1 बजकर 54 मिनट हुए हैं।\nfast:\nagent: It's 1:54 AM.\nfast:\nagent: बैटरी 100 प्रतिशत है, चार्ज हो रही है।\nran gesture\nran launch-intent\nran ax-click\nran ax-click\nran ax-set-text\nran ax-set-text\nran ax-set-text\nran ax-click\nran noop"]
+FAIL real model (Hindi): created a contact from a Hindi request (301s)  [status=Stopped; log: "connected to freefall/0.2 (act mode)\nlistening (hands-free)\nfast: Volume\nfast: Settings\nfast:\nagent: अभी 1 बजकर 54 मिनट हुए हैं।\nfast:\nagent: It's 1:54 AM.\nfast:\nagent: बैटरी 100 प्रतिशत है, चार्ज हो रही है।\nran gesture\nran launch-intent\nran ax-click\nran ax-click\nran ax-set-text\nran ax-set-text\nran ax-set-text\nran ax-click\nran noop\nran ax-click\nfailed bad_command: interrupted by the user"]
+PASS voice English 'turn the volume up': heard and done (0.0s)
+FAIL voice Hindi 'आवाज़ बढ़ाओ': heard and done (0.0s)  [3 -> 3; ' launch-intent\nran ax-click\nran ax-click\nran ax-set-text\nran ax-set-text\nran ax-set-text\nran ax-click\nran noop\nran ax-click\nfailed bad_command: interrupted by the user\nheard: Turn the volume up.\nfast: Volume\nheard: Amas berhao.\nran ax-click\nagent: Amas berhao ka matlab kya hai? Kya aap mujhe samjha sakte hain?\nran noop\nagent: Amas berhao ka matlab kya hai? Kya aap mujhe samjha sakte hain?\nran noop']
+INFO real suite took 671s; heard lines: ['heard: Turn the volume up.', 'heard: Amas berhao.']
+
+3 FAILED: real model (English): created a contact in the Contacts app (304s), real model (Hindi): created a contact from a Hindi request (301s), voice Hindi 'आवाज़ बढ़ाओ': heard and done (0.0s)

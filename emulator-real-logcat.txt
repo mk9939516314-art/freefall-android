@@ -1,167 +1,403 @@
-12-23 01:45:30.972  1463  1463 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.freefall.android. Reason: package android.intent.action.PACKAGE_ADDED
-12-23 01:45:30.977   509  2048 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
-12-23 01:45:30.978   509   548 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.freefall.android flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
-12-23 01:45:30.978   706   706 D AvrcpMediaPlayerList: Name of package changed: io.freefall.android
-12-23 01:45:31.263   509   549 I ActivityManager: Start proc 2356:io.freefall.android/u0a130 for service {io.freefall.android/io.freefall.app.AgentAccessibilityService}
-12-23 01:45:32.742  2406  2406 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-23 01:45:32.744  2406  2406 I AndroidRuntime: Using default boot image
-12-23 01:45:32.744  2406  2406 I AndroidRuntime: Leaving lock profiling enabled
-12-23 01:45:32.799  2406  2406 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-23 01:45:32.807  2406  2406 D AndroidRuntime: Shutting down VM
-12-23 01:45:33.231   509   795 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.freefall.android/io.freefall.app.BenchActivity} from uid 2000
-12-23 01:45:34.103   509   547 D ArtManagerInternalImpl: /data/misc/iorapd/io.freefall.android/1/io.freefall.app.BenchActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-23 01:45:34.103   509   547 I ActivityTaskManager: Displayed io.freefall.android/io.freefall.app.BenchActivity: +865ms
-12-23 01:45:37.462  2356  2447 D ProfileInstaller: Installing profile for io.freefall.android
-12-23 01:45:39.924   706   706 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: io.freefall.android
-12-23 01:45:39.925   706   706 I AvrcpMediaPlayerList: Adding wrapped media player: io.freefall.android at key: 1
-12-23 01:45:40.136   509   509 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
-12-23 01:45:40.136   509   509 D NotificationService: 0|io.freefall.android|2|null|10130: granting content://settings/system/notification_sound
-12-23 01:45:40.152   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:40.152   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:40.158   726   726 V MediaTimeout: schedule timeout for 0|io.freefall.android|2|null|10130
-12-23 01:45:40.158   726   726 D MediaResumeListener: Checking for service component for io.freefall.android
-12-23 01:45:40.204  2356  2356 W freefall-brain: type=1400 audit(0.0:28): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/zlib.so" dev="dm-5" ino=131092 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.252   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:40.253   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:40.232  2356  2356 W freefall-brain: type=1400 audit(0.0:29): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-5" ino=131081 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.232  2356  2356 W freefall-brain: type=1400 audit(0.0:30): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_ctypes.so" dev="dm-5" ino=131085 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.232  2356  2356 W freefall-brain: type=1400 audit(0.0:31): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_struct.so" dev="dm-5" ino=131078 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.240  2356  2356 W freefall-brain: type=1400 audit(0.0:32): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_bz2.so" dev="dm-5" ino=131086 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.244  2356  2356 W freefall-brain: type=1400 audit(0.0:33): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_lzma.so" dev="dm-5" ino=131088 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.252  2356  2356 W freefall-brain: type=1400 audit(0.0:34): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/bootstrap-native/x86_64/_datetime.so" dev="dm-5" ino=131090 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:40.338   509   509 D NotificationService: 0|io.freefall.android|1|null|10130: granting content://settings/system/notification_sound
-12-23 01:45:40.338   509   509 D NotificationService: 0|io.freefall.android|1|null|10130: granting content://settings/system/notification_sound
-12-23 01:45:40.350   726   726 D InterruptionStateProvider: No bubble up: not allowed to bubble: 0|io.freefall.android|1|null|10130
-12-23 01:45:40.350   726   726 D InterruptionStateProvider: No heads up: unimportant notification: 0|io.freefall.android|1|null|10130
-12-23 01:45:40.655  2356  2471 I python.stdout: brain python: /system/bin/app_process64 (Python 3.12.7, not bundled)
-12-23 01:45:40.655  2356  2471 I python.stdout: note: safety checker openai:gpt-6-luna has no key, using the offline 'local' checker
-12-23 01:45:40.655  2356  2471 I python.stdout: note: model gemini:gemini-3.1-flash-lite uses GEMINI_API_KEY, from this environment
-12-23 01:45:40.655  2356  2471 I python.stdout: brain listening on ws://127.0.0.1:8765/v1/session (provider=gemini:gemini-3.1-flash-lite decider=local)
-12-23 01:45:40.999   509   509 W Looper  : Slow dispatch took 111ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=<recycled PooledLambda@1f788ac> m=0
-12-23 01:45:41.202   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.202   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.220   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.220   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.486   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.486   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.633   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:41.633   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:42.228   509  2048 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.freefall.android/io.freefall.app.BenchActivity} from uid 2000
-12-23 01:45:45.986   726   726 V MediaTimeout: media timeout cancelled for  0|io.freefall.android|2|null|10130, reason: playback started - PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=58553, actions=0, custom actions=[], active item id=-1, error=null}, 0|io.freefall.android|2|null|10130
-12-23 01:45:46.072   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:46.072   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:46.144  2356  2356 W freefall-brain: type=1400 audit(0.0:58): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/AssetFinder/stdlib-x86_64/_pickle.so" dev="dm-5" ino=131153 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:46.217   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:46.218   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:46.308  2356  2356 W freefall-brain: type=1400 audit(0.0:59): avc: granted { execute } for path="/data/data/io.freefall.android/files/chaquopy/AssetFinder/stdlib-x86_64/_queue.so" dev="dm-5" ino=131156 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.freefall.android
-12-23 01:45:46.392   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:46.392   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:48.268   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:48.269   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:48.431   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:48.431   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:49.194  2544  2544 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-23 01:45:49.254  2544  2544 I AndroidRuntime: Using default boot image
-12-23 01:45:49.255  2544  2544 I AndroidRuntime: Leaving lock profiling enabled
-12-23 01:45:49.354  2544  2544 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-23 01:45:49.393  2544  2544 D AndroidRuntime: Shutting down VM
-12-23 01:45:51.422   726   726 V MediaTimeout: schedule timeout for 0|io.freefall.android|2|null|10130
-12-23 01:45:51.637   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.637   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.733   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.733   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.837   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.837   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.869   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:51.870   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:55.843  2597  2597 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-23 01:45:55.845  2597  2597 I AndroidRuntime: Using default boot image
-12-23 01:45:55.845  2597  2597 I AndroidRuntime: Leaving lock profiling enabled
-12-23 01:45:55.899  2597  2597 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-23 01:45:55.905  2597  2597 D AndroidRuntime: Shutting down VM
-12-23 01:45:58.067   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.085   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.143   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.143   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.179   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.179   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.233   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:45:58.233   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:04.103  2648  2648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-23 01:46:04.104  2648  2648 I AndroidRuntime: Using default boot image
-12-23 01:46:04.104  2648  2648 I AndroidRuntime: Leaving lock profiling enabled
-12-23 01:46:04.154  2648  2648 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-23 01:46:04.161  2648  2648 D AndroidRuntime: Shutting down VM
-12-23 01:46:06.269   726   726 V MediaTimeout: media timeout cancelled for  0|io.freefall.android|2|null|10130, reason: playback started - PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=78848, actions=0, custom actions=[], active item id=-1, error=null}, 0|io.freefall.android|2|null|10130
-12-23 01:46:06.293   726   726 V MediaTimeout: schedule timeout for 0|io.freefall.android|2|null|10130
-12-23 01:46:06.318   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:06.318   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:06.477   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:06.477   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:06.528   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:06.531   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:08.588   509  2683 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~zcBLuFyc36RIrwrJShTVlA==/io.freefall.android-ulj950xwqSw6Tpvd9CFgqQ==/base.apk pkg=io.freefall.android isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~zcBLuFyc36RIrwrJShTVlA==/io.freefall.android-ulj950xwqSw6Tpvd9CFgqQ==/oat classLoaderContext=PCL[]{}
-12-23 01:46:08.589   434   578 V installd: DexInv: --- BEGIN '/data/app/~~zcBLuFyc36RIrwrJShTVlA==/io.freefall.android-ulj950xwqSw6Tpvd9CFgqQ==/base.apk' ---
-12-23 01:46:08.616  2684  2684 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~zcBLuFyc36RIrwrJShTVlA==/io.freefall.android-ulj950xwqSw6Tpvd9CFgqQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-12-23 01:46:08.950   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:08.950   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:09.012   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:09.012   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:46:09.426  2684  2688 I chatty  : uid=50130(io.freefall.android) /apex/com.android.art/bin/dex2oat32 identical 1 line
-12-23 01:46:09.671   434   578 V installd: DexInv: --- END '/data/app/~~zcBLuFyc36RIrwrJShTVlA==/io.freefall.android-ulj950xwqSw6Tpvd9CFgqQ==/base.apk' (success) ---
-12-23 01:46:09.809   509  2683 I BackgroundDexOptService: Pinning optimized code {io.freefall.android, android}
-12-23 01:46:09.809   509  2683 D IorapForwardingService: onPackagesUpdated: io.freefall.android
-12-23 01:46:12.437  2713  2713 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-23 01:46:12.438  2713  2713 I AndroidRuntime: Using default boot image
-12-23 01:46:12.438  2713  2713 I AndroidRuntime: Leaving lock profiling enabled
-12-23 01:46:12.490  2713  2713 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-23 01:46:12.495  2713  2713 D AndroidRuntime: Shutting down VM
-12-23 01:47:08.338  2356  2471 W python.stderr: task 150606598100001 stopped: Task stopped: command failed or denied
-12-23 01:47:09.059   726   726 V MediaTimeout: media timeout cancelled for  0|io.freefall.android|2|null|10130, reason: playback started - PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=141637, actions=0, custom actions=[], active item id=-1, error=null}, 0|io.freefall.android|2|null|10130
-12-23 01:47:09.265   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:09.265   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:09.300   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:09.300   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.343   726   726 V MediaTimeout: schedule timeout for 0|io.freefall.android|2|null|10130
-12-23 01:47:10.547   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.547   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.578   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.578   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.584   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.585   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.609   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:10.609   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:13.995  2356  2471 W python.stderr: task 150606598100002 stopped: Task stopped: command failed or denied
-12-23 01:47:14.059   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.060   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.152   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.152   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.205   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.205   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.249   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.251   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.267   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:14.274   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:15.605  2990  2990 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-23 01:47:15.607  2990  2990 I AndroidRuntime: Using default boot image
-12-23 01:47:15.607  2990  2990 I AndroidRuntime: Leaving lock profiling enabled
-12-23 01:47:15.661  2990  2990 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-23 01:47:15.666  2990  2990 D AndroidRuntime: Shutting down VM
-12-23 01:47:18.232   726   726 V MediaTimeout: media timeout cancelled for  0|io.freefall.android|2|null|10130, reason: playback started - PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=150808, actions=0, custom actions=[], active item id=-1, error=null}, 0|io.freefall.android|2|null|10130
-12-23 01:47:18.432   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:18.432   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:18.861   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:18.861   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.586   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.586   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.628   726   726 V MediaTimeout: schedule timeout for 0|io.freefall.android|2|null|10130
-12-23 01:47:37.806   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.806   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.863   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.872   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.872   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.902   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
-12-23 01:47:37.902   726   726 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:00:05.450  4064  4064 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:05.452  4064  4064 I AndroidRuntime: Using default boot image
+12-24 02:00:05.452  4064  4064 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:05.506  4064  4064 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:05.512  4064  4064 D AndroidRuntime: Shutting down VM
+12-24 02:00:08.982  4077  4077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:08.984  4077  4077 I AndroidRuntime: Using default boot image
+12-24 02:00:08.984  4077  4077 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:09.040  4077  4077 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:09.046  4077  4077 D AndroidRuntime: Shutting down VM
+12-24 02:00:12.505  4090  4090 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:12.506  4090  4090 I AndroidRuntime: Using default boot image
+12-24 02:00:12.506  4090  4090 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:12.561  4090  4090 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:12.566  4090  4090 D AndroidRuntime: Shutting down VM
+12-24 02:00:16.032  4103  4103 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:16.033  4103  4103 I AndroidRuntime: Using default boot image
+12-24 02:00:16.033  4103  4103 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:16.085  4103  4103 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:16.091  4103  4103 D AndroidRuntime: Shutting down VM
+12-24 02:00:19.575  4116  4116 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:19.577  4116  4116 I AndroidRuntime: Using default boot image
+12-24 02:00:19.577  4116  4116 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:19.630  4116  4116 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:19.636  4116  4116 D AndroidRuntime: Shutting down VM
+12-24 02:00:23.108  4129  4129 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:23.109  4129  4129 I AndroidRuntime: Using default boot image
+12-24 02:00:23.109  4129  4129 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:23.164  4129  4129 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:23.170  4129  4129 D AndroidRuntime: Shutting down VM
+12-24 02:00:26.639  4142  4142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:26.640  4142  4142 I AndroidRuntime: Using default boot image
+12-24 02:00:26.640  4142  4142 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:26.695  4142  4142 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:26.701  4142  4142 D AndroidRuntime: Shutting down VM
+12-24 02:00:30.167  4155  4155 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:30.168  4155  4155 I AndroidRuntime: Using default boot image
+12-24 02:00:30.168  4155  4155 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:30.221  4155  4155 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:30.227  4155  4155 D AndroidRuntime: Shutting down VM
+12-24 02:00:33.704  4168  4168 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:33.706  4168  4168 I AndroidRuntime: Using default boot image
+12-24 02:00:33.706  4168  4168 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:33.757  4168  4168 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:33.763  4168  4168 D AndroidRuntime: Shutting down VM
+12-24 02:00:37.233  4181  4181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:37.235  4181  4181 I AndroidRuntime: Using default boot image
+12-24 02:00:37.235  4181  4181 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:37.290  4181  4181 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:37.297  4181  4181 D AndroidRuntime: Shutting down VM
+12-24 02:00:40.759  4194  4194 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:40.760  4194  4194 I AndroidRuntime: Using default boot image
+12-24 02:00:40.760  4194  4194 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:40.812  4194  4194 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:40.818  4194  4194 D AndroidRuntime: Shutting down VM
+12-24 02:00:44.291  4207  4207 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:44.293  4207  4207 I AndroidRuntime: Using default boot image
+12-24 02:00:44.293  4207  4207 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:44.349  4207  4207 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:44.355  4207  4207 D AndroidRuntime: Shutting down VM
+12-24 02:00:47.819  4220  4220 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:47.821  4220  4220 I AndroidRuntime: Using default boot image
+12-24 02:00:47.821  4220  4220 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:47.877  4220  4220 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:47.882  4220  4220 D AndroidRuntime: Shutting down VM
+12-24 02:00:51.360  4233  4233 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:51.362  4233  4233 I AndroidRuntime: Using default boot image
+12-24 02:00:51.362  4233  4233 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:51.414  4233  4233 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:51.421  4233  4233 D AndroidRuntime: Shutting down VM
+12-24 02:00:54.879  4246  4246 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:54.881  4246  4246 I AndroidRuntime: Using default boot image
+12-24 02:00:54.881  4246  4246 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:54.935  4246  4246 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:54.941  4246  4246 D AndroidRuntime: Shutting down VM
+12-24 02:00:58.402  4259  4259 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:00:58.404  4259  4259 I AndroidRuntime: Using default boot image
+12-24 02:00:58.404  4259  4259 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:00:58.456  4259  4259 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:00:58.462  4259  4259 D AndroidRuntime: Shutting down VM
+12-24 02:01:01.932  4273  4273 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:01.933  4273  4273 I AndroidRuntime: Using default boot image
+12-24 02:01:01.933  4273  4273 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:01.988  4273  4273 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:01.995  4273  4273 D AndroidRuntime: Shutting down VM
+12-24 02:01:05.460  4286  4286 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:05.461  4286  4286 I AndroidRuntime: Using default boot image
+12-24 02:01:05.461  4286  4286 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:05.517  4286  4286 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:05.522  4286  4286 D AndroidRuntime: Shutting down VM
+12-24 02:01:08.998  4299  4299 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:09.000  4299  4299 I AndroidRuntime: Using default boot image
+12-24 02:01:09.000  4299  4299 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:09.053  4299  4299 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:09.059  4299  4299 D AndroidRuntime: Shutting down VM
+12-24 02:01:12.523  4312  4312 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:12.524  4312  4312 I AndroidRuntime: Using default boot image
+12-24 02:01:12.524  4312  4312 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:12.576  4312  4312 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:12.582  4312  4312 D AndroidRuntime: Shutting down VM
+12-24 02:01:16.050  4325  4325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:16.052  4325  4325 I AndroidRuntime: Using default boot image
+12-24 02:01:16.052  4325  4325 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:16.107  4325  4325 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:16.113  4325  4325 D AndroidRuntime: Shutting down VM
+12-24 02:01:19.580  4338  4338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:19.581  4338  4338 I AndroidRuntime: Using default boot image
+12-24 02:01:19.582  4338  4338 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:19.636  4338  4338 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:19.642  4338  4338 D AndroidRuntime: Shutting down VM
+12-24 02:01:23.103  4351  4351 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:23.104  4351  4351 I AndroidRuntime: Using default boot image
+12-24 02:01:23.105  4351  4351 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:23.157  4351  4351 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:23.163  4351  4351 D AndroidRuntime: Shutting down VM
+12-24 02:01:26.631  4364  4364 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:26.633  4364  4364 I AndroidRuntime: Using default boot image
+12-24 02:01:26.633  4364  4364 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:26.687  4364  4364 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:26.693  4364  4364 D AndroidRuntime: Shutting down VM
+12-24 02:01:30.162  4377  4377 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:30.163  4377  4377 I AndroidRuntime: Using default boot image
+12-24 02:01:30.163  4377  4377 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:30.215  4377  4377 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:30.220  4377  4377 D AndroidRuntime: Shutting down VM
+12-24 02:01:33.675  4390  4390 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:33.676  4390  4390 I AndroidRuntime: Using default boot image
+12-24 02:01:33.676  4390  4390 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:33.728  4390  4390 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:33.734  4390  4390 D AndroidRuntime: Shutting down VM
+12-24 02:01:37.205  4403  4403 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:37.206  4403  4403 I AndroidRuntime: Using default boot image
+12-24 02:01:37.206  4403  4403 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:37.258  4403  4403 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:37.264  4403  4403 D AndroidRuntime: Shutting down VM
+12-24 02:01:40.747  4416  4416 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:40.751  4416  4416 I AndroidRuntime: Using default boot image
+12-24 02:01:40.751  4416  4416 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:40.804  4416  4416 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:40.810  4416  4416 D AndroidRuntime: Shutting down VM
+12-24 02:01:44.271  4429  4429 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:44.272  4429  4429 I AndroidRuntime: Using default boot image
+12-24 02:01:44.272  4429  4429 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:44.324  4429  4429 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:44.331  4429  4429 D AndroidRuntime: Shutting down VM
+12-24 02:01:47.798  4442  4442 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:47.800  4442  4442 I AndroidRuntime: Using default boot image
+12-24 02:01:47.800  4442  4442 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:47.851  4442  4442 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:47.856  4442  4442 D AndroidRuntime: Shutting down VM
+12-24 02:01:51.312  4455  4455 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:51.314  4455  4455 I AndroidRuntime: Using default boot image
+12-24 02:01:51.314  4455  4455 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:51.368  4455  4455 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:51.375  4455  4455 D AndroidRuntime: Shutting down VM
+12-24 02:01:54.844  4468  4468 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:54.846  4468  4468 I AndroidRuntime: Using default boot image
+12-24 02:01:54.846  4468  4468 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:54.897  4468  4468 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:54.903  4468  4468 D AndroidRuntime: Shutting down VM
+12-24 02:01:58.383  4481  4481 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:01:58.384  4481  4481 I AndroidRuntime: Using default boot image
+12-24 02:01:58.384  4481  4481 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:01:58.441  4481  4481 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:01:58.447  4481  4481 D AndroidRuntime: Shutting down VM
+12-24 02:02:01.923  4495  4495 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:01.925  4495  4495 I AndroidRuntime: Using default boot image
+12-24 02:02:01.925  4495  4495 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:01.981  4495  4495 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:01.987  4495  4495 D AndroidRuntime: Shutting down VM
+12-24 02:02:05.459  4508  4508 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:05.460  4508  4508 I AndroidRuntime: Using default boot image
+12-24 02:02:05.460  4508  4508 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:05.512  4508  4508 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:05.517  4508  4508 D AndroidRuntime: Shutting down VM
+12-24 02:02:08.972  4521  4521 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:08.973  4521  4521 I AndroidRuntime: Using default boot image
+12-24 02:02:08.973  4521  4521 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:09.030  4521  4521 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:09.035  4521  4521 D AndroidRuntime: Shutting down VM
+12-24 02:02:12.506  4534  4534 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:12.507  4534  4534 I AndroidRuntime: Using default boot image
+12-24 02:02:12.507  4534  4534 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:12.559  4534  4534 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:12.564  4534  4534 D AndroidRuntime: Shutting down VM
+12-24 02:02:16.033  4547  4547 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:16.034  4547  4547 I AndroidRuntime: Using default boot image
+12-24 02:02:16.034  4547  4547 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:16.091  4547  4547 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:16.096  4547  4547 D AndroidRuntime: Shutting down VM
+12-24 02:02:19.559  4560  4560 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:19.561  4560  4560 I AndroidRuntime: Using default boot image
+12-24 02:02:19.561  4560  4560 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:19.613  4560  4560 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:19.618  4560  4560 D AndroidRuntime: Shutting down VM
+12-24 02:02:23.097  4573  4573 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:23.099  4573  4573 I AndroidRuntime: Using default boot image
+12-24 02:02:23.099  4573  4573 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:23.151  4573  4573 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:23.156  4573  4573 D AndroidRuntime: Shutting down VM
+12-24 02:02:26.633  4586  4586 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:26.634  4586  4586 I AndroidRuntime: Using default boot image
+12-24 02:02:26.634  4586  4586 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:26.686  4586  4586 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:26.692  4586  4586 D AndroidRuntime: Shutting down VM
+12-24 02:02:30.168  4599  4599 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:30.170  4599  4599 I AndroidRuntime: Using default boot image
+12-24 02:02:30.170  4599  4599 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:30.222  4599  4599 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:30.227  4599  4599 D AndroidRuntime: Shutting down VM
+12-24 02:02:33.709  4612  4612 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:33.710  4612  4612 I AndroidRuntime: Using default boot image
+12-24 02:02:33.710  4612  4612 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:33.762  4612  4612 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:33.768  4612  4612 D AndroidRuntime: Shutting down VM
+12-24 02:02:37.234  4625  4625 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:37.236  4625  4625 I AndroidRuntime: Using default boot image
+12-24 02:02:37.236  4625  4625 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:37.289  4625  4625 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:37.295  4625  4625 D AndroidRuntime: Shutting down VM
+12-24 02:02:40.767  4638  4638 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:40.769  4638  4638 I AndroidRuntime: Using default boot image
+12-24 02:02:40.769  4638  4638 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:40.821  4638  4638 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:40.827  4638  4638 D AndroidRuntime: Shutting down VM
+12-24 02:02:44.291  4651  4651 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:44.293  4651  4651 I AndroidRuntime: Using default boot image
+12-24 02:02:44.293  4651  4651 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:44.346  4651  4651 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:44.352  4651  4651 D AndroidRuntime: Shutting down VM
+12-24 02:02:47.830  4664  4664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:47.832  4664  4664 I AndroidRuntime: Using default boot image
+12-24 02:02:47.832  4664  4664 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:47.887  4664  4664 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:47.893  4664  4664 D AndroidRuntime: Shutting down VM
+12-24 02:02:51.361  4677  4677 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:51.362  4677  4677 I AndroidRuntime: Using default boot image
+12-24 02:02:51.362  4677  4677 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:51.414  4677  4677 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:51.420  4677  4677 D AndroidRuntime: Shutting down VM
+12-24 02:02:54.891  4690  4690 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:54.893  4690  4690 I AndroidRuntime: Using default boot image
+12-24 02:02:54.893  4690  4690 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:54.944  4690  4690 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:54.950  4690  4690 D AndroidRuntime: Shutting down VM
+12-24 02:02:58.415  4703  4703 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:02:58.416  4703  4703 I AndroidRuntime: Using default boot image
+12-24 02:02:58.417  4703  4703 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:02:58.471  4703  4703 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:02:58.477  4703  4703 D AndroidRuntime: Shutting down VM
+12-24 02:03:01.932  4716  4716 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:01.933  4716  4716 I AndroidRuntime: Using default boot image
+12-24 02:03:01.933  4716  4716 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:01.985  4716  4716 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:01.991  4716  4716 D AndroidRuntime: Shutting down VM
+12-24 02:03:05.459  4729  4729 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:05.460  4729  4729 I AndroidRuntime: Using default boot image
+12-24 02:03:05.460  4729  4729 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:05.513  4729  4729 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:05.519  4729  4729 D AndroidRuntime: Shutting down VM
+12-24 02:03:08.981  4742  4742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:08.983  4742  4742 I AndroidRuntime: Using default boot image
+12-24 02:03:08.983  4742  4742 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:09.040  4742  4742 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:09.045  4742  4742 D AndroidRuntime: Shutting down VM
+12-24 02:03:12.530  4755  4755 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:12.532  4755  4755 I AndroidRuntime: Using default boot image
+12-24 02:03:12.532  4755  4755 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:12.584  4755  4755 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:12.590  4755  4755 D AndroidRuntime: Shutting down VM
+12-24 02:03:16.060  4768  4768 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:16.061  4768  4768 I AndroidRuntime: Using default boot image
+12-24 02:03:16.061  4768  4768 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:16.115  4768  4768 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:16.121  4768  4768 D AndroidRuntime: Shutting down VM
+12-24 02:03:19.586  4781  4781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:19.587  4781  4781 I AndroidRuntime: Using default boot image
+12-24 02:03:19.587  4781  4781 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:19.639  4781  4781 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:19.645  4781  4781 D AndroidRuntime: Shutting down VM
+12-24 02:03:23.115  4794  4794 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:23.117  4794  4794 I AndroidRuntime: Using default boot image
+12-24 02:03:23.117  4794  4794 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:23.168  4794  4794 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:23.174  4794  4794 D AndroidRuntime: Shutting down VM
+12-24 02:03:26.641  4807  4807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:26.642  4807  4807 I AndroidRuntime: Using default boot image
+12-24 02:03:26.642  4807  4807 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:26.693  4807  4807 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:26.699  4807  4807 D AndroidRuntime: Shutting down VM
+12-24 02:03:30.171  4820  4820 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:30.172  4820  4820 I AndroidRuntime: Using default boot image
+12-24 02:03:30.172  4820  4820 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:30.226  4820  4820 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:30.232  4820  4820 D AndroidRuntime: Shutting down VM
+12-24 02:03:33.701  4833  4833 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:33.702  4833  4833 I AndroidRuntime: Using default boot image
+12-24 02:03:33.702  4833  4833 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:33.754  4833  4833 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:33.760  4833  4833 D AndroidRuntime: Shutting down VM
+12-24 02:03:37.230  4846  4846 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:37.231  4846  4846 I AndroidRuntime: Using default boot image
+12-24 02:03:37.231  4846  4846 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:37.282  4846  4846 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:37.287  4846  4846 D AndroidRuntime: Shutting down VM
+12-24 02:03:40.754  4859  4859 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:40.755  4859  4859 I AndroidRuntime: Using default boot image
+12-24 02:03:40.755  4859  4859 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:40.807  4859  4859 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:40.813  4859  4859 D AndroidRuntime: Shutting down VM
+12-24 02:03:44.272  4872  4872 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:44.274  4872  4872 I AndroidRuntime: Using default boot image
+12-24 02:03:44.274  4872  4872 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:44.325  4872  4872 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:44.331  4872  4872 D AndroidRuntime: Shutting down VM
+12-24 02:03:47.805  4885  4885 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:47.807  4885  4885 I AndroidRuntime: Using default boot image
+12-24 02:03:47.807  4885  4885 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:47.860  4885  4885 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:47.866  4885  4885 D AndroidRuntime: Shutting down VM
+12-24 02:03:51.332  4898  4898 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:51.333  4898  4898 I AndroidRuntime: Using default boot image
+12-24 02:03:51.333  4898  4898 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:51.385  4898  4898 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:51.390  4898  4898 D AndroidRuntime: Shutting down VM
+12-24 02:03:54.860  4911  4911 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:54.861  4911  4911 I AndroidRuntime: Using default boot image
+12-24 02:03:54.861  4911  4911 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:54.913  4911  4911 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:54.919  4911  4911 D AndroidRuntime: Shutting down VM
+12-24 02:03:58.391  4924  4924 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:03:58.392  4924  4924 I AndroidRuntime: Using default boot image
+12-24 02:03:58.392  4924  4924 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:03:58.444  4924  4924 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:03:58.450  4924  4924 D AndroidRuntime: Shutting down VM
+12-24 02:04:01.921  4938  4938 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:01.922  4938  4938 I AndroidRuntime: Using default boot image
+12-24 02:04:01.922  4938  4938 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:01.973  4938  4938 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:04:01.978  4938  4938 D AndroidRuntime: Shutting down VM
+12-24 02:04:05.446  4951  4951 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:05.448  4951  4951 I AndroidRuntime: Using default boot image
+12-24 02:04:05.448  4951  4951 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:05.502  4951  4951 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:04:05.508  4951  4951 D AndroidRuntime: Shutting down VM
+12-24 02:04:08.975  4964  4964 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:08.976  4964  4964 I AndroidRuntime: Using default boot image
+12-24 02:04:08.976  4964  4964 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:09.027  4964  4964 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:04:09.032  4964  4964 D AndroidRuntime: Shutting down VM
+12-24 02:04:12.489  4977  4977 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:12.490  4977  4977 I AndroidRuntime: Using default boot image
+12-24 02:04:12.490  4977  4977 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:12.541  4977  4977 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:04:12.546  4977  4977 D AndroidRuntime: Shutting down VM
+12-24 02:04:16.010  4990  4990 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:16.011  4990  4990 I AndroidRuntime: Using default boot image
+12-24 02:04:16.011  4990  4990 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:16.064  4990  4990 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:04:16.070  4990  4990 D AndroidRuntime: Shutting down VM
+12-24 02:04:19.527  5003  5003 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:19.529  5003  5003 I AndroidRuntime: Using default boot image
+12-24 02:04:19.529  5003  5003 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:19.579  5003  5003 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-24 02:04:19.586  5003  5003 D AndroidRuntime: Shutting down VM
+12-24 02:04:21.698  5038  5038 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-24 02:04:21.699  5038  5038 I AndroidRuntime: Using default boot image
+12-24 02:04:21.699  5038  5038 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:04:21.750  5038  5038 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 02:04:21.756  5038  5038 D AndroidRuntime: Shutting down VM
+12-24 02:04:25.097   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:25.097   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:25.153   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:25.153   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:25.179   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:25.180   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:28.972   720   720 V MediaTimeout: media timeout cancelled for  0|io.freefall.android|2|null|10130, reason: playback started - PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=681608, actions=0, custom actions=[], active item id=-1, error=null}, 0|io.freefall.android|2|null|10130
+12-24 02:04:29.163   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:29.163   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:29.215   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:29.215   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:29.347   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:29.347   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.710   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.710   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.774   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.774   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.781   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.781   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.830   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:30.830   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:39.764   720   720 V MediaTimeout: schedule timeout for 0|io.freefall.android|2|null|10130
+12-24 02:04:39.961   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:39.961   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:39.980   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:39.980   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:40.003   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:40.003   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:40.010   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
+12-24 02:04:40.010   720   720 D InterruptionStateProvider: No alerting: filtered notification: 0|io.freefall.android|2|null|10130
      button:{}
      button target:{null}
      Bound services:{Service[label=Freefall, feedbackType[FEEDBACK_GENERIC], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=50, requestA11yBtn=true]}
@@ -169,6 +405,6 @@
      Binding services:{}
      Crashed services:{}]
 Display[0] : 
-Window[AccessibilityWindowInfo[title=Navigation bar, displayId=0, id=5, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,2274,1080,2400)), bounds=Rect(0, 2274 - 1080, 2400), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
-Window[AccessibilityWindowInfo[title=null, displayId=0, id=3, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,1080,63)), bounds=Rect(0, 0 - 1080, 63), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
-Window[AccessibilityWindowInfo[title=Quickstep, displayId=0, id=0, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]
+Window[AccessibilityWindowInfo[title=Navigation bar, displayId=0, id=0, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,2274,1080,2400)), bounds=Rect(0, 2274 - 1080, 2400), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
+Window[AccessibilityWindowInfo[title=null, displayId=0, id=5, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,1080,63)), bounds=Rect(0, 0 - 1080, 63), focused=false, active=false, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]],
+Window[AccessibilityWindowInfo[title=Quickstep, displayId=0, id=1, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,1080,2400)), bounds=Rect(0, 0 - 1080, 2400), focused=true, active=true, pictureInPicture=false, hasParent=false, isAnchored=false, hasChildren=false]]
