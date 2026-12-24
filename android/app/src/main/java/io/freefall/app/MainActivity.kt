@@ -93,7 +93,7 @@ class MainActivity : ComponentActivity(), Host {
     override fun startAgent() {
         if (!accessibilityOn()) { toast("Turn Freefall on in Accessibility first"); return }
         if (!prefs.hasKeyForProvider()) { toast("Add a model key under Models"); return }
-        val need = listOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.RECORD_AUDIO).filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        val need = listOf(Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.RECORD_AUDIO, Manifest.permission.READ_CONTACTS, Manifest.permission.CALL_PHONE).filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
         if (need.isNotEmpty()) requestPermissions(need.toTypedArray(), 1)
         AgentController.start(this)
     }

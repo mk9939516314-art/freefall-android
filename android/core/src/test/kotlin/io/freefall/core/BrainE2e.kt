@@ -138,7 +138,38 @@ object BrainE2e {
         }
     }
 
+    fun secondRequestWhileBusyIsNotRefused() {
+        val token = Owner.newToken()
+        val script = File(repo(), ".scratch/slow-script.txt").also { it.parentFile.mkdirs(); it.writeText("say \"working on it\"\nwait 6000\ndone \"slow\"\n") }
+        System.getenv("FREEFALL_PYTHON") ?: return
+        val root = repo()
+        val home = File(root, ".scratch/serve-home2").also { it.mkdirs() }
+        val port = java.net.ServerSocket(0).use { it.localPort }
+        val pb = ProcessBuilder(System.getenv("FREEFALL_PYTHON"), "-m", "freefall", "serve", "--host", "127.0.0.1", "--port", port.toString(), "--app-provider", "fake:script").directory(root)
+        pb.environment()["HOME"] = home.path; pb.environment()["FREEFALL_OWNER_TOKEN"] = token; pb.environment()["FREEFALL_FAKE_SCRIPT_FILE"] = script.path
+        pb.redirectErrorStream(true); pb.redirectOutput(File(home, "serve.log"))
+        val p = pb.start()
+        try {
+            val end = System.currentTimeMillis() + 20_000
+            while (System.currentTimeMillis() < end) { try { java.net.Socket("127.0.0.1", port).close(); break } catch (_: Exception) { Thread.sleep(200) } }
+            val f = Fakes(); val t = JdkWsTransport("ws://127.0.0.1:$port/v1/session")
+            val c = Client(ClientConfig("freefall-test/0.1", ownerToken = token), t, f.backends)
+            c.start(8000); c.captureOnce()
+            c.sendText("do the first slow thing")
+            val until1 = System.currentTimeMillis() + 3000; var last = 0L
+            while (System.currentTimeMillis() < until1) { c.pump(100); if (System.currentTimeMillis() - last > 500) { c.captureOnce(); last = System.currentTimeMillis() } }
+            // the user asks for something else while it is still working
+            c.supersede(); c.sendText("do the second thing")
+            val until2 = System.currentTimeMillis() + 15_000
+            while (System.currentTimeMillis() < until2 && c.said.size < 2) { c.pump(100); if (System.currentTimeMillis() - last > 500) { c.captureOnce(); last = System.currentTimeMillis() } }
+            check(c.log.none { it.contains("bad_event") || it.contains("busy") }) { "second request refused: ${c.log}" }
+            check(c.said.size >= 2) { "both requests ran, said=${c.said} log=${c.log}" }
+            t.close()
+        } finally { p.destroyForcibly() }
+    }
+
     val all: List<Pair<String, () -> Unit>> = listOf(
+        "e2e.secondRequestWhileBusyIsNotRefused" to ::secondRequestWhileBusyIsNotRefused,
         "e2e.driveTypingNeedsTheFocusReportAndThenRuns" to ::driveTypingNeedsTheFocusReportAndThenRuns,
         "e2e.dryRunDemoWithTheRealBrainPostsNothing" to ::dryRunDemoWithTheRealBrainPostsNothing,
         "e2e.ownerOnlyBrainServesOnlyTheAppThatHoldsTheToken" to ::ownerOnlyBrainServesOnlyTheAppThatHoldsTheToken,

@@ -423,6 +423,21 @@ class Client(val cfg: ClientConfig, private val t: Transport, private val b: Bac
         return d
     }
 
+    /**
+     * A new request replaces the running one. The brain refuses a second task while one runs ("busy, stop the active task
+     * first"), so the running one is stopped first (same nack as the user touching the screen) and its queued commands dropped.
+     */
+    fun supersede() {
+        val released = releaseInput()
+        wakeNs = null
+        val ids = queue.map { it.cmdId }
+        queue.clear()
+        val at = now()
+        ids.forEach { finished.add(CommandResult(it, false, at, error = "bad_command: replaced by a newer request")) }
+        send(Ev.INPUT_NACK, linkedMapOf("scope" to "user-input", "cmd_ids" to ids, "released" to released))
+        sendResults()
+    }
+
     /** Lets a stopped client work again (the user pressed Start after a stop). */
     fun resume() { stopped = false; arbiter.kill.reset() }
 

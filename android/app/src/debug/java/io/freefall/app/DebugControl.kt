@@ -72,6 +72,7 @@ class DebugControl : BroadcastReceiver() {
         m["status"] = AgentState.status
         m["detail"] = AgentState.detail
         m["box"] = a?.taskBox?.text?.toString()
+        m["vol"] = ctx.getSystemService(android.media.AudioManager::class.java).getStreamVolume(android.media.AudioManager.STREAM_MUSIC)
         if (a != null) {
             val loc = IntArray(2)
             a.taskBox.getLocationOnScreen(loc)

@@ -316,6 +316,74 @@ object CoreSpecs {
         eq(e.speechFallback, true)
     }
 
+    fun aNewRequestSupersedesTheRunningOne() {
+        val (c, t, f) = started(Mode.Drive, consent = true)
+        c.captureOnce(); t.sentText.clear()
+        t.brainSays(Ev.COMMANDS, cmds("wait 5000", "click 5 5")); c.pump(50)
+        c.supersede()
+        val nack = t.sent(Ev.INPUT_NACK)[0]
+        eq(nack.str("scope"), "user-input"); eq(nack["cmd_ids"], listOf("c1", "c2"))
+        check(f.input.posted.isEmpty()) { "nothing of the replaced request ran" }
+        c.sendText("something else")
+        eq(t.sentTypes().takeLast(2), listOf(Ev.INPUT_NACK, Ev.INPUT_TEXT_APPEND).let { listOf(Ev.COMMAND_RESULTS, Ev.INPUT_TEXT_APPEND) }, "nack, results, then the new text")
+    }
+
+    private val apps = listOf(
+        AppRef("YouTube", "com.google.android.youtube"), AppRef("Chrome", "com.android.chrome"), AppRef("WhatsApp", "com.whatsapp"),
+        AppRef("Settings", "com.android.settings"), AppRef("Camera", "com.android.camera"), AppRef("Spotify", "com.spotify.music"),
+        AppRef("Phone", "com.android.dialer"), AppRef("Instagram", "com.instagram.android"),
+    )
+    private fun env(contacts: Set<String> = setOf("mummy", "rahul")) = FastEnv(apps, { n -> n in contacts }, hour24 = 15, minute = 5, batteryPct = 64, charging = true)
+    private fun fast(s: String, handsFree: Boolean = true) = FastLane.parse(s, env(), handsFree)
+    private fun act(s: String): List<FastAction> = fast(s)?.actions ?: emptyList()
+
+    fun fastLaneOpensAppsInHindiHinglishAndEnglish() {
+        val yt = FastAction.OpenApp(AppRef("YouTube", "com.google.android.youtube"))
+        eq(act("youtube kholo"), listOf(yt)); eq(act("यूट्यूब खोलो"), listOf(yt)); eq(act("open YouTube"), listOf(yt))
+        eq(act("यूट्यूब खोल दो"), listOf(yt), "Devanagari with a filler word")
+        eq(act("वाट्सएप खोलो"), listOf(FastAction.OpenApp(AppRef("WhatsApp", "com.whatsapp"))))
+        eq(act("kroom kholo"), listOf(FastAction.OpenApp(AppRef("Chrome", "com.android.chrome"))), "sound-alike: a misheard name still finds the app")
+        eq(act("camera chalu karo"), listOf(FastAction.OpenApp(AppRef("Camera", "com.android.camera"))))
+    }
+
+    fun fastLaneLeavesMultiStepRequestsToTheBrain() {
+        for (s in listOf(
+            "open youtube and search carryminati", "youtube kholo aur carryminati search karo", "यूट्यूब खोलो और कैरीमिनाती सर्च करो",
+            "open chrome and go to google", "whatsapp kholo aur rahul ko message bhejo", "open settings and turn on dark mode",
+            "tell me a joke", "what is the capital of france", "mujhe ek email likh do",
+        )) check(fast(s) == null) { "should go to the brain: <$s> got ${fast(s)?.actions}" }
+    }
+
+    fun fastLaneDoesDeviceThingsAtOnce() {
+        eq(act("torch on karo"), listOf(FastAction.Torch(true))); eq(act("टॉर्च बंद करो"), listOf(FastAction.Torch(false))); eq(act("torch"), listOf(FastAction.Torch(null)))
+        eq(act("volume badhao"), listOf(FastAction.Volume(true))); eq(act("आवाज़ कम करो"), listOf(FastAction.Volume(false))); eq(act("volume up"), listOf(FastAction.Volume(true)))
+        eq(act("5 minute ka timer lagao"), listOf(FastAction.Timer(300))); eq(act("do ghante ka timer"), listOf(FastAction.Timer(7200)))
+        eq(act("scroll down"), listOf(FastAction.Scroll(false))); eq(act("ऊपर"), listOf(FastAction.Scroll(true)))
+        eq(act("wifi settings kholo"), listOf(FastAction.Settings("wifi"))); eq(act("bluetooth khol"), listOf(FastAction.Settings("bluetooth")))
+        eq(act("home"), listOf(FastAction.Global("home"))); eq(act("take a screenshot"), listOf(FastAction.Global("screenshot")))
+        eq(act("next"), listOf(FastAction.Media("next"))); eq(act("pause"), listOf(FastAction.Media("pause")))
+        eq(act("stop"), listOf(FastAction.StopTask)); eq(act("ruko"), listOf(FastAction.StopTask))
+        eq(act("chup ho ja"), listOf(FastAction.HandsFree(false)))
+        eq(FastLane.parse("jaag ja", env(), handsFreeOn = false)?.actions, listOf(FastAction.HandsFree(true)))
+    }
+
+    fun fastLaneCallsAndPlays() {
+        eq(act("9876543210 call karo"), listOf(FastAction.Call("9876543210")))
+        eq(act("call nau aath saat chhe paanch char teen do ek"), listOf(FastAction.Call("987654321")))
+        eq(act("mummy ko call karo"), listOf(FastAction.CallContact("mummy")))
+        check(fast("sharmaji ko call karo") == null) { "an unknown contact goes to the brain" }
+        eq(act("arijit singh ke gaane chalao"), listOf(FastAction.Play("arijit singh", "")))
+        eq(act("play kesariya on spotify"), listOf(FastAction.Play("kesariya", "Spotify")))
+    }
+
+    fun fastLaneAnswersInTheLanguageOfTheQuestion() {
+        eq(fast("kitne baje hain")?.say, "अभी 3 बजकर 5 मिनट हुए हैं।"); eq(fast("kitne baje hain")?.lang, "hi-IN")
+        eq(fast("what time is it")?.say, "It's 3:05 PM."); eq(fast("what time is it")?.lang, "en-IN")
+        eq(fast("battery kitni hai")?.say, "बैटरी 64 प्रतिशत है, चार्ज हो रही है।")
+        eq(fast("how is the battery")?.say, "Battery is at 64 percent and charging.")
+        eq(fast("5 minute ka timer")?.say, "ठीक है, 5 मिनट का टाइमर लगा दिया।"); eq(fast("set a timer for 2 minutes")?.say, "Okay, timer set for 2 minutes.")
+    }
+
     fun waitCommandsPauseTheQueue() {
         val (c, t, _) = started()
         c.captureOnce(); t.sentText.clear()
@@ -346,6 +414,12 @@ object CoreSpecs {
         "importsKeysFromPastedText" to ::importsKeysFromPastedText,
         "vadCutsSpeechIntoUtterancesAndIgnoresNoise" to ::vadCutsSpeechIntoUtterancesAndIgnoresNoise,
         "sendAudioStreamsPcmFramesThenEndsTheUtterance" to ::sendAudioStreamsPcmFramesThenEndsTheUtterance,
+        "aNewRequestSupersedesTheRunningOne" to ::aNewRequestSupersedesTheRunningOne,
+        "fastLaneOpensAppsInHindiHinglishAndEnglish" to ::fastLaneOpensAppsInHindiHinglishAndEnglish,
+        "fastLaneLeavesMultiStepRequestsToTheBrain" to ::fastLaneLeavesMultiStepRequestsToTheBrain,
+        "fastLaneDoesDeviceThingsAtOnce" to ::fastLaneDoesDeviceThingsAtOnce,
+        "fastLaneCallsAndPlays" to ::fastLaneCallsAndPlays,
+        "fastLaneAnswersInTheLanguageOfTheQuestion" to ::fastLaneAnswersInTheLanguageOfTheQuestion,
         "waitCommandsPauseTheQueue" to ::waitCommandsPauseTheQueue,
     )
 

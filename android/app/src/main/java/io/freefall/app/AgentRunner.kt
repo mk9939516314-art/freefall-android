@@ -27,8 +27,11 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
     @Volatile private var taskActive = false
     private var taskId: String? = null
     private var lastCapture = 0L
+    private var lastText: String? = null
+    private var seenClientLog = 0
 
     private var voice: VoiceInput? = null
+    private val fast by lazy { FastExecutor(app, { on -> setHandsFree(on) }, { stopAll() }) }
     private var handsFree = prefs.handsFree
 
     /** The agent never gives up: when the brain, the network or the accessibility service drops, it waits and reconnects. */
@@ -61,11 +64,41 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
         }
     }
 
-    /** What was said (PCM16 mono 24 kHz) goes to the brain, which transcribes it in any language and acts. */
+    /** The fast lane: simple commands are done at once on the phone. True when the request was handled. */
+    private fun tryFast(text: String): Boolean {
+        val r = try { io.freefall.core.FastLane.parse(text, fast.env(), handsFree) } catch (e: Exception) { AgentState.log("fast lane error: ${e.message}"); null } ?: return false
+        return try {
+            val follow = fast.run(r)
+            AgentState.log("fast: ${r.actions.joinToString { it.javaClass.simpleName }}".trimEnd())
+            if (r.say.isNotEmpty()) { AgentState.log("agent: ${r.say}"); if (prefs.speak) Speaker.speak(r.say) }
+            if (follow != null) { client?.let { c -> if (taskActive) c.supersede(); c.sendText(follow); taskActive = true; lastCapture = 0; AgentState.update(status = "Working", detail = "Playing") } }
+            else AgentState.update(status = "Done", detail = r.say.take(60))
+            true
+        } catch (e: Exception) {
+            AgentState.log("fast action failed: ${e.message}"); false
+        }
+    }
+
+    /** What the microphone heard: transcribed here (any language) so a simple command needs no round trip; otherwise the brain gets the text. */
     fun submitAudio(pcm: ByteArray) {
+        val key = prefs.key("groq")
+        if (key.isEmpty()) { submitAudioToBrain(pcm); return }
+        thread(name = "freefall-stt", isDaemon = true) {
+            val text = GroqStt.transcribe(key, pcm)
+            when {
+                text == null -> submitAudioToBrain(pcm)
+                text.isBlank() -> Unit
+                else -> { AgentState.log("heard: $text"); submit(text) }
+            }
+        }
+    }
+
+    /** The raw recording goes to the brain, which transcribes it in any language and acts. */
+    private fun submitAudioToBrain(pcm: ByteArray) {
         jobs.add {
             val c = client ?: return@add
             if (c.stopped) c.resume()
+            if (taskActive) c.supersede()
             c.sendAudio(pcm)
             taskActive = true
             lastCapture = 0
@@ -77,6 +110,9 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
         jobs.add {
             val c = client ?: return@add
             if (c.stopped) c.resume()
+            if (tryFast(text)) return@add
+            if (taskActive) c.supersede()
+            lastText = text
             c.sendText(text)
             taskActive = true
             lastCapture = 0
@@ -137,6 +173,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
                     dismissTask(); AgentState.update(status = "Stopped", detail = "")
                 }
                 c.pump(100)
+                while (seenClientLog < c.log.size) AgentState.log(c.log[seenClientLog++])
                 while (seenResults < c.results.size) {
                     val r = c.results[seenResults++]
                     AgentState.log((if (r.ok) "ran " else "failed ") + (r.observed?.get("via") ?: r.error ?: ""))
@@ -163,7 +200,7 @@ class AgentRunner(private val app: Context, private val prefs: Prefs) {
         when (ev) {
             is BrainEvent.Say -> { AgentState.log("agent: ${ev.text}"); if (prefs.speak) Speaker.speak(ev.text) }
             is BrainEvent.Label -> AgentState.update(detail = ev.label)
-            is BrainEvent.Error -> { AgentState.log("brain ${ev.code}: ${ev.message}"); if (ev.speechFallback) AgentState.log("could not understand the audio"); AgentState.update(status = "Problem", detail = ev.message.take(80)) }
+            is BrainEvent.Error -> { AgentState.log("brain ${ev.code}: ${ev.message}"); if (ev.message.contains("busy", true)) lastText?.let { t -> lastText = null; jobs.add { client?.let { c -> c.supersede(); c.sendText(t) } } }; if (ev.speechFallback) AgentState.log("could not understand the audio"); AgentState.update(status = "Problem", detail = ev.message.take(80)) }
             is BrainEvent.TaskUpdated -> {
                 taskId = ev.taskId
                 if (ev.state == "done" || ev.state == "stopped") {
